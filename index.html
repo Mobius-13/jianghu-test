@@ -16,434 +16,133 @@
 }
 
 :root {
-  --paper: #f7f5ec;
-  --ink: #1d3b32;
-  --text: #3d443f;
-  --muted: #858579;
-  --line: rgba(29, 59, 50, 0.16);
-  --font: "HuiwenMincho", "Songti SC", "STSong", "Noto Serif CJK SC",
-          "Source Han Serif SC", "SimSun", serif;
+  --paper: #f1eddf;
+  --paper-light: #f8f5eb;
+  --ink: #263b31;
+  --ink-soft: #46564a;
+  --text: #49483f;
+  --muted: #928873;
+  --gold: #9b835c;
+  --line: rgba(57, 67, 53, .22);
+  --font: "HuiwenMincho", "Songti SC", "STSong", "Noto Serif CJK SC", "Source Han Serif SC", "SimSun", serif;
 }
 
-* {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
-}
-
-html, body {
-  min-height: 100%;
-}
-
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { min-height: 100%; }
 body {
-  min-height: 100dvh;
-  display: flex;
-  justify-content: center;
-  background: #e5e3d8;
-  color: var(--text);
-  font-family: var(--font);
+  min-height: 100dvh; display: flex; justify-content: center;
+  background: #dcd9cf; color: var(--text); font-family: var(--font);
   -webkit-font-smoothing: antialiased;
 }
-
 .page {
-  width: min(100%, 640px);
-  min-height: 100dvh;
-  padding: 0 24px env(safe-area-inset-bottom, 24px);
-  display: flex;
-  flex-direction: column;
-  background-color: var(--paper);
+  position: relative; isolation: isolate; overflow: hidden;
+  width: min(100%, 640px); min-height: 100dvh;
+  padding: 0 34px env(safe-area-inset-bottom, 24px);
+  display: flex; flex-direction: column; background-color: var(--paper);
   background-image:
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='.035'/%3E%3C/svg%3E"),
-    radial-gradient(circle at 50% 18%, rgba(255,255,255,.55), transparent 62%),
-    linear-gradient(180deg, #f8f6ee 0%, #f5f2e8 100%);
-  box-shadow: 0 0 60px rgba(40,45,38,.06);
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='.045'/%3E%3C/svg%3E"),
+    radial-gradient(ellipse at 50% 38%, rgba(255,255,255,.58), transparent 68%),
+    linear-gradient(180deg, #f5f1e6 0%, #eee9da 100%);
+  box-shadow: 0 0 60px rgba(40,45,38,.09);
 }
-
-.screen {
-  display: none;
-  flex: 1;
-  flex-direction: column;
-  min-height: 100dvh;
-  animation: fadeUp .4s ease both;
-}
-
-.screen.active {
-  display: flex;
-}
-
-@keyframes fadeUp {
-  from { opacity: 0; transform: translateY(8px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-
-/* 首页 */
-
-.home {
-  align-items: center;
-  justify-content: center;
-  text-align: center;
-  padding: 42px 0 38px;
-}
-
-.home-title {
-  color: var(--ink);
-  font-family: "HuiwenMincho", "Songti SC", "STSong", "SimSun", serif;
-  font-size: clamp(54px, 12vw, 72px);
-  font-weight: 900;
-  letter-spacing: .2em;
-  text-indent: .2em;
-  line-height: 1.2;
-  text-shadow: .6px 0 currentColor, -.3px 0 currentColor;
-}
-
-.home-subtitle {
-  margin-top: 12px;
-  color: var(--muted);
-  font-size: 15px;
-  letter-spacing: .08em;
-  line-height: 1.8;
-}
-
-.divider {
-  width: 100%;
-  height: 1px;
-  margin: 40px 0 28px;
-  background: linear-gradient(
-    to right,
-    transparent,
-    rgba(29,59,50,.28),
-    transparent
-  );
-}
-
-.poem {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-  color: var(--text);
-  font-size: clamp(16px, 2.5vw, 18px);
-  line-height: 1.8;
-  letter-spacing: .06em;
-}
-
-.poem p {
-  margin: 0;
-}
-
-.home-question {
-  margin-top: 32px;
-  color: var(--ink);
-  font-size: clamp(17px, 2.8vw, 20px);
-  letter-spacing: .1em;
-}
-
-.actions {
-  margin-top: 36px;
-}
-
-.cta-btn {
-  position: relative;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-width: 218px;
-  height: 54px;
-  padding: 0 36px;
-  border: 1px solid rgba(255,255,255,.08);
-  border-radius: 2px;
-  background: var(--ink);
-  color: #f6f3e9;
-  font-family: var(--font);
-  font-size: 17px;
-  letter-spacing: .22em;
-  text-indent: .22em;
-  cursor: pointer;
-  box-shadow: 0 8px 22px rgba(29,59,50,.14);
-  transition: .25s ease;
-}
-
-.cta-btn::before {
-  content: "";
-  position: absolute;
-  inset: 3px;
-  border: 1px solid rgba(246,243,233,.16);
+.page::before, .page::after {
+  content: ""; position: absolute; z-index: -1; left: 17px; right: 17px; height: 12px;
+  border-top: 1px solid rgba(112, 98, 72, .22); border-bottom: 1px solid rgba(112, 98, 72, .10);
   pointer-events: none;
 }
+.page::before { top: 17px; }
+.page::after { bottom: 17px; }
+.screen { display: none; flex: 1; flex-direction: column; min-height: 100dvh; animation: fadeUp .45s ease both; }
+.screen.active { display: flex; }
+@keyframes fadeUp { from { opacity: 0; transform: translateY(9px); } to { opacity: 1; transform: translateY(0); } }
 
-.cta-btn:hover {
-  background: #294d41;
-  transform: translateY(-1px);
+/* 首页：像翻开一卷江湖旧册 */
+.home { align-items: center; justify-content: center; text-align: center; padding: 66px 0 62px; }
+.home-kicker { color: var(--gold); font-size: 12px; letter-spacing: .42em; text-indent: .42em; }
+.home-title {
+  margin-top: 34px; color: var(--ink); font-family: "HuiwenMincho", var(--font);
+  font-size: clamp(68px, 15vw, 92px); font-weight: 800; letter-spacing: .22em;
+  text-indent: .22em; line-height: 1.16; text-shadow: .7px 0 currentColor, -.35px 0 currentColor;
 }
-
-/* 答题页 */
-
-.quiz {
-  padding: 34px 0 38px;
+.title-mark { display: flex; align-items: center; justify-content: center; gap: 12px; width: 72%; margin: 25px auto 0; color: var(--gold); }
+.title-mark::before, .title-mark::after { content: ""; height: 1px; flex: 1; background: linear-gradient(90deg, transparent, rgba(155,131,92,.65)); }
+.title-mark::after { transform: scaleX(-1); }
+.title-mark span { font-size: 13px; line-height: 1; }
+.home-poem { margin-top: 54px; color: var(--ink-soft); font-size: clamp(18px, 3vw, 21px); line-height: 2.15; letter-spacing: .13em; }
+.home-poem p + p { margin-top: 3px; }
+.home-question { margin-top: 44px; color: #766b56; font-size: 14px; letter-spacing: .12em; line-height: 2; }
+.actions { margin-top: 30px; }
+.cta-btn {
+  position: relative; display: inline-flex; align-items: center; justify-content: center;
+  min-width: 224px; height: 56px; padding: 0 38px; border: 1px solid #263b31;
+  border-radius: 1px; background: var(--ink); color: #f4f0e4; font-family: var(--font);
+  font-size: 18px; letter-spacing: .28em; text-indent: .28em; cursor: pointer;
+  box-shadow: 0 7px 20px rgba(38,59,49,.13); transition: .25s ease;
 }
+.cta-btn::before { content: ""; position: absolute; inset: 4px; border: 1px solid rgba(244,240,228,.24); pointer-events: none; }
+.cta-btn:hover { background: #344d40; transform: translateY(-2px); }
+.home-foot { margin-top: 34px; color: #a09680; font-size: 11px; letter-spacing: .25em; }
 
-.quiz-top {
-  display: flex;
-  align-items: center;
-  justify-content: flex-end;
-  color: #9b906b;
-  font-size: 17px;
-  letter-spacing: .12em;
-  padding: 4px 2px 18px;
-}
-
-.progress-track {
-  width: 100%;
-  height: 3px;
-  background: rgba(29,59,50,.12);
-  overflow: hidden;
-}
-
-.progress-bar {
-  width: 16.666%;
-  height: 100%;
-  background: var(--ink);
-  transition: width .3s ease;
-}
-
-.question-area {
-  padding-top: 58px;
-}
-
-.question-number {
-  color: #9b906b;
-  font-size: 15px;
-  letter-spacing: .12em;
-  margin-bottom: 26px;
-}
-
-.question-title {
-  color: var(--ink);
-  font-size: clamp(23px, 5vw, 29px);
-  line-height: 1.65;
-  letter-spacing: .04em;
-  font-weight: 700;
-  margin-bottom: 30px;
-}
-
-.options {
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
-}
-
+/* 答题页：像一场场江湖抉择 */
+.quiz { padding: 58px 0 48px; }
+.quiz-top { display: flex; align-items: center; justify-content: space-between; color: var(--gold); font-size: 12px; letter-spacing: .22em; padding: 0 2px 17px; }
+.quiz-top::before { content: "江 湖 试 问"; color: #8b8069; font-size: 11px; letter-spacing: .25em; }
+.progress-track { width: 100%; height: 2px; background: rgba(38,59,49,.13); overflow: hidden; }
+.progress-bar { width: 16.666%; height: 100%; background: var(--ink); transition: width .3s ease; }
+.question-area { padding-top: 68px; }
+.question-number { color: var(--gold); font-size: 13px; letter-spacing: .24em; margin-bottom: 22px; }
+.question-title { color: var(--ink); font-size: clamp(24px, 5.2vw, 31px); line-height: 1.75; letter-spacing: .055em; font-weight: 600; margin-bottom: 34px; }
+.options { display: flex; flex-direction: column; gap: 12px; }
 .option {
-  display: flex;
-  align-items: center;
-  width: 100%;
-  min-height: 72px;
-  padding: 14px 18px;
-  border: 1px solid rgba(90,94,82,.22);
-  background: rgba(255,255,255,.28);
-  color: var(--text);
-  text-align: left;
-  font-family: var(--font);
-  font-size: 17px;
-  letter-spacing: .03em;
-  cursor: pointer;
-  transition: .2s ease;
+  display: flex; align-items: center; width: 100%; min-height: 70px; padding: 14px 17px;
+  border: 1px solid rgba(100,91,72,.24); background: rgba(255,255,255,.20);
+  color: var(--text); text-align: left; font-family: var(--font); font-size: 17px;
+  letter-spacing: .045em; cursor: pointer; transition: .2s ease;
 }
+.option:hover { border-color: rgba(38,59,49,.55); background: rgba(38,59,49,.035); }
+.option.selected { border-color: var(--ink); background: rgba(38,59,49,.075); color: var(--ink); box-shadow: inset 3px 0 0 var(--ink); }
+.option-mark { flex-shrink: 0; display: grid; place-items: center; width: 31px; height: 31px; margin-right: 17px; border: 1px solid rgba(139,121,86,.48); border-radius: 0; color: #8b7956; font-size: 14px; }
+.option.selected .option-mark { border-color: var(--ink); background: var(--ink); color: var(--paper-light); }
+.quiz-bottom { display: flex; justify-content: space-between; align-items: center; gap: 16px; margin-top: auto; padding-top: 42px; }
+.nav-btn { min-width: 112px; height: 46px; padding: 0 20px; border: 1px solid var(--line); background: transparent; color: var(--ink); font-family: var(--font); font-size: 15px; letter-spacing: .12em; cursor: pointer; transition: .2s ease; }
+.nav-btn.primary { border-color: var(--ink); background: var(--ink); color: var(--paper-light); }
+.nav-btn:disabled { opacity: .28; cursor: not-allowed; }
+.nav-btn:not(:disabled):hover { background: #344d40; color: var(--paper-light); }
 
-.option:hover {
-  border-color: rgba(29,59,50,.48);
-  background: rgba(29,59,50,.035);
-}
-
-.option.selected {
-  border-color: var(--ink);
-  background: rgba(29,59,50,.07);
-  color: var(--ink);
-}
-
-.option-mark {
-  flex-shrink: 0;
-  display: grid;
-  place-items: center;
-  width: 32px;
-  height: 32px;
-  margin-right: 16px;
-  border: 1px solid rgba(90,94,82,.32);
-  border-radius: 50%;
-  color: #898b7f;
-  font-size: 15px;
-}
-
-.option.selected .option-mark {
-  border-color: var(--ink);
-  background: var(--ink);
-  color: var(--paper);
-}
-
-.quiz-bottom {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 16px;
-  margin-top: auto;
-  padding-top: 42px;
-}
-
-.nav-btn {
-  min-width: 112px;
-  height: 46px;
-  padding: 0 20px;
-  border: 1px solid var(--line);
-  background: transparent;
-  color: var(--ink);
-  font-family: var(--font);
-  font-size: 16px;
-  letter-spacing: .1em;
-  cursor: pointer;
-  transition: .2s ease;
-}
-
-.nav-btn.primary {
-  border-color: var(--ink);
-  background: var(--ink);
-  color: var(--paper);
-}
-
-.nav-btn:disabled {
-  opacity: .28;
-  cursor: not-allowed;
-}
-
-.nav-btn:not(:disabled):hover {
-  background: #294d41;
-  color: var(--paper);
-}
-
-/* 结果页 */
-
-.result {
-  align-items: center;
-  justify-content: center;
-  text-align: center;
-  padding: 54px 8px;
-}
-
-.result-label {
-  color: #9b906b;
-  font-size: 15px;
-  letter-spacing: .3em;
-  margin-bottom: 28px;
-}
-
-.result-title {
-  color: var(--ink);
-  font-size: clamp(36px, 8vw, 48px);
-  font-weight: 900;
-  letter-spacing: .16em;
-  margin-bottom: 24px;
-}
-
-.result-line {
-  width: 72%;
-  height: 1px;
-  background: linear-gradient(to right, transparent, var(--line), transparent);
-  margin-bottom: 28px;
-}
-
-.result-text {
-  max-width: 420px;
-  color: var(--text);
-  font-size: 17px;
-  line-height: 2;
-  letter-spacing: .06em;
-}
-
-.result-note {
-  margin-top: 18px;
-  color: var(--muted);
-  font-size: 13px;
-  line-height: 1.8;
-}
-
-.restart-btn {
-  margin-top: 42px;
-}
-
-/* 手机适配 */
+/* 结果页：身份揭晓 */
+.result { align-items: center; justify-content: center; text-align: center; padding: 68px 8px; }
+.result-label { color: var(--gold); font-size: 12px; letter-spacing: .42em; margin-bottom: 34px; }
+.result-intro { color: #82765f; font-size: 14px; letter-spacing: .16em; margin-bottom: 18px; }
+.result-title { color: var(--ink); font-size: clamp(42px, 9vw, 56px); font-weight: 800; letter-spacing: .18em; text-indent: .18em; margin-bottom: 27px; }
+.result-line { width: 68%; height: 1px; background: linear-gradient(to right, transparent, rgba(155,131,92,.65), transparent); margin-bottom: 30px; }
+.result-text { max-width: 420px; color: var(--text); font-size: 17px; line-height: 2.15; letter-spacing: .075em; }
+.result-note { margin-top: 25px; color: #8c8069; font-size: 13px; line-height: 1.9; letter-spacing: .08em; }
+.restart-btn { margin-top: 46px; }
 
 @media (max-width: 520px) {
-  .page {
-    padding-left: 20px;
-    padding-right: 20px;
-    box-shadow: none;
-  }
-
-  .home {
-    padding: 38px 0 30px;
-  }
-
-  .home-title {
-    font-size: 58px;
-  }
-
-  .home-subtitle {
-    font-size: 14px;
-  }
-
-  .divider {
-    margin: 34px 0 24px;
-  }
-
-  .poem {
-    gap: 4px;
-    line-height: 1.8;
-  }
-
-  .home-question {
-    margin-top: 30px;
-  }
-
-  .actions {
-    margin-top: 34px;
-  }
-
-  .cta-btn {
-    min-width: 200px;
-    height: 50px;
-    font-size: 16px;
-  }
-
-  .quiz {
-    padding-top: 28px;
-  }
-
-  .question-area {
-    padding-top: 48px;
-  }
-
-  .question-title {
-    margin-bottom: 26px;
-  }
-
-  .option {
-    min-height: 68px;
-    padding: 12px 14px;
-    font-size: 16px;
-  }
-
-  .option-mark {
-    margin-right: 13px;
-  }
-
-  .quiz-bottom {
-    padding-top: 34px;
-  }
+  .page { padding-left: 23px; padding-right: 23px; box-shadow: none; }
+  .page::before, .page::after { left: 12px; right: 12px; }
+  .home { padding: 58px 0 54px; }
+  .home-title { margin-top: 29px; font-size: 68px; }
+  .home-poem { margin-top: 45px; font-size: 17px; letter-spacing: .09em; }
+  .home-question { margin-top: 38px; font-size: 13px; }
+  .actions { margin-top: 26px; }
+  .cta-btn { min-width: 205px; height: 52px; font-size: 16px; }
+  .home-foot { margin-top: 29px; }
+  .quiz { padding-top: 48px; }
+  .question-area { padding-top: 55px; }
+  .question-title { margin-bottom: 27px; font-size: 24px; }
+  .option { min-height: 66px; padding: 12px 13px; font-size: 15px; }
+  .option-mark { margin-right: 13px; }
+  .quiz-bottom { padding-top: 34px; }
+  .result { padding-top: 58px; padding-bottom: 58px; }
 }
-
-@media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
-    animation-duration: .01ms !important;
-    transition-duration: .01ms !important;
-  }
+@media (max-height: 720px) and (min-width: 521px) {
+  .home { padding-top: 42px; padding-bottom: 42px; }
+  .home-poem { margin-top: 34px; }
+  .home-question { margin-top: 28px; }
 }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; } }
 </style>
 </head>
 
@@ -453,23 +152,21 @@ body {
   <!-- 首页 -->
   <section class="screen home active" id="homeScreen">
 
+    <p class="home-kicker">江 湖 录 · 卷 壹</p>
     <h1 class="home-title">众生相</h1>
-    <p class="home-subtitle">江湖里各色人等，你在其中是哪一相。</p>
+    <div class="title-mark"><span>✦</span></div>
 
-    <div class="divider"></div>
-
-    <div class="poem">
-      <p>天下熙熙，皆为利来。</p>
-      <p>江湖茫茫，各有归处。</p>
-      <p>有人仗剑而行，有人悬壶济世，</p>
-      <p>也有人不入门墙，自成一方天地。</p>
+    <div class="home-poem">
+      <p>山河万里，皆是江湖。</p>
+      <p>人心百转，各有其相。</p>
     </div>
 
-    <p class="home-question">若你身在此间，又会是谁？</p>
+    <p class="home-question">若命运递来一纸入场帖，<br>你可敢落名？</p>
 
     <div class="actions">
-      <button class="cta-btn" id="startBtn">踏入江湖</button>
+      <button class="cta-btn" id="startBtn">且入此局</button>
     </div>
+    <p class="home-foot">六 问 观 心 · 一 卷 照 见</p>
 
   </section>
 
@@ -485,7 +182,7 @@ body {
     </div>
 
     <div class="question-area">
-      <p class="question-number" id="questionNumber">第 1 问</p>
+      <p class="question-number" id="questionNumber">第一问 · 人心</p>
       <h2 class="question-title" id="questionTitle"></h2>
       <div class="options" id="options"></div>
     </div>
@@ -500,7 +197,8 @@ body {
   <!-- 结果页 -->
   <section class="screen result" id="resultScreen">
 
-    <p class="result-label">众 生 相</p>
+    <p class="result-label">众 生 相 · 终 卷</p>
+    <p class="result-intro">你在江湖中的身份是</p>
     <h2 class="result-title">江湖过客</h2>
 
     <div class="result-line"></div>
@@ -511,7 +209,7 @@ body {
       这里将呈现属于你的江湖身份。
     </p>
 
-    <p class="result-note">一入江湖，此后各有归途。</p>
+    <p class="result-note">「一入江湖，此后各有归途。」</p>
 
     <button class="cta-btn restart-btn" id="restartBtn">重新问心</button>
 
@@ -605,8 +303,10 @@ function renderQuestion() {
   document.getElementById("progressBar").style.width =
     ((currentQuestion + 1) / questions.length * 100) + "%";
 
+  const questionTopics = ["人心", "恩怨", "机缘", "立场", "名利", "归途"];
+  const chineseNumbers = ["一", "二", "三", "四", "五", "六"];
   document.getElementById("questionNumber").textContent =
-    "第 " + (currentQuestion + 1) + " 问";
+    "第" + chineseNumbers[currentQuestion] + "问 · " + questionTopics[currentQuestion];
 
   document.getElementById("questionTitle").textContent = question.title;
 
