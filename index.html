@@ -7,13 +7,21 @@
 <title>众生相 · 武侠世界观体验</title>
 
 <style>
+@font-face {
+  font-family: "HuiwenMincho";
+  src: url("./fonts/HuiwenMincho-subset.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+}
+
 :root {
   --paper: #f7f5ec;
   --ink: #1d3b32;
   --text: #3d443f;
   --muted: #858579;
   --line: rgba(29, 59, 50, 0.16);
-  --font: "Songti SC", "STSong", "Noto Serif CJK SC",
+  --font: "HuiwenMincho", "Songti SC", "STSong", "Noto Serif CJK SC",
           "Source Han Serif SC", "SimSun", serif;
 }
 
@@ -79,7 +87,7 @@ body {
 
 .home-title {
   color: var(--ink);
-  font-family: "Songti SC", "STSong", "SimSun", serif;
+  font-family: "HuiwenMincho", "Songti SC", "STSong", "SimSun", serif;
   font-size: clamp(54px, 12vw, 72px);
   font-weight: 900;
   letter-spacing: .2em;
