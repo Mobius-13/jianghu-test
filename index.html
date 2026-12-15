@@ -4,30 +4,17 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>江湖录 · 武侠世界观体验</title>
+<title>众生相 · 武侠世界观体验</title>
 
 <style>
-@font-face {
-  font-family: "TsangerJinKai";
-  src:
-    local("TsangerJinKai03-W04"),
-    local("TsangerJinKai03"),
-    url("./fonts/TsangerJinKai03.woff2") format("woff2");
-  font-weight: 400 700;
-  font-display: swap;
-}
-
 :root {
   --paper: #f7f5ec;
-  --paper-deep: #efede2;
-  --outer-bg: #e5e3d8;
   --ink: #1d3b32;
-  --ink-hover: #294d41;
   --text: #3d443f;
   --muted: #858579;
-  --light-muted: #aaa99d;
   --line: rgba(29, 59, 50, 0.16);
-  --font-kai: "Songti SC", "STSong", "Noto Serif CJK SC", "Source Han Serif SC", "SimSun", serif;
+  --font: "Songti SC", "STSong", "Noto Serif CJK SC",
+          "Source Han Serif SC", "SimSun", serif;
 }
 
 * {
@@ -44,22 +31,18 @@ body {
   min-height: 100dvh;
   display: flex;
   justify-content: center;
-  background:
-    radial-gradient(circle at 50% 0%, rgba(255,255,255,.45), transparent 55%),
-    var(--outer-bg);
+  background: #e5e3d8;
   color: var(--text);
-  font-family: var(--font-kai);
+  font-family: var(--font);
   -webkit-font-smoothing: antialiased;
 }
 
 .page {
-  position: relative;
   width: min(100%, 640px);
   min-height: 100dvh;
   padding: 0 24px env(safe-area-inset-bottom, 24px);
   display: flex;
   flex-direction: column;
-  overflow: hidden;
   background-color: var(--paper);
   background-image:
     url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='.035'/%3E%3C/svg%3E"),
@@ -68,13 +51,12 @@ body {
   box-shadow: 0 0 60px rgba(40,45,38,.06);
 }
 
-/* 页面切换 */
 .screen {
   display: none;
   flex: 1;
   flex-direction: column;
   min-height: 100dvh;
-  animation: fadeUp .45s ease both;
+  animation: fadeUp .4s ease both;
 }
 
 .screen.active {
@@ -87,6 +69,7 @@ body {
 }
 
 /* 首页 */
+
 .home {
   align-items: center;
   justify-content: center;
@@ -96,18 +79,27 @@ body {
 
 .home-title {
   color: var(--ink);
-  font-size: clamp(48px, 10vw, 66px);
-  font-weight: 700;
+  font-family: "Songti SC", "STSong", "SimSun", serif;
+  font-size: clamp(54px, 12vw, 72px);
+  font-weight: 900;
   letter-spacing: .2em;
   text-indent: .2em;
   line-height: 1.2;
-  margin-bottom: 0;
+  text-shadow: .6px 0 currentColor, -.3px 0 currentColor;
+}
+
+.home-subtitle {
+  margin-top: 12px;
+  color: var(--muted);
+  font-size: 15px;
+  letter-spacing: .08em;
+  line-height: 1.8;
 }
 
 .divider {
   width: 100%;
   height: 1px;
-  margin: 42px 0 30px;
+  margin: 40px 0 28px;
   background: linear-gradient(
     to right,
     transparent,
@@ -119,11 +111,11 @@ body {
 .poem {
   display: flex;
   flex-direction: column;
-  gap: 5px;
+  gap: 4px;
   color: var(--text);
   font-size: clamp(16px, 2.5vw, 18px);
   line-height: 1.8;
-  letter-spacing: .08em;
+  letter-spacing: .06em;
 }
 
 .poem p {
@@ -131,15 +123,14 @@ body {
 }
 
 .home-question {
-  margin-top: 34px;
+  margin-top: 32px;
   color: var(--ink);
   font-size: clamp(17px, 2.8vw, 20px);
-  letter-spacing: .12em;
-  text-indent: .12em;
+  letter-spacing: .1em;
 }
 
 .actions {
-  margin-top: 38px;
+  margin-top: 36px;
 }
 
 .cta-btn {
@@ -154,10 +145,10 @@ body {
   border-radius: 2px;
   background: var(--ink);
   color: #f6f3e9;
-  font-family: inherit;
+  font-family: var(--font);
   font-size: 17px;
-  letter-spacing: .26em;
-  text-indent: .26em;
+  letter-spacing: .22em;
+  text-indent: .22em;
   cursor: pointer;
   box-shadow: 0 8px 22px rgba(29,59,50,.14);
   transition: .25s ease;
@@ -172,11 +163,12 @@ body {
 }
 
 .cta-btn:hover {
-  background: var(--ink-hover);
+  background: #294d41;
   transform: translateY(-1px);
 }
 
 /* 答题页 */
+
 .quiz {
   padding: 34px 0 38px;
 }
@@ -206,14 +198,14 @@ body {
 }
 
 .question-area {
-  padding-top: 62px;
+  padding-top: 58px;
 }
 
 .question-number {
   color: #9b906b;
   font-size: 15px;
   letter-spacing: .12em;
-  margin-bottom: 28px;
+  margin-bottom: 26px;
 }
 
 .question-title {
@@ -222,7 +214,7 @@ body {
   line-height: 1.65;
   letter-spacing: .04em;
   font-weight: 700;
-  margin-bottom: 32px;
+  margin-bottom: 30px;
 }
 
 .options {
@@ -241,7 +233,7 @@ body {
   background: rgba(255,255,255,.28);
   color: var(--text);
   text-align: left;
-  font-family: inherit;
+  font-family: var(--font);
   font-size: 17px;
   letter-spacing: .03em;
   cursor: pointer;
@@ -294,9 +286,9 @@ body {
   border: 1px solid var(--line);
   background: transparent;
   color: var(--ink);
-  font-family: inherit;
+  font-family: var(--font);
   font-size: 16px;
-  letter-spacing: .12em;
+  letter-spacing: .1em;
   cursor: pointer;
   transition: .2s ease;
 }
@@ -313,11 +305,12 @@ body {
 }
 
 .nav-btn:not(:disabled):hover {
-  background: var(--ink-hover);
+  background: #294d41;
   color: var(--paper);
 }
 
 /* 结果页 */
+
 .result {
   align-items: center;
   justify-content: center;
@@ -335,6 +328,7 @@ body {
 .result-title {
   color: var(--ink);
   font-size: clamp(36px, 8vw, 48px);
+  font-weight: 900;
   letter-spacing: .16em;
   margin-bottom: 24px;
 }
@@ -365,7 +359,8 @@ body {
   margin-top: 42px;
 }
 
-/* 手机端 */
+/* 手机适配 */
+
 @media (max-width: 520px) {
   .page {
     padding-left: 20px;
@@ -375,6 +370,14 @@ body {
 
   .home {
     padding: 38px 0 30px;
+  }
+
+  .home-title {
+    font-size: 58px;
+  }
+
+  .home-subtitle {
+    font-size: 14px;
   }
 
   .divider {
@@ -405,11 +408,11 @@ body {
   }
 
   .question-area {
-    padding-top: 52px;
+    padding-top: 48px;
   }
 
   .question-title {
-    margin-bottom: 28px;
+    margin-bottom: 26px;
   }
 
   .option {
@@ -441,7 +444,9 @@ body {
 
   <!-- 首页 -->
   <section class="screen home active" id="homeScreen">
-    <h1 class="home-title">江湖录</h1>
+
+    <h1 class="home-title">众生相</h1>
+    <p class="home-subtitle">江湖里各色人等，你在其中是哪一相。</p>
 
     <div class="divider"></div>
 
@@ -457,10 +462,12 @@ body {
     <div class="actions">
       <button class="cta-btn" id="startBtn">踏入江湖</button>
     </div>
+
   </section>
 
   <!-- 答题页 -->
   <section class="screen quiz" id="quizScreen">
+
     <div class="quiz-top">
       <span id="progressText">01 / 06</span>
     </div>
@@ -479,20 +486,27 @@ body {
       <button class="nav-btn" id="prevBtn" disabled>上一问</button>
       <button class="nav-btn primary" id="nextBtn" disabled>下一问</button>
     </div>
+
   </section>
 
   <!-- 结果页 -->
   <section class="screen result" id="resultScreen">
-    <p class="result-label">江 湖 录</p>
+
+    <p class="result-label">众 生 相</p>
     <h2 class="result-title">江湖过客</h2>
+
     <div class="result-line"></div>
+
     <p class="result-text">
       你的江湖故事，尚待落笔。<br>
       待完整身份体系与题库设定完成后，<br>
       这里将呈现属于你的江湖身份。
     </p>
-    <p class="result-note">一念入江湖，此后各有归途。</p>
+
+    <p class="result-note">一入江湖，此后各有归途。</p>
+
     <button class="cta-btn restart-btn" id="restartBtn">重新问心</button>
+
   </section>
 
 </main>
@@ -567,6 +581,7 @@ function showScreen(screen) {
   [homeScreen, quizScreen, resultScreen].forEach(item => {
     item.classList.remove("active");
   });
+
   screen.classList.add("active");
   window.scrollTo({ top: 0, behavior: "smooth" });
 }
