@@ -4,15 +4,15 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<meta name="theme-color" content="#1d3b32">
-<title>此间客 · 原创武侠世界观体验</title>
+<title>江湖录 · 武侠世界观体验</title>
 
 <style>
 @font-face {
   font-family: "TsangerJinKai";
-  src: local("TsangerJinKai03-W04"),
-       local("TsangerJinKai03"),
-       url("./fonts/TsangerJinKai03.woff2") format("woff2");
+  src:
+    local("TsangerJinKai03-W04"),
+    local("TsangerJinKai03"),
+    url("./fonts/TsangerJinKai03.woff2") format("woff2");
   font-weight: 400 700;
   font-display: swap;
 }
@@ -24,12 +24,10 @@
   --ink: #1d3b32;
   --ink-hover: #294d41;
   --text: #3d443f;
-  --muted: #7f8177;
-  --light-muted: #9b9a8f;
-  --cinnabar: #a13e2d;
-  --gold: #a18b5d;
-  --line: rgba(29,59,50,.16);
-  --font-kai: "TsangerJinKai","Kaiti SC","STKaiti","KaiTi","FangSong",serif;
+  --muted: #858579;
+  --light-muted: #aaa99d;
+  --line: rgba(29, 59, 50, 0.16);
+  --font-kai: "TsangerJinKai", "Kaiti SC", "STKaiti", "KaiTi", "FangSong", serif;
 }
 
 * {
@@ -43,188 +41,101 @@ html, body {
 }
 
 body {
+  min-height: 100dvh;
+  display: flex;
+  justify-content: center;
   background:
     radial-gradient(circle at 50% 0%, rgba(255,255,255,.45), transparent 55%),
     var(--outer-bg);
   color: var(--text);
   font-family: var(--font-kai);
   -webkit-font-smoothing: antialiased;
-  text-rendering: optimizeLegibility;
-}
-
-button {
-  font-family: inherit;
 }
 
 .page {
   position: relative;
-  width: min(100%,640px);
+  width: min(100%, 640px);
   min-height: 100dvh;
-  margin: 0 auto;
+  padding: 0 24px env(safe-area-inset-bottom, 24px);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
   background-color: var(--paper);
   background-image:
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E"),
-    radial-gradient(circle at 50% 18%,rgba(255,255,255,.55),transparent 62%),
-    linear-gradient(180deg,#f8f6ee 0%,#f5f2e8 100%);
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='.035'/%3E%3C/svg%3E"),
+    radial-gradient(circle at 50% 18%, rgba(255,255,255,.55), transparent 62%),
+    linear-gradient(180deg, #f8f6ee 0%, #f5f2e8 100%);
   box-shadow: 0 0 60px rgba(40,45,38,.06);
-  display: flex;
-  flex-direction: column;
-  padding: 0 24px env(safe-area-inset-bottom,24px);
-  overflow: hidden;
 }
 
-.page::before,
-.page::after {
-  content: "";
-  position: absolute;
-  inset: 18px;
-  pointer-events: none;
-  opacity: .55;
-  z-index: 5;
-}
-
-.page::before {
-  border-top: 1px solid var(--line);
-  border-left: 1px solid var(--line);
-  clip-path: polygon(0 0,46px 0,46px 1px,1px 1px,1px 46px,0 46px);
-}
-
-.page::after {
-  border-bottom: 1px solid var(--line);
-  border-right: 1px solid var(--line);
-  clip-path: polygon(100% 100%,calc(100% - 46px) 100%,calc(100% - 46px) calc(100% - 1px),calc(100% - 1px) calc(100% - 1px),calc(100% - 1px) calc(100% - 46px),100% calc(100% - 46px));
-}
-
-.topbar {
-  height: 54px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  border-bottom: 1px solid rgba(29,59,50,.07);
-  color: #777a70;
-  font-size: 13px;
-  letter-spacing: .38em;
-  flex-shrink: 0;
-}
-
-.view {
+/* 页面切换 */
+.screen {
+  display: none;
   flex: 1;
-  display: flex;
   flex-direction: column;
-  position: relative;
-  z-index: 1;
-  animation: fadeUp .55s ease both;
+  min-height: 100dvh;
+  animation: fadeUp .45s ease both;
 }
 
-.hidden {
-  display: none !important;
+.screen.active {
+  display: flex;
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
 }
 
 /* 首页 */
-
 .home {
-  justify-content: center;
   align-items: center;
+  justify-content: center;
   text-align: center;
-  padding: 34px 0 28px;
+  padding: 42px 0 38px;
 }
 
-.seal {
-  width: 44px;
-  height: 44px;
-  border: 1.5px solid rgba(161,62,45,.82);
-  border-radius: 2px;
-  color: var(--cinnabar);
-  display: grid;
-  place-items: center;
-  font-size: 14px;
-  line-height: 1.15;
-  letter-spacing: .08em;
-  transform: rotate(-2.5deg);
-  margin-bottom: 24px;
-  box-shadow: inset 0 0 0 1px rgba(161,62,45,.08);
-}
-
-.seal span {
-  display: block;
-  font-weight: 600;
-}
-
-.title {
+.home-title {
   color: var(--ink);
-  font-size: clamp(42px,8vw,60px);
+  font-size: clamp(48px, 10vw, 66px);
   font-weight: 700;
-  letter-spacing: .16em;
-  text-indent: .16em;
-  line-height: 1.18;
-  margin-bottom: 16px;
-}
-
-.subtitle {
-  color: var(--muted);
-  font-size: 15px;
-  letter-spacing: .22em;
-  text-indent: .22em;
-  line-height: 1.8;
+  letter-spacing: .2em;
+  text-indent: .2em;
+  line-height: 1.2;
+  margin-bottom: 0;
 }
 
 .divider {
   width: 100%;
-  display: flex;
-  align-items: center;
-  gap: 16px;
-  margin: 34px 0 32px;
-}
-
-.divider::before,
-.divider::after {
-  content: "";
-  flex: 1;
   height: 1px;
-}
-
-.divider::before {
-  background: linear-gradient(to right,transparent,rgba(29,59,50,.28));
-}
-
-.divider::after {
-  background: linear-gradient(to left,transparent,rgba(29,59,50,.28));
-}
-
-.divider-inner {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  color: #8d6a58;
-  font-size: 14px;
-  letter-spacing: .34em;
-  white-space: nowrap;
-}
-
-.divider-inner::before,
-.divider-inner::after {
-  content: "";
-  width: 3px;
-  height: 3px;
-  background: rgba(141,106,88,.65);
-  transform: rotate(45deg);
+  margin: 42px 0 30px;
+  background: linear-gradient(
+    to right,
+    transparent,
+    rgba(29,59,50,.28),
+    transparent
+  );
 }
 
 .poem {
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 5px;
   color: var(--text);
-  font-size: clamp(16px,2.5vw,18px);
-  line-height: 1.95;
+  font-size: clamp(16px, 2.5vw, 18px);
+  line-height: 1.8;
   letter-spacing: .08em;
 }
 
-.question-intro {
+.poem p {
+  margin: 0;
+}
+
+.home-question {
   margin-top: 34px;
   color: var(--ink);
-  font-size: clamp(17px,2.8vw,19px);
+  font-size: clamp(17px, 2.8vw, 20px);
   letter-spacing: .12em;
+  text-indent: .12em;
 }
 
 .actions {
@@ -239,16 +150,17 @@ button {
   min-width: 218px;
   height: 54px;
   padding: 0 36px;
-  background: var(--ink);
-  color: #f6f3e9;
-  font-size: 17px;
-  letter-spacing: .26em;
   border: 1px solid rgba(255,255,255,.08);
   border-radius: 2px;
+  background: var(--ink);
+  color: #f6f3e9;
+  font-family: inherit;
+  font-size: 17px;
+  letter-spacing: .26em;
+  text-indent: .26em;
   cursor: pointer;
-  overflow: hidden;
-  transition: .28s ease;
   box-shadow: 0 8px 22px rgba(29,59,50,.14);
+  transition: .25s ease;
 }
 
 .cta-btn::before {
@@ -262,354 +174,261 @@ button {
 .cta-btn:hover {
   background: var(--ink-hover);
   transform: translateY(-1px);
-  box-shadow: 0 12px 26px rgba(29,59,50,.2);
 }
 
-.footnote {
-  text-align: center;
-  color: var(--light-muted);
-  font-size: 12px;
-  letter-spacing: .08em;
-  line-height: 1.7;
-  padding: 0 12px 22px;
-}
-
-/* 答题页面 */
-
+/* 答题页 */
 .quiz {
-  padding: 30px 0 36px;
+  padding: 34px 0 38px;
 }
 
-.quiz-meta {
+.quiz-top {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  color: var(--muted);
-  font-size: 13px;
-  letter-spacing: .16em;
-}
-
-.quiz-brand {
-  color: var(--ink);
-}
-
-.quiz-count {
-  color: var(--gold);
-  font-size: 14px;
-  letter-spacing: .1em;
-}
-
-.progress-wrap {
-  margin-top: 17px;
-  position: relative;
+  justify-content: flex-end;
+  color: #9b906b;
+  font-size: 17px;
+  letter-spacing: .12em;
+  padding: 4px 2px 18px;
 }
 
 .progress-track {
-  height: 2px;
-  background: #dedfd3;
+  width: 100%;
+  height: 3px;
+  background: rgba(29,59,50,.12);
   overflow: hidden;
 }
 
-.progress-fill {
+.progress-bar {
+  width: 16.666%;
   height: 100%;
-  width: 0;
   background: var(--ink);
-  transition: width .35s ease;
-}
-
-.progress-leaf {
-  text-align: right;
-  font-size: 13px;
-  color: #7d9178;
-  margin-top: 7px;
-  letter-spacing: 3px;
+  transition: width .3s ease;
 }
 
 .question-area {
-  margin-top: 52px;
-  animation: fadeUp .35s ease both;
+  padding-top: 62px;
 }
 
-.question-label {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  color: var(--gold);
-  font-size: 13px;
-  letter-spacing: .2em;
-  margin-bottom: 20px;
+.question-number {
+  color: #9b906b;
+  font-size: 15px;
+  letter-spacing: .12em;
+  margin-bottom: 28px;
 }
 
-.bamboo-mark {
-  color: #758d70;
-  font-size: 19px;
-  letter-spacing: 0;
-}
-
-.question-text {
+.question-title {
   color: var(--ink);
-  font-size: clamp(22px,5vw,27px);
-  font-weight: 600;
-  line-height: 1.75;
-  letter-spacing: .06em;
-  min-height: 82px;
-}
-
-.question-hint {
-  color: var(--light-muted);
-  font-size: 13px;
-  letter-spacing: .1em;
-  margin-top: 10px;
+  font-size: clamp(23px, 5vw, 29px);
+  line-height: 1.65;
+  letter-spacing: .04em;
+  font-weight: 700;
+  margin-bottom: 32px;
 }
 
 .options {
-  display: grid;
-  gap: 13px;
-  margin-top: 35px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
 }
 
 .option {
-  position: relative;
   display: flex;
   align-items: center;
-  gap: 15px;
-  min-height: 62px;
+  width: 100%;
+  min-height: 72px;
   padding: 14px 18px;
-  background: rgba(255,255,255,.35);
-  border: 1px solid rgba(29,59,50,.15);
-  color: #4c554d;
-  font-size: 15px;
-  line-height: 1.7;
+  border: 1px solid rgba(90,94,82,.22);
+  background: rgba(255,255,255,.28);
+  color: var(--text);
+  text-align: left;
+  font-family: inherit;
+  font-size: 17px;
+  letter-spacing: .03em;
   cursor: pointer;
-  transition: background .2s,border-color .2s,transform .2s;
+  transition: .2s ease;
 }
 
 .option:hover {
-  background: #f0f1e8;
-  border-color: #82927e;
-  transform: translateX(2px);
+  border-color: rgba(29,59,50,.48);
+  background: rgba(29,59,50,.035);
 }
 
 .option.selected {
-  background: #e9eee5;
   border-color: var(--ink);
+  background: rgba(29,59,50,.07);
   color: var(--ink);
 }
 
-.option-letter {
-  width: 25px;
-  height: 25px;
-  flex: 0 0 25px;
+.option-mark {
+  flex-shrink: 0;
   display: grid;
   place-items: center;
-  border: 1px solid #c7cbbd;
+  width: 32px;
+  height: 32px;
+  margin-right: 16px;
+  border: 1px solid rgba(90,94,82,.32);
   border-radius: 50%;
-  color: #899080;
-  font-size: 12px;
-  transition: .2s;
-}
-
-.option.selected .option-letter {
-  background: var(--ink);
-  border-color: var(--ink);
-  color: #f7f5ec;
-}
-
-.option-check {
-  margin-left: auto;
-  color: var(--ink);
-  opacity: 0;
-  font-size: 16px;
-}
-
-.option.selected .option-check {
-  opacity: 1;
-}
-
-.quiz-actions {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  margin-top: 42px;
-  padding-top: 20px;
-  border-top: 1px solid rgba(29,59,50,.1);
-}
-
-.back-btn {
-  background: transparent;
-  border: 0;
-  color: #858a7d;
-  font-size: 14px;
-  letter-spacing: .12em;
-  padding: 12px 0;
-  cursor: pointer;
-}
-
-.back-btn:disabled {
-  opacity: .25;
-  cursor: default;
-}
-
-.next-btn {
-  min-width: 130px;
-  height: 44px;
-  background: var(--ink);
-  color: #f7f5ec;
-  border: 0;
-  padding: 0 20px;
-  font-size: 14px;
-  letter-spacing: .2em;
-  cursor: pointer;
-  transition: .2s;
-}
-
-.next-btn:hover {
-  background: var(--ink-hover);
-}
-
-.next-btn:disabled {
-  opacity: .4;
-  cursor: default;
-}
-
-/* 结果页面 */
-
-.result {
-  justify-content: center;
-  align-items: center;
-  text-align: center;
-  padding: 42px 4px 35px;
-}
-
-.result-kicker {
-  color: var(--gold);
-  font-size: 13px;
-  letter-spacing: .35em;
-}
-
-.result-seal {
-  width: 48px;
-  height: 48px;
-  display: grid;
-  place-items: center;
-  border: 1px solid var(--cinnabar);
-  color: var(--cinnabar);
+  color: #898b7f;
   font-size: 15px;
-  line-height: 1.3;
-  writing-mode: vertical-rl;
-  margin: 26px auto 20px;
-  transform: rotate(-2deg);
 }
 
-.result-name {
+.option.selected .option-mark {
+  border-color: var(--ink);
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.quiz-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  margin-top: auto;
+  padding-top: 42px;
+}
+
+.nav-btn {
+  min-width: 112px;
+  height: 46px;
+  padding: 0 20px;
+  border: 1px solid var(--line);
+  background: transparent;
   color: var(--ink);
-  font-size: clamp(30px,7vw,40px);
-  letter-spacing: .16em;
-  margin: 10px 0 14px;
-}
-
-.result-subtitle {
-  color: var(--gold);
-  font-size: 14px;
-  letter-spacing: .18em;
-}
-
-.result-divider {
-  margin: 32px 0;
-}
-
-.result-desc {
-  color: #596157;
+  font-family: inherit;
   font-size: 16px;
-  line-height: 2.2;
-  letter-spacing: .04em;
-  text-align: left;
-  width: 100%;
-  padding: 0 8px;
+  letter-spacing: .12em;
+  cursor: pointer;
+  transition: .2s ease;
+}
+
+.nav-btn.primary {
+  border-color: var(--ink);
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.nav-btn:disabled {
+  opacity: .28;
+  cursor: not-allowed;
+}
+
+.nav-btn:not(:disabled):hover {
+  background: var(--ink-hover);
+  color: var(--paper);
+}
+
+/* 结果页 */
+.result {
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 54px 8px;
+}
+
+.result-label {
+  color: #9b906b;
+  font-size: 15px;
+  letter-spacing: .3em;
+  margin-bottom: 28px;
+}
+
+.result-title {
+  color: var(--ink);
+  font-size: clamp(36px, 8vw, 48px);
+  letter-spacing: .16em;
+  margin-bottom: 24px;
+}
+
+.result-line {
+  width: 72%;
+  height: 1px;
+  background: linear-gradient(to right, transparent, var(--line), transparent);
+  margin-bottom: 28px;
+}
+
+.result-text {
+  max-width: 420px;
+  color: var(--text);
+  font-size: 17px;
+  line-height: 2;
+  letter-spacing: .06em;
 }
 
 .result-note {
-  margin-top: 28px;
-  color: #96988c;
-  font-size: 12px;
-  letter-spacing: .12em;
+  margin-top: 18px;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.8;
 }
 
-.result .actions {
-  margin-top: 32px;
+.restart-btn {
+  margin-top: 42px;
 }
 
-/* 动画 */
-
-@keyframes fadeUp {
-  from { opacity: 0; transform: translateY(10px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-
-@keyframes fadeDown {
-  from { opacity: 0; transform: translateY(-6px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-
-@media(max-width:520px) {
+/* 手机端 */
+@media (max-width: 520px) {
   .page {
     padding-left: 20px;
     padding-right: 20px;
     box-shadow: none;
   }
 
-  .page::before,
-  .page::after {
-    inset: 12px;
-  }
-
-  .topbar {
-    height: 48px;
-    font-size: 12px;
-  }
-
   .home {
-    padding: 26px 0 20px;
+    padding: 38px 0 30px;
   }
 
-  .quiz {
-    padding-top: 25px;
+  .divider {
+    margin: 34px 0 24px;
   }
 
-  .question-area {
-    margin-top: 40px;
+  .poem {
+    gap: 4px;
+    line-height: 1.8;
   }
 
-  .question-text {
-    min-height: 0;
-  }
-
-  .options {
-    gap: 11px;
-    margin-top: 27px;
-  }
-
-  .option {
-    min-height: 58px;
-    padding: 12px 13px;
-    font-size: 14px;
-  }
-
-  .quiz-actions {
+  .home-question {
     margin-top: 30px;
   }
 
-  .next-btn {
-    min-width: 116px;
+  .actions {
+    margin-top: 34px;
   }
 
-  .footnote {
-    padding-bottom: calc(18px + env(safe-area-inset-bottom,0px));
+  .cta-btn {
+    min-width: 200px;
+    height: 50px;
+    font-size: 16px;
+  }
+
+  .quiz {
+    padding-top: 28px;
+  }
+
+  .question-area {
+    padding-top: 52px;
+  }
+
+  .question-title {
+    margin-bottom: 28px;
+  }
+
+  .option {
+    min-height: 68px;
+    padding: 12px 14px;
+    font-size: 16px;
+  }
+
+  .option-mark {
+    margin-right: 13px;
+  }
+
+  .quiz-bottom {
+    padding-top: 34px;
   }
 }
 
-@media(prefers-reduced-motion:reduce) {
-  *,*::before,*::after {
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
     animation-duration: .01ms !important;
     transition-duration: .01ms !important;
   }
@@ -620,107 +439,69 @@ button {
 <body>
 <main class="page">
 
-<header class="topbar">问 心 · 武 侠 世 界 观</header>
+  <!-- 首页 -->
+  <section class="screen home active" id="homeScreen">
+    <h1 class="home-title">江湖录</h1>
 
-<!-- 首页 -->
-<section class="view home" id="home">
+    <div class="divider"></div>
 
-  <div class="seal" aria-hidden="true">
-    <span>入</span><span>局</span>
-  </div>
+    <div class="poem">
+      <p>天下熙熙，皆为利来。</p>
+      <p>江湖茫茫，各有归处。</p>
+      <p>有人仗剑而行，有人悬壶济世，</p>
+      <p>也有人不入门墙，自成一方天地。</p>
+    </div>
 
-  <h1 class="title">此间客</h1>
-  <p class="subtitle">一纸入江湖 · 此生皆是客</p>
+    <p class="home-question">若你身在此间，又会是谁？</p>
 
-  <div class="divider">
-    <span class="divider-inner">问心</span>
-  </div>
+    <div class="actions">
+      <button class="cta-btn" id="startBtn">踏入江湖</button>
+    </div>
+  </section>
 
-  <div class="poem">
-    <p>天下熙熙，皆为利来。</p>
-    <p>江湖茫茫，各有归处。</p>
-    <p>有人仗剑而行，有人悬壶济世，</p>
-    <p>也有人不入门墙，自成一方天地。</p>
-  </div>
+  <!-- 答题页 -->
+  <section class="screen quiz" id="quizScreen">
+    <div class="quiz-top">
+      <span id="progressText">01 / 06</span>
+    </div>
 
-  <p class="question-intro">若你身在此间，又会是谁？</p>
-
-  <div class="actions">
-    <button class="cta-btn" onclick="startQuiz()">执笔入局</button>
-  </div>
-
-</section>
-
-<!-- 答题页面 -->
-<section class="view quiz hidden" id="quiz">
-
-  <div class="quiz-meta">
-    <span class="quiz-brand">此间客 · 问心</span>
-    <span class="quiz-count" id="count">01 / 06</span>
-  </div>
-
-  <div class="progress-wrap">
     <div class="progress-track">
-      <div class="progress-fill" id="progress"></div>
-    </div>
-    <div class="progress-leaf">❧ 竹影随行</div>
-  </div>
-
-  <div class="question-area" id="questionArea">
-    <div class="question-label">
-      <span class="bamboo-mark">❧</span>
-      <span id="questionNo">第一问</span>
+      <div class="progress-bar" id="progressBar"></div>
     </div>
 
-    <h2 class="question-text" id="questionText"></h2>
+    <div class="question-area">
+      <p class="question-number" id="questionNumber">第 1 问</p>
+      <h2 class="question-title" id="questionTitle"></h2>
+      <div class="options" id="options"></div>
+    </div>
 
-    <p class="question-hint">择一而答，随心即可。</p>
+    <div class="quiz-bottom">
+      <button class="nav-btn" id="prevBtn" disabled>上一问</button>
+      <button class="nav-btn primary" id="nextBtn" disabled>下一问</button>
+    </div>
+  </section>
 
-    <div class="options" id="options"></div>
-  </div>
-
-  <div class="quiz-actions">
-    <button class="back-btn" id="backBtn" onclick="previous()">← 上一问</button>
-    <button class="next-btn" id="nextBtn" onclick="next()">下一问 →</button>
-  </div>
-
-</section>
-
-<!-- 结果页面 -->
-<section class="view result hidden" id="result">
-
-  <div class="result-kicker">此间客 · 江湖档案</div>
-
-  <div class="result-seal">问心</div>
-
-  <h2 class="result-name" id="resultName">江湖过客</h2>
-  <p class="result-subtitle" id="resultSubtitle">你的江湖故事，才刚刚开始</p>
-
-  <div class="divider result-divider">
-    <span class="divider-inner">人物小传</span>
-  </div>
-
-  <p class="result-desc" id="resultDesc"></p>
-
-  <p class="result-note">江湖路远 · 诸位珍重</p>
-
-  <div class="actions">
-    <button class="cta-btn" onclick="restart()">重新测算</button>
-  </div>
-
-</section>
-
-<footer class="footnote">
-  原创武侠世界观体验 · 题目与身份体系持续完善中
-</footer>
+  <!-- 结果页 -->
+  <section class="screen result" id="resultScreen">
+    <p class="result-label">江 湖 录</p>
+    <h2 class="result-title">江湖过客</h2>
+    <div class="result-line"></div>
+    <p class="result-text">
+      你的江湖故事，尚待落笔。<br>
+      待完整身份体系与题库设定完成后，<br>
+      这里将呈现属于你的江湖身份。
+    </p>
+    <p class="result-note">一念入江湖，此后各有归途。</p>
+    <button class="cta-btn restart-btn" id="restartBtn">重新问心</button>
+  </section>
 
 </main>
 
 <script>
 const questions = [
   {
-    q:"行走江湖，忽遇陌生人拦路求助，你会？",
-    a:[
+    title: "行走江湖，忽遇陌生人拦路求助，你会？",
+    options: [
       "立即上前，先救人再说",
       "先问清缘由，再作打算",
       "暗中观察，确认没有危险",
@@ -728,151 +509,151 @@ const questions = [
     ]
   },
   {
-    q:"若有人当众挑衅，你会？",
-    a:[
-      "当场回应，绝不退让",
-      "平静应对，不失分寸",
-      "暂且忍让，避免冲突",
-      "懒得理会，转身离开"
+    title: "若有人当众出言挑衅，你会？",
+    options: [
+      "当场回敬，不让半分",
+      "先弄清对方来意",
+      "暂且忍下，记住此事",
+      "不予理会，转身离开"
     ]
   },
   {
-    q:"若得到一件来历不明的宝物，你会？",
-    a:[
-      "先收下，日后再查明来历",
-      "打听清楚后再决定",
-      "交由可信之人保管",
-      "不感兴趣，原物奉还"
+    title: "若偶然得到一本武功秘籍，你会？",
+    options: [
+      "立刻研习，提升自身本领",
+      "仔细辨别真假与来历",
+      "暂时收好，以后再作打算",
+      "不感兴趣，交还或转赠"
     ]
   },
   {
-    q:"你最看重江湖中人的哪一点？",
-    a:[
-      "胆识与担当",
-      "分寸与智慧",
-      "守信与稳重",
-      "随性与自在"
+    title: "门派与个人之间发生利益冲突，你会？",
+    options: [
+      "以门派为重，服从安排",
+      "权衡利弊，再决定立场",
+      "坚持自己的判断，不轻易妥协",
+      "不愿卷入，尽早抽身"
     ]
   },
   {
-    q:"若受人委托，途中却发现事情另有隐情，你会？",
-    a:[
-      "查明真相，不惜违背原定计划",
-      "先弄清楚双方立场",
-      "按约定办事，避免节外生枝",
-      "事情太麻烦，尽早抽身"
+    title: "若有机会扬名江湖，你更愿意？",
+    options: [
+      "以武会友，争一个名声",
+      "凭真本事，自然会有人知晓",
+      "只求办成自己的事，不求虚名",
+      "最好无人知晓，清静自在"
     ]
   },
   {
-    q:"若有一日名动江湖，你最希望别人如何评价你？",
-    a:[
-      "侠义无双，敢作敢当",
-      "心思缜密，处事周全",
-      "可靠守信，值得托付",
-      "来去自由，不受拘束"
+    title: "若此生只能选择一种生活，你更倾向于？",
+    options: [
+      "仗剑四方，快意恩仇",
+      "寻一处归属，安稳度日",
+      "行医济世，做些有用之事",
+      "独来独往，不受拘束"
     ]
   }
 ];
 
-const chineseNumbers = [
-  "一","二","三","四","五","六",
-  "七","八","九","十"
-];
+const letters = ["甲", "乙", "丙", "丁"];
+let currentQuestion = 0;
+let answers = new Array(questions.length).fill(null);
 
-let current = 0;
-let answers = [];
+const homeScreen = document.getElementById("homeScreen");
+const quizScreen = document.getElementById("quizScreen");
+const resultScreen = document.getElementById("resultScreen");
 
-function showView(id) {
-  ["home","quiz","result"].forEach(name => {
-    document.getElementById(name).classList.toggle("hidden",name !== id);
+function showScreen(screen) {
+  [homeScreen, quizScreen, resultScreen].forEach(item => {
+    item.classList.remove("active");
   });
-  window.scrollTo({top:0,behavior:"smooth"});
-}
-
-function startQuiz() {
-  current = 0;
-  answers = [];
-  showView("quiz");
-  renderQuestion();
+  screen.classList.add("active");
+  window.scrollTo({ top: 0, behavior: "smooth" });
 }
 
 function renderQuestion() {
-  const item = questions[current];
+  const question = questions[currentQuestion];
 
-  document.getElementById("count").textContent =
-    String(current+1).padStart(2,"0") +
+  document.getElementById("progressText").textContent =
+    String(currentQuestion + 1).padStart(2, "0") +
     " / " +
-    String(questions.length).padStart(2,"0");
+    String(questions.length).padStart(2, "0");
 
-  document.getElementById("progress").style.width =
-    ((current+1)/questions.length*100)+"%";
+  document.getElementById("progressBar").style.width =
+    ((currentQuestion + 1) / questions.length * 100) + "%";
 
-  document.getElementById("questionNo").textContent =
-    "第"+(current+1)+"问";
+  document.getElementById("questionNumber").textContent =
+    "第 " + (currentQuestion + 1) + " 问";
 
-  document.getElementById("questionText").textContent = item.q;
+  document.getElementById("questionTitle").textContent = question.title;
 
-  document.getElementById("options").innerHTML =
-    item.a.map((answer,i)=>`
-      <button type="button"
-        class="option ${answers[current]===i?"selected":""}"
-        aria-pressed="${answers[current]===i}"
-        onclick="choose(${i})">
-        <span class="option-letter">${["甲","乙","丙","丁"][i]}</span>
-        <span>${answer}</span>
-        <span class="option-check">✓</span>
-      </button>
-    `).join("");
+  const optionsBox = document.getElementById("options");
+  optionsBox.innerHTML = "";
 
-  document.getElementById("backBtn").disabled = current === 0;
+  question.options.forEach((option, index) => {
+    const button = document.createElement("button");
+    button.className = "option";
 
-  document.getElementById("nextBtn").textContent =
-    current === questions.length-1 ? "完成问心 →" : "下一问 →";
+    if (answers[currentQuestion] === index) {
+      button.classList.add("selected");
+    }
+
+    const mark = document.createElement("span");
+    mark.className = "option-mark";
+    mark.textContent = letters[index];
+
+    const label = document.createElement("span");
+    label.textContent = option;
+
+    button.appendChild(mark);
+    button.appendChild(label);
+
+    button.addEventListener("click", () => {
+      answers[currentQuestion] = index;
+      renderQuestion();
+    });
+
+    optionsBox.appendChild(button);
+  });
+
+  document.getElementById("prevBtn").disabled = currentQuestion === 0;
+
+  const nextBtn = document.getElementById("nextBtn");
+  nextBtn.disabled = answers[currentQuestion] === null;
+  nextBtn.textContent =
+    currentQuestion === questions.length - 1 ? "查看结果" : "下一问";
 }
 
-function choose(index) {
-  answers[current] = index;
+document.getElementById("startBtn").addEventListener("click", () => {
+  currentQuestion = 0;
+  answers = new Array(questions.length).fill(null);
   renderQuestion();
-}
+  showScreen(quizScreen);
+});
 
-function next() {
-  if (answers[current] === undefined) {
-    alert("请先择一作答。");
-    return;
+document.getElementById("prevBtn").addEventListener("click", () => {
+  if (currentQuestion > 0) {
+    currentQuestion--;
+    renderQuestion();
   }
+});
 
-  if (current < questions.length-1) {
-    current++;
+document.getElementById("nextBtn").addEventListener("click", () => {
+  if (answers[currentQuestion] === null) return;
+
+  if (currentQuestion < questions.length - 1) {
+    currentQuestion++;
     renderQuestion();
   } else {
-    showResult();
+    showScreen(resultScreen);
   }
-}
+});
 
-function previous() {
-  if (current > 0) {
-    current--;
-    renderQuestion();
-  }
-}
-
-function showResult() {
-  showView("result");
-
-  document.getElementById("resultName").textContent = "江湖过客";
-  document.getElementById("resultSubtitle").textContent =
-    "此为视觉测试版本";
-
-  document.getElementById("resultDesc").textContent =
-    "你已走过六道问心之题。真正的江湖身份、门派归属、武学路数与人物小传，将在正式题库和江湖设定完成后生成。";
-}
-
-function restart() {
-  current = 0;
-  answers = [];
-  showView("home");
-}
+document.getElementById("restartBtn").addEventListener("click", () => {
+  currentQuestion = 0;
+  answers = new Array(questions.length).fill(null);
+  showScreen(homeScreen);
+});
 </script>
-
 </body>
 </html>
