@@ -165,7 +165,7 @@ body {
     <p class="home-poem">若你身在此间，又会是哪一相？
 
     <div class="actions">
-      <button class="cta-btn" id="startBtn">且入此局</button>
+      <button type="button" class="cta-btn" id="startBtn">且入此局</button>
     </div>
     <p class="home-foot">本测试纯属娱乐消遣，与任何同名作品及官方设定无关。</p>
 
@@ -189,8 +189,8 @@ body {
     </div>
 
     <div class="quiz-bottom">
-      <button class="nav-btn" id="prevBtn" disabled>上一问</button>
-      <button class="nav-btn primary" id="nextBtn" disabled>下一问</button>
+      <button type="button" class="nav-btn" id="prevBtn" disabled>上一问</button>
+      <button type="button" class="nav-btn primary" id="nextBtn" disabled>下一问</button>
     </div>
 
   </section>
@@ -212,7 +212,7 @@ body {
 
     <p class="result-note">「一入江湖，此后各有归途。」</p>
 
-    <button class="cta-btn restart-btn" id="restartBtn">重新问心</button>
+    <button type="button" class="cta-btn restart-btn" id="restartBtn">重新问心</button>
 
   </section>
 
@@ -488,6 +488,7 @@ function renderQuestion() {
 
   question.options.forEach((option, index) => {
     const button = document.createElement("button");
+    button.type = "button";
     button.className = "option";
 
     if (answers[currentQuestion] === index) {
@@ -520,7 +521,7 @@ function renderQuestion() {
     currentQuestion === questions.length - 1 ? "查看结果" : "下一问";
 }
 
-const念相资料 = {
+const 念相资料 = {
   "痴": {
     name: "痴相", title: "求道之人",
     meaning: "你心中总有一件不愿轻易放下的事。可以是一门技艺、一条道路，也可以是一个始终未解的答案。你愿意为所求之事花费漫长光阴，旁人看来近乎执拗，于你而言却是此生的方向。",
