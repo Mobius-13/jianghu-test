@@ -175,7 +175,7 @@ body {
   <section class="screen quiz" id="quizScreen">
 
     <div class="quiz-top">
-      <span id="progressText">01 / 06</span>
+      <span id="progressText">01 / 24</span>
     </div>
 
     <div class="progress-track">
@@ -221,57 +221,219 @@ body {
 <script>
 const questions = [
   {
-    title: "行走江湖，忽遇陌生人拦路求助，你会？",
+    title: "行走江湖，途中遇见一名重伤之人。他身上带着一封密信，似乎牵涉一桩大案。你会？",
     options: [
-      "立即上前，先救人再说",
-      "先问清缘由，再作打算",
-      "暗中观察，确认没有危险",
-      "与我无关，不愿多管"
+      { text: "先救人，信的事稍后再说", main: "义", sub: "情" },
+      { text: "看看密信，查明真相", main: "痴", sub: "名" },
+      { text: "先顾自身，免惹祸端", main: "利", sub: "隐" },
+      { text: "暗中观察，暂不插手", main: "隐", sub: "恨" }
     ]
   },
   {
-    title: "若有人当众出言挑衅，你会？",
+    title: "有人当众污蔑你的师门，言语刻薄，众人都在看你的反应。你会？",
     options: [
-      "当场回敬，不让半分",
-      "先弄清对方来意",
-      "暂且忍下，记住此事",
-      "不予理会，转身离开"
+      { text: "当场辩明，不让污名留下", main: "名", sub: "嗔" },
+      { text: "问清缘由，再作回应", main: "义", sub: "痴" },
+      { text: "记下此事，日后清算", main: "恨", sub: "隐" },
+      { text: "不理闲言，转身离开", main: "隐", sub: "怨" }
     ]
   },
   {
-    title: "若偶然得到一本武功秘籍，你会？",
+    title: "你偶然得到一本失传已久的武学秘笈，但练成它需要耗费数年光阴。你会？",
     options: [
-      "立刻研习，提升自身本领",
-      "仔细辨别真假与来历",
-      "暂时收好，以后再作打算",
-      "不感兴趣，交还或转赠"
+      { text: "潜心修习，不惜数年", main: "痴", sub: "名" },
+      { text: "衡量所得，再作决定", main: "贪", sub: "利" },
+      { text: "留给门人，共同参详", main: "义", sub: "情" },
+      { text: "暂且收好，不急一时", main: "隐", sub: "痴" }
     ]
   },
   {
-    title: "门派与个人之间发生利益冲突，你会？",
+    title: "一场争斗中，你发现对手竟是多年前背叛过你的人。此刻他已落败，你会？",
     options: [
-      "以门派为重，服从安排",
-      "权衡利弊，再决定立场",
-      "坚持自己的判断，不轻易妥协",
-      "不愿卷入，尽早抽身"
+      { text: "追问旧事，弄清缘由", main: "恨", sub: "痴" },
+      { text: "按眼前是非处置", main: "义", sub: "隐" },
+      { text: "怒火难平，要他偿还", main: "嗔", sub: "恨" },
+      { text: "放他离去，不再纠缠", main: "隐", sub: "情" }
     ]
   },
   {
-    title: "若有机会扬名江湖，你更愿意？",
+    title: "若有一场比武能让你名扬天下，但胜负并不完全取决于武艺，你会？",
     options: [
-      "以武会友，争个名声",
-      "凭真本事，自然会有人知晓",
-      "只求办成自己的事，不求虚名",
-      "最好无人知晓，清静自在"
+      { text: "凭真本事，争个公道", main: "名", sub: "痴" },
+      { text: "不慕虚名，不去赴约", main: "隐", sub: "义" },
+      { text: "摸清局势，争取胜算", main: "贪", sub: "利" },
+      { text: "借此机会，为同伴正名", main: "情", sub: "名" }
     ]
   },
   {
-    title: "若此生只能选择一种生活，你更倾向于？",
+    title: "你受人所托护送一批药材，途中却遇上山洪，前方村落急需救治。你会？",
     options: [
-      "仗剑四方，快意恩仇",
-      "寻一处归属，安稳度日",
-      "行医济世，做些有用之事",
-      "独来独往，不受拘束"
+      { text: "先送药救人", main: "义", sub: "情" },
+      { text: "分配药材，两边兼顾", main: "利", sub: "义" },
+      { text: "留下研医，寻找良方", main: "痴", sub: "情" },
+      { text: "量力而行，不作无谓牺牲", main: "隐", sub: "利" }
+    ]
+  },
+  {
+    title: "一位故人多年后突然来信，希望与你重修旧好，却始终没有解释当年的不告而别。你会？",
+    options: [
+      { text: "愿意重逢，再给一次机会", main: "情", sub: "怨" },
+      { text: "问清当年，为何不辞而别", main: "恨", sub: "痴" },
+      { text: "旧情已尽，不必再见", main: "隐", sub: "恨" },
+      { text: "可以见面，往后看行动", main: "利", sub: "情" }
+    ]
+  },
+  {
+    title: "你发现一处矿脉，若独占消息，足以让自己此后衣食无忧。你会？",
+    options: [
+      { text: "留住消息，为自己谋利", main: "贪", sub: "利" },
+      { text: "公之于众，免生争夺", main: "义", sub: "隐" },
+      { text: "查明矿脉背后的秘密", main: "痴", sub: "贪" },
+      { text: "不掺纷争，转身离开", main: "隐", sub: "利" }
+    ]
+  },
+  {
+    title: "有人请你替他保守一个秘密，而这个秘密可能会伤害另一个无辜之人。你会？",
+    options: [
+      { text: "先救无辜，打破承诺", main: "义", sub: "情" },
+      { text: "查清全貌，再作决定", main: "痴", sub: "隐" },
+      { text: "答应之事，不轻易反悔", main: "情", sub: "义" },
+      { text: "权衡后果，减少伤害", main: "利", sub: "怨" }
+    ]
+  },
+  {
+    title: "你苦练多年的绝技终于大成，却发现江湖上已经无人记得你的名字。你会？",
+    options: [
+      { text: "继续精进，不为名声", main: "痴", sub: "隐" },
+      { text: "重入江湖，证明自己", main: "名", sub: "嗔" },
+      { text: "心有遗憾，初心不改", main: "怨", sub: "痴" },
+      { text: "归隐山林，不问江湖", main: "隐", sub: "情" }
+    ]
+  },
+  {
+    title: "若你有机会成为一方势力的掌舵人，眼前却有两条路：一条稳妥，一条能让你实现更大的抱负。你会？",
+    options: [
+      { text: "选择远大目标，放手一搏", main: "贪", sub: "名" },
+      { text: "稳住局面，不让众人受累", main: "义", sub: "利" },
+      { text: "改变规则，不再受制于人", main: "怨", sub: "贪" },
+      { text: "抽身离去，不恋权位", main: "隐", sub: "痴" }
+    ]
+  },
+  {
+    title: "你在客栈听见一段曲子，旋律与你年少时的一段往事极为相似。你会？",
+    options: [
+      { text: "找到弹曲之人，问个来历", main: "情", sub: "痴" },
+      { text: "记下曲调，细细琢磨", main: "痴", sub: "隐" },
+      { text: "旧事涌上，心绪难平", main: "怨", sub: "情" },
+      { text: "听完便走，不扰此刻", main: "隐", sub: "情" }
+    ]
+  },
+  {
+    title: "你受邀参加一场江湖大会，会上有人提出一套你并不认同的规矩。你会？",
+    options: [
+      { text: "当面指出，不认此规", main: "嗔", sub: "义" },
+      { text: "看清利害，寻找变法", main: "利", sub: "痴" },
+      { text: "遵守约定，不坏规矩", main: "义", sub: "隐" },
+      { text: "不争此事，自走己路", main: "隐", sub: "名" }
+    ]
+  },
+  {
+    title: "若有人以重金请你做一件并不违法、却违背你原则的事，你会？",
+    options: [
+      { text: "坚守原则，拒绝重金", main: "义", sub: "名" },
+      { text: "先看后果，再谈取舍", main: "利", sub: "痴" },
+      { text: "报酬足够，也可考虑", main: "贪", sub: "利" },
+      { text: "不接生意，不问缘由", main: "隐", sub: "义" }
+    ]
+  },
+  {
+    title: "你最敬重的前辈做了一件有损名声的事，旁人纷纷议论。你会？",
+    options: [
+      { text: "当面问清，不信传言", main: "情", sub: "痴" },
+      { text: "事实若真，便不包庇", main: "义", sub: "名" },
+      { text: "想起旧诺，难免失望", main: "怨", sub: "情" },
+      { text: "不参与议论，静待结果", main: "隐", sub: "义" }
+    ]
+  },
+  {
+    title: "有人在你最落魄的时候帮过你，如今他落难求助，而你也身陷困境。你会？",
+    options: [
+      { text: "无论如何，都要报恩", main: "义", sub: "情" },
+      { text: "尽力相助，也留余地", main: "利", sub: "义" },
+      { text: "念及旧情，愿意冒险", main: "情", sub: "嗔" },
+      { text: "先问清处境，再作打算", main: "痴", sub: "隐" }
+    ]
+  },
+  {
+    title: "你发现自己一直追寻的答案，可能永远不会有结果。你会？",
+    options: [
+      { text: "没有结果，也要追查", main: "痴", sub: "恨" },
+      { text: "接受无果，放过自己", main: "隐", sub: "怨" },
+      { text: "不甘作罢，定要交代", main: "怨", sub: "嗔" },
+      { text: "换条路走，不困于此", main: "利", sub: "情" }
+    ]
+  },
+  {
+    title: "江湖传言，有人正在暗中搜集你的过往，似乎想借此要挟你。你会？",
+    options: [
+      { text: "查出幕后之人，先发制人", main: "嗔", sub: "名" },
+      { text: "逐一查证，找出隐患", main: "痴", sub: "恨" },
+      { text: "留好筹码，不落下风", main: "贪", sub: "利" },
+      { text: "收敛行踪，暂避风头", main: "隐", sub: "利" }
+    ]
+  },
+  {
+    title: "若你能替一个人实现愿望，却要因此放弃自己筹备多年的计划，你会？",
+    options: [
+      { text: "为重要之人，改动计划", main: "情", sub: "痴" },
+      { text: "寻找两全之法", main: "利", sub: "义" },
+      { text: "不轻放多年心血", main: "痴", sub: "名" },
+      { text: "各自决定，互不勉强", main: "隐", sub: "名" }
+    ]
+  },
+  {
+    title: "一场灾祸过后，众人推举你出来主持重建。你最先考虑的会是什么？",
+    options: [
+      { text: "先安顿伤者与灾民", main: "义", sub: "情" },
+      { text: "立好规矩，防止重演", main: "名", sub: "痴" },
+      { text: "盘点资源，确保能成", main: "利", sub: "贪" },
+      { text: "不求声名，只愿安宁", main: "隐", sub: "义" }
+    ]
+  },
+  {
+    title: "你与一位对手相识多年，彼此惺惺相惜。如今终于有机会彻底胜过他，你会？",
+    options: [
+      { text: "堂堂正正，争个高下", main: "名", sub: "痴" },
+      { text: "珍惜知己，不执着胜负", main: "情", sub: "隐" },
+      { text: "机会难得，全力争取", main: "贪", sub: "名" },
+      { text: "不争输赢，各走各路", main: "隐", sub: "义" }
+    ]
+  },
+  {
+    title: "你听闻当年害你家破人亡的人如今已成一方善士，受百姓敬仰。你会？",
+    options: [
+      { text: "查清旧案，不让真相埋没", main: "恨", sub: "义" },
+      { text: "若真改过，可给新局", main: "情", sub: "隐" },
+      { text: "旧伤难消，不能一笔勾销", main: "怨", sub: "恨" },
+      { text: "放下仇怨，过好当下", main: "隐", sub: "情" }
+    ]
+  },
+  {
+    title: "若有一天，你所坚持的信念与天下多数人的选择相悖，你会？",
+    options: [
+      { text: "坚持到底，哪怕独行", main: "痴", sub: "名" },
+      { text: "重新审视，不把固执当真理", main: "痴", sub: "义" },
+      { text: "为护无辜，挺身反对", main: "嗔", sub: "义" },
+      { text: "不求认同，守好边界", main: "隐", sub: "名" }
+    ]
+  },
+  {
+    title: "多年后回望此生，你最希望别人如何记得你？",
+    options: [
+      { text: "记得我守过的人与承诺", main: "义", sub: "情" },
+      { text: "记得我曾做到极致", main: "痴", sub: "名" },
+      { text: "记得我闯出一番天地", main: "名", sub: "贪" },
+      { text: "不必记得，只求无愧于心", main: "隐", sub: "怨" }
     ]
   }
 ];
@@ -304,8 +466,18 @@ function renderQuestion() {
   document.getElementById("progressBar").style.width =
     ((currentQuestion + 1) / questions.length * 100) + "%";
 
-  const questionTopics = ["人心", "恩怨", "机缘", "立场", "名利", "归途"];
-  const chineseNumbers = ["一", "二", "三", "四", "五", "六"];
+  const questionTopics = [
+    "人心", "恩怨", "机缘", "旧事", "名声", "抉择",
+    "故人", "欲念", "承诺", "执念", "权衡", "旧曲",
+    "立场", "取舍", "师恩", "报恩", "求索", "风声",
+    "情义", "灾后", "知己", "仇怨", "信念", "归途"
+  ];
+  const chineseNumbers = [
+    "一", "二", "三", "四", "五", "六", "七", "八",
+    "九", "十", "十一", "十二", "十三", "十四", "十五",
+    "十六", "十七", "十八", "十九", "二十", "二十一",
+    "二十二", "二十三", "二十四"
+  ];
   document.getElementById("questionNumber").textContent =
     "第" + chineseNumbers[currentQuestion] + "问 · " + questionTopics[currentQuestion];
 
@@ -327,7 +499,7 @@ function renderQuestion() {
     mark.textContent = letters[index];
 
     const label = document.createElement("span");
-    label.textContent = option;
+    label.textContent = option.text;
 
     button.appendChild(mark);
     button.appendChild(label);
@@ -346,6 +518,106 @@ function renderQuestion() {
   nextBtn.disabled = answers[currentQuestion] === null;
   nextBtn.textContent =
     currentQuestion === questions.length - 1 ? "查看结果" : "下一问";
+}
+
+const念相资料 = {
+  "痴": {
+    name: "痴相", title: "求道之人",
+    meaning: "你心中总有一件不愿轻易放下的事。可以是一门技艺、一条道路，也可以是一个始终未解的答案。你愿意为所求之事花费漫长光阴，旁人看来近乎执拗，于你而言却是此生的方向。",
+    strength: "专注、深究、能够长期投入",
+    caution: "别让所爱之事，成为看不见其他风景的理由"
+  },
+  "嗔": {
+    name: "嗔相", title: "执锋之人",
+    meaning: "你对不平与冒犯有着敏锐的感知。遇见不公，你很难假装没有看见；遇见挑衅，也不愿总是退让。你的锋芒既能斩开困局，也需要知道何时收鞘。",
+    strength: "果决、有行动力、不轻易向不公低头",
+    caution: "愤怒可以照亮底线，却不必替你决定每一步"
+  },
+  "贪": {
+    name: "贪相", title: "逐鹿之人",
+    meaning: "你并不满足于仅仅拥有眼前的一切。你想要更多可能、更大的天地，也愿意为目标寻找机会。欲望让你向前，但真正重要的是，你是否清楚自己想得到什么，以及愿意付出什么。",
+    strength: "进取、敏锐、善于发现机会",
+    caution: "别在不断获得的途中，忘了最初为何出发"
+  },
+  "恨": {
+    name: "恨相", title: "负刃之人",
+    meaning: "有些事在你心里并不会轻易翻篇。你记得承诺，也记得背叛；记得曾经失去的，也记得自己为何走到今天。你的记性让你不轻信，也提醒你别让旧日伤痕替未来作主。",
+    strength: "重视真相、记取教训、有韧性",
+    caution: "铭记过往，不等于要把余生交给过往"
+  },
+  "怨": {
+    name: "怨相", title: "不平之人",
+    meaning: "你对命运与处境有自己的判断，不会轻易把所有不如意都归咎于自己。你看得见规则里的不公，也感受得到理想与现实之间的落差。这份不甘，或许正是你想改变些什么的起点。",
+    strength: "敏感、清醒、不轻易认命",
+    caution: "看见不公之后，也要给自己寻找出口"
+  },
+  "情": {
+    name: "情相", title: "重情之人",
+    meaning: "人与人的牵绊在你心里有分量。你会记得某句话、某个眼神，也愿意为重要的人留出余地。情感让你柔软，也让你有勇气承担；只是关系之中，别忘了自己同样值得被珍惜。",
+    strength: "共情、念旧、珍视关系",
+    caution: "珍惜他人时，也别把自己放到最后"
+  },
+  "名": {
+    name: "名相", title: "孤锋之人",
+    meaning: "你在意自己留下些什么，也在意是否配得上自己的名字。你不一定追逐众人的喝彩，但希望所做之事经得起审视。名声对你而言，既是认可，也是一种对自己的交代。",
+    strength: "自尊、上进、重视承诺与作品",
+    caution: "不必时时向世人证明，你也有自己的价值"
+  },
+  "利": {
+    name: "利相", title: "红尘行者",
+    meaning: "你明白江湖不只有风月与理想，还有柴米、风险与生计。你习惯衡量现实条件，寻找可行的办法。懂得经营并不意味着凉薄，能把日子过稳，也是一种本事。",
+    strength: "务实、善于权衡、懂得自保",
+    caution: "计算得失之余，也给无法计价的东西留个位置"
+  },
+  "义": {
+    name: "义相", title: "守诺之人",
+    meaning: "你心里有一杆秤，衡量的不只是利害，还有承诺、责任与该不该。你愿意为认定的事站出来，也希望自己言行相称。只是守义并非事事牺牲，懂得守住自己，才能走得长远。",
+    strength: "可靠、有担当、重视原则",
+    caution: "承担责任，不代表所有重担都该由你背"
+  },
+  "隐": {
+    name: "隐相", title: "归山之人",
+    meaning: "你并不认为所有事情都值得争个高下。比起被人看见，你更在意内心是否自在；比起卷入纷争，你愿意保留自己的边界。退一步有时不是退缩，而是知道何处才是自己的天地。",
+    strength: "独立、克制、懂得保持边界",
+    caution: "自在固然可贵，也别让避开纷争变成错过所爱"
+  }
+};
+
+function showResult() {
+  const totals = Object.fromEntries(Object.keys(念相资料).map(key => [key, 0]));
+  answers.forEach((answerIndex, questionIndex) => {
+    if (answerIndex === null) return;
+    const choice = questions[questionIndex].options[answerIndex];
+    totals[choice.main] += 2;
+    totals[choice.sub] += 1;
+  });
+
+  const ranked = Object.keys(totals).sort((a, b) => {
+    if (totals[b] !== totals[a]) return totals[b] - totals[a];
+    return Object.keys(念相资料).indexOf(a) - Object.keys(念相资料).indexOf(b);
+  });
+
+  const primary = ranked[0];
+  const secondary = ranked[1];
+  const main = 念相资料[primary];
+  const sub = 念相资料[secondary];
+
+  document.querySelector(".result-label").textContent =
+    "众 生 相 · 主 念 与 副 念";
+  document.querySelector(".result-intro").textContent =
+    "你的主相是「" + main.name + "」，副相是「" + sub.name + "」";
+  document.querySelector(".result-title").textContent = main.title;
+
+  document.querySelector(".result-text").innerHTML =
+    "<strong>主相 · " + main.name + "</strong><br>" +
+    main.meaning +
+    "<br><br><strong>副相 · " + sub.name + "</strong><br>" +
+    sub.meaning +
+    "<br><br><strong>你所长：</strong>" + main.strength +
+    "<br><strong>你所困：</strong>" + main.caution;
+
+  document.querySelector(".result-note").textContent =
+    "主念是你常走的路，副念是你心底另一种声音。十念无善恶，众生各有其相。";
 }
 
 document.getElementById("startBtn").addEventListener("click", () => {
@@ -369,6 +641,7 @@ document.getElementById("nextBtn").addEventListener("click", () => {
     currentQuestion++;
     renderQuestion();
   } else {
+    showResult();
     showScreen(resultScreen);
   }
 });
