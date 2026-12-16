@@ -241,7 +241,7 @@ body { min-height: 100dvh; display: flex; justify-content: center; background: #
     <div class="actions">
       <button type="button" class="cta-btn" id="startBtn">踏入江湖</button>
     </div>
-    <p class="home-foot">本测试纯属娱乐，与任何同名作品及官方设定无关。</p>
+    <p class="home-foot">本测试纯属娱乐消遣，与任何同名作品及官方设定无关。</p>
   </section>
 
   <!-- 答题页 -->
@@ -473,8 +473,12 @@ function createNode(tag, className, text) {
 function renderIdentity(matches) {
   const best = matches[0];
   latestShareTitle = "众生相 · " + best.title;
-  // 分享内容只保留本次匹配出的身份，不附带相近画像或其他行当。
-  latestShareText = "我在《众生相》中的江湖身份是：" + best.title;
+  // 分享文案：展示本次测出的身份，并附上测试引导与链接。
+  latestShareText =
+    "我的江湖身份是：**「" + best.title + "」**。\n" +
+    "众生皆有相，你又是哪一相？\n" +
+    "来测测你的江湖身份吧。\n" +
+    "链接：" + SHARE_URL;
   document.getElementById("resultTitle").textContent = best.title;
   document.getElementById("resultIntro").textContent = "若你生在江湖，你更接近这样的身份";
   const card = document.getElementById("identityCard");
@@ -544,7 +548,7 @@ function renderResults() {
 
   document.getElementById("resultNote").innerHTML =
     '<span>十念无善恶，众生各有其相。</span>' +
-    '<span>职业身份按十相完整分布匹配，仅供娱乐参考，非现实职业或性格定论。</span>';
+    '<span>职业身份依据十相完整分布匹配，仅作江湖人物画像参考，不是对现实职业或性格的定论。</span>';
   showScreen(resultScreen);
 }
 
@@ -585,7 +589,8 @@ document.getElementById("prevBtn").addEventListener("click", goPrevious);
 document.getElementById("restartBtn").addEventListener("click", restartQuiz);
 
 function getShareText(includeUrl = false) {
-  return latestShareText + (includeUrl ? "\n" + SHARE_URL : "");
+  // 完整分享文案已在 latestShareText 中包含链接；保留参数兼容现有调用。
+  return latestShareText;
 }
 function setShareStatus(message) {
   const status = document.getElementById("shareStatus");
