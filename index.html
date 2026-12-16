@@ -12,7 +12,7 @@
 }
 :root {
   --paper: #f1eddf; --paper-light: #f8f5eb; --ink: #263b31; --ink-soft: #46564a;
-  --text: #49483f; --muted: #928873; --gold: #9b835c; --line: rgba(57,67,53,.22);
+  --text: #49483f; --muted: #6b6658; --gold: #75603f; --line: rgba(57,67,53,.22);
   --font: "HuiwenMincho", "Songti SC", "STSong", "Noto Serif CJK SC", "Source Han Serif SC", "SimSun", serif;
 }
 * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -51,9 +51,9 @@ body { min-height: 100dvh; display: flex; justify-content: center; background: #
 .title-mark::before, .title-mark::after { content: ""; height: 1px; flex: 1; background: linear-gradient(90deg, transparent, rgba(155,131,92,.65)); }
 .title-mark::after { transform: scaleX(-1); }
 .title-mark span { font-size: 13px; line-height: 1; }
-.home-question { margin-top: 54px; color: var(--ink-soft); font-size: clamp(18px, 3vw, 21px); line-height: 2.15; letter-spacing: .13em; }
+.home-question { margin-top: 48px; color: #706754; font-size: clamp(15px, 2.5vw, 16px); line-height: 2.05; letter-spacing: .11em; }
 .home-question p + p { margin-top: 3px; }
-.home-poem { margin-top: 44px; color: #766b56; font-size: 14px; letter-spacing: .12em; line-height: 2; }
+.home-poem { margin-top: 25px; color: var(--ink-soft); font-size: clamp(18px, 2.9vw, 19px); font-weight: 600; letter-spacing: .10em; line-height: 1.8; }
 .actions { margin-top: 30px; }
 .cta-btn {
   position: relative; display: inline-flex; align-items: center; justify-content: center;
@@ -64,12 +64,12 @@ body { min-height: 100dvh; display: flex; justify-content: center; background: #
 }
 .cta-btn::before { content: ""; position: absolute; inset: 4px; border: 1px solid rgba(244,240,228,.24); pointer-events: none; }
 .cta-btn:hover { background: #344d40; transform: translateY(-2px); }
-.home-foot { margin-top: 34px; color: #a09680; font-size: 11px; letter-spacing: .25em; }
+.home-foot { margin-top: 34px; color: #6b6658; font-size: 12px; letter-spacing: .25em; }
 
 /* 答题页 */
 .quiz { padding: 58px 0 48px; }
 .quiz-top { display: flex; align-items: center; justify-content: space-between; color: var(--gold); font-size: 12px; letter-spacing: .22em; padding: 0 2px 17px; }
-.quiz-top::before { content: "江 湖 试 问"; color: #8b8069; font-size: 11px; letter-spacing: .25em; }
+.quiz-top::before { content: "江 湖 试 问"; color: #6b6658; font-size: 12px; letter-spacing: .25em; }
 .progress-track { width: 100%; height: 2px; background: rgba(38,59,49,.13); overflow: hidden; }
 .progress-bar { width: 0; height: 100%; background: var(--ink); transition: width .3s ease; }
 .question-area { padding-top: 68px; }
@@ -84,9 +84,11 @@ body { min-height: 100dvh; display: flex; justify-content: center; background: #
 }
 .option:hover { border-color: rgba(38,59,49,.55); background: rgba(38,59,49,.035); }
 .option.selected { border-color: var(--ink); background: rgba(38,59,49,.075); color: var(--ink); box-shadow: inset 3px 0 0 var(--ink); }
-.option-mark { flex-shrink: 0; display: grid; place-items: center; width: 31px; height: 31px; margin-right: 17px; border: 1px solid rgba(139,121,86,.48); color: #8b7956; font-size: 14px; }
+.option-mark { flex-shrink: 0; display: grid; place-items: center; width: 31px; height: 31px; margin-right: 17px; border: 1px solid rgba(117,96,63,.58); color: var(--gold); font-size: 14px; }
 .option.selected .option-mark { border-color: var(--ink); background: var(--ink); color: var(--paper-light); }
-.quiz-bottom { display: flex; justify-content: space-between; align-items: center; gap: 16px; margin-top: auto; padding-top: 42px; }
+.quiz-bottom { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: auto; padding-top: 42px; }
+.home-link { border: 0; padding: 8px 2px; background: transparent; color: #6b6658; font-family: var(--font); font-size: 13px; letter-spacing: .08em; white-space: nowrap; cursor: pointer; text-decoration: none; }
+.home-link:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 4px; }
 .nav-btn { min-width: 112px; height: 46px; padding: 0 20px; border: 1px solid var(--line); background: transparent; color: var(--ink); font-family: var(--font); font-size: 15px; letter-spacing: .12em; cursor: pointer; transition: .2s ease; }
 .nav-btn.primary { border-color: var(--ink); background: var(--ink); color: var(--paper-light); }
 .nav-btn:disabled { opacity: .28; cursor: not-allowed; }
@@ -95,7 +97,7 @@ body { min-height: 100dvh; display: flex; justify-content: center; background: #
 /* 结果页 */
 .result { align-items: center; justify-content: flex-start; text-align: center; padding: 68px 8px; }
 .result-label { color: var(--gold); font-size: 12px; letter-spacing: .42em; margin-bottom: 34px; }
-.result-intro { color: #82765f; font-size: 14px; letter-spacing: .16em; margin-bottom: 18px; }
+.result-intro { color: #6b6658; font-size: 14px; letter-spacing: .16em; margin-bottom: 18px; }
 .result-title { color: var(--ink); font-size: clamp(42px, 9vw, 56px); font-weight: 800; letter-spacing: .18em; text-indent: .18em; margin-bottom: 27px; }
 .result-line { width: 68%; height: 1px; background: linear-gradient(to right, transparent, rgba(155,131,92,.65), transparent); margin-bottom: 30px; }
 
@@ -114,7 +116,7 @@ body { min-height: 100dvh; display: flex; justify-content: center; background: #
 
 /* 十相占比条 */
 .phase-bars { width: 100%; max-width: 460px; margin: 28px 0 0; text-align: left; }
-.phase-bars h3 { color: var(--gold); font-size: 12px; font-weight: 400; letter-spacing: .3em; margin-bottom: 14px; text-align: left; }
+.phase-bars h3 { color: var(--gold); font-size: 13px; font-weight: 400; letter-spacing: .3em; margin-bottom: 14px; text-align: left; }
 .phase-bar-row { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
 .phase-bar-name { flex: 0 0 44px; color: var(--ink-soft); font-size: 13px; letter-spacing: .1em; }
 .phase-bar-track { flex: 1; height: 6px; background: rgba(38,59,49,.10); overflow: hidden; }
@@ -122,16 +124,47 @@ body { min-height: 100dvh; display: flex; justify-content: center; background: #
 .phase-bar-row.top .phase-bar-fill { background: var(--gold); }
 .phase-bar-val { flex: 0 0 28px; text-align: right; color: var(--muted); font-size: 12px; }
 
-.result-note { margin-top: 30px; color: #8c8069; font-size: 13px; line-height: 1.9; letter-spacing: .08em; }
-.restart-btn { margin-top: 40px; }
+.result-actions {
+  display: flex; align-items: center; justify-content: center; gap: 10px;
+  width: 100%; max-width: 460px; margin-top: 32px;
+}
+.restart-btn {
+  flex: 1 1 0; min-width: 0; min-height: 52px; height: 52px; margin-top: 0;
+  padding: 0 14px; font-size: 16px; letter-spacing: .16em; text-indent: .16em;
+}
+.copy-identity-btn {
+  flex: 1 1 0; min-width: 0; min-height: 52px; padding: 0 12px;
+  border: 1px solid rgba(117,96,63,.38); border-radius: 1px;
+  background: rgba(255,255,255,.28); color: #6b6658;
+  font-family: var(--font); font-size: 14px; letter-spacing: .045em;
+  cursor: pointer; transition: .2s ease;
+}
+.copy-identity-btn:hover { background: rgba(255,255,255,.52); border-color: rgba(117,96,63,.62); color: var(--ink); }
+.copy-identity-btn:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+.result-note {
+  width: 100%; max-width: 460px; margin-top: 28px; padding-top: 16px;
+  border-top: 1px solid rgba(57,67,53,.14); color: #6b6658;
+  font-size: 13px; line-height: 1.9; letter-spacing: .045em; text-align: center;
+}
+.result-note span { display: block; }
+
+.share-status { min-height: 1.8em; margin-top: 10px; color: var(--muted); font-size: 13px; line-height: 1.8; text-align: center; }
+.share-fallback { width: 100%; max-width: 460px; margin-top: 8px; text-align: left; }
+.share-fallback[hidden] { display: none; }
+.share-fallback label { display: block; margin-bottom: 7px; color: var(--muted); font-size: 13px; }
+.share-fallback textarea {
+  display: block; width: 100%; min-height: 96px; padding: 10px 12px;
+  border: 1px solid rgba(100,91,72,.35); border-radius: 0; background: rgba(255,255,255,.34);
+  color: var(--ink); font-family: var(--font); font-size: 14px; line-height: 1.8; resize: vertical;
+}
 
 @media (max-width: 520px) {
   .page { padding-left: 23px; padding-right: 23px; box-shadow: none; }
   .page::before, .page::after { left: 12px; right: 12px; }
   .home { padding: 58px 0 54px; }
   .home-title { margin-top: 29px; font-size: 68px; }
-  .home-question { margin-top: 45px; font-size: 17px; letter-spacing: .09em; }
-  .home-poem { margin-top: 38px; font-size: 13px; }
+  .home-question { margin-top: 40px; font-size: 15px; line-height: 2; letter-spacing: .08em; }
+  .home-poem { margin-top: 23px; font-size: 17px; letter-spacing: .07em; line-height: 1.8; }
   .actions { margin-top: 26px; }
   .cta-btn { min-width: 205px; height: 52px; font-size: 16px; }
   .home-foot { margin-top: 29px; }
@@ -140,8 +173,14 @@ body { min-height: 100dvh; display: flex; justify-content: center; background: #
   .question-title { margin-bottom: 27px; font-size: 24px; }
   .option { min-height: 66px; padding: 12px 13px; font-size: 15px; }
   .option-mark { margin-right: 13px; }
-  .quiz-bottom { padding-top: 34px; }
+  .quiz-bottom { padding-top: 34px; gap: 7px; }
+  .nav-btn { min-width: 94px; padding: 0 12px; font-size: 14px; }
+  .home-link { font-size: 12px; }
   .result { padding-top: 58px; padding-bottom: 58px; }
+  .result-actions { gap: 8px; margin-top: 28px; }
+  .restart-btn { min-width: 0; padding: 0 8px; font-size: 14px; letter-spacing: .10em; text-indent: .10em; }
+  .copy-identity-btn { padding: 0 6px; font-size: 13px; letter-spacing: .015em; }
+  .result-note { margin-top: 24px; font-size: 12px; letter-spacing: .015em; }
   .phase-head { font-size: 16.5px; }
   .phase-block p { font-size: 15px; }
 }
@@ -159,15 +198,14 @@ body { min-height: 100dvh; display: flex; justify-content: center; background: #
   border: 1px solid rgba(155,131,92,.42); background: rgba(255,255,255,.27);
   text-align: left; box-shadow: inset 0 0 0 4px rgba(255,255,255,.14);
 }
-.identity-kicker { color: var(--gold); font-size: 11px; letter-spacing: .26em; margin-bottom: 10px; }
-.identity-name { color: var(--ink); font-size: 23px; font-weight: 700; letter-spacing: .08em; line-height: 1.5; margin-bottom: 10px; }
+.identity-kicker { color: var(--gold); font-size: 12px; letter-spacing: .30em; margin-bottom: 12px; }
 .identity-desc { color: #555247; font-size: 14.5px; line-height: 2; letter-spacing: .035em; }
-.identity-roles-label { margin-top: 17px; margin-bottom: 9px; color: var(--gold); font-size: 11px; letter-spacing: .22em; }
+.identity-roles-label { margin-top: 20px; margin-bottom: 10px; color: var(--gold); font-size: 12px; letter-spacing: .22em; }
 .identity-roles { display: flex; flex-wrap: wrap; gap: 7px; }
 .identity-role { display: inline-block; padding: 4px 9px; border: 1px solid rgba(112,98,72,.25); color: var(--ink-soft); background: rgba(255,255,255,.22); font-size: 12px; letter-spacing: .04em; line-height: 1.5; }
-.identity-alt { margin-top: 18px; padding-top: 13px; border-top: 1px dashed rgba(155,131,92,.35); color: #746b58; font-size: 12px; line-height: 1.9; }
+.identity-alt { margin-top: 18px; padding-top: 13px; border-top: 1px dashed rgba(155,131,92,.35); color: #6b6658; font-size: 12px; line-height: 1.9; }
 .identity-alt strong { color: var(--ink); font-weight: 600; }
-.phase-method { margin: -4px 0 14px; color: #928873; font-size: 11px; line-height: 1.7; letter-spacing: .04em; }
+.phase-method { margin: -4px 0 14px; color: #6b6658; font-size: 12px; line-height: 1.7; letter-spacing: .04em; }
 .phase-bar-row { gap: 9px; }
 .phase-bar-name { flex-basis: 40px; }
 .phase-bar-val { flex-basis: 36px; }
@@ -175,8 +213,7 @@ body { min-height: 100dvh; display: flex; justify-content: center; background: #
 .result-intro { line-height: 1.8; }
 @media (max-width: 520px) {
   .identity-card { padding: 19px 16px 18px; }
-  .identity-name { font-size: 21px; }
-  .identity-desc { font-size: 14px; }
+    .identity-desc { font-size: 14px; }
   .result-title { font-size: 31px; }
 }
 
@@ -189,7 +226,7 @@ body { min-height: 100dvh; display: flex; justify-content: center; background: #
   <!-- 首页 -->
   <section class="screen home active" id="homeScreen">
     <p class="home-kicker">江湖百态，问心见相。</p>
-    <h1 class="home-title">众生相</h1>
+    <h1 class="home-title" tabindex="-1">众生相</h1>
     <div class="title-mark"><span>✦</span></div>
     <div class="home-question">
       <p>有人逐名，有人逐利。</p>
@@ -197,7 +234,7 @@ body { min-height: 100dvh; display: flex; justify-content: center; background: #
       <p>有人奔波于市井，有人独行于天地。</p>
       <p>江湖不止刀光剑影，众生皆在其中。</p>
     </div>
-    <p class="home-poem">若你生在此间，又会是哪一相？</p>
+    <p class="home-poem">若你生在此间，又是哪一相？</p>
     <div class="actions">
       <button type="button" class="cta-btn" id="startBtn">且入此局</button>
     </div>
@@ -207,14 +244,15 @@ body { min-height: 100dvh; display: flex; justify-content: center; background: #
   <!-- 答题页 -->
   <section class="screen quiz" id="quizScreen">
     <div class="quiz-top"><span id="progressText">01 / 24</span></div>
-    <div class="progress-track"><div class="progress-bar" id="progressBar"></div></div>
+    <div class="progress-track" id="progressTrack" role="progressbar" aria-label="答题进度" aria-valuemin="0" aria-valuemax="24" aria-valuenow="1" aria-valuetext="第1问，共24问"><div class="progress-bar" id="progressBar"></div></div>
     <div class="question-area">
       <p class="question-number" id="questionNumber">第一问 · 人心</p>
-      <h2 class="question-title" id="questionTitle"></h2>
-      <div class="options" id="options"></div>
+      <h2 class="question-title" id="questionTitle" tabindex="-1"></h2>
+      <div class="options" id="options" role="radiogroup" aria-labelledby="questionTitle"></div>
     </div>
     <div class="quiz-bottom">
       <button type="button" class="nav-btn" id="prevBtn" disabled>上一问</button>
+      <button type="button" class="home-link" id="homeBtn">返回首页</button>
       <button type="button" class="nav-btn primary" id="nextBtn" disabled>下一问</button>
     </div>
   </section>
@@ -222,8 +260,8 @@ body { min-height: 100dvh; display: flex; justify-content: center; background: #
   <!-- 结果页 -->
   <section class="screen result" id="resultScreen">
     <p class="result-label">众 生 相 · 真 相</p>
-    <p class="result-intro" id="resultIntro">你在江湖中的身份是</p>
-    <h2 class="result-title" id="resultTitle">江湖过客</h2>
+    <p class="result-intro" id="resultIntro">若你生在江湖，更近似——</p>
+    <h2 class="result-title" id="resultTitle" tabindex="-1">江湖过客</h2>
     <div class="result-line"></div>
     <div class="identity-card" id="identityCard" aria-live="polite"></div>
     <div class="result-text" id="resultText"></div>
@@ -232,15 +270,26 @@ body { min-height: 100dvh; display: flex; justify-content: center; background: #
       <p class="phase-method">主属性计 2 分，副属性计 1 分；按本次总得分换算为百分比。</p>
       <div id="phaseBarList"></div>
     </div>
-    <p class="result-note" id="resultNote">十念无善恶，众生各有其相。</p>
-    <button type="button" class="cta-btn restart-btn" id="restartBtn">重新问心</button>
+    <div class="result-actions" aria-label="结果操作">
+      <button type="button" class="cta-btn restart-btn" id="restartBtn">重新问心</button>
+      <button type="button" class="copy-identity-btn" id="copyIdentityBtn">复制我的江湖身份</button>
+    </div>
+    <p class="share-status" id="shareStatus" role="status" aria-live="polite"></p>
+    <div class="share-fallback" id="shareFallback" hidden>
+      <label for="shareFallbackText">请长按或选中下方文字手动复制：</label>
+      <textarea id="shareFallbackText" readonly rows="4"></textarea>
+    </div>
+    <p class="result-note" id="resultNote">
+      <span>十念无善恶，众生各有其相。</span>
+      <span>职业身份依据十相完整分布匹配，仅作江湖人物画像参考，不是对现实职业或性格的定论。</span>
+    </p>
   </section>
 
 </main>
 
 <script>
-const questions = [{"title":"若眼前出现一个难得的机会，但需要投入大量时间与精力，你通常会？","topic":"机缘","options":[{"text":"先衡量回报与代价，确认值得再投入","main":"利","sub":"痴"},{"text":"既然认定了，就愿意沉下心做到最好","main":"痴","sub":"隐"},{"text":"争取把握机会，不想多年后留下遗憾","main":"贪","sub":"名"},{"text":"先看看是否符合自己想要的生活，不勉强","main":"隐","sub":"利"}]},{"title":"一件你付出很多的事，最后功劳却落在别人身上，你更可能？","topic":"得失","options":[{"text":"把事实说清楚，不愿自己的付出被抹去","main":"名","sub":"嗔"},{"text":"只要事情做好了，名字归谁并不重要","main":"义","sub":"情"},{"text":"会记住这次经历，以后不再轻易相信对方","main":"恨","sub":"怨"},{"text":"无论结果如何，都想把责任和事实弄清楚","main":"恨","sub":"义"}]},{"title":"朋友向你借一笔不小的钱，归还日期也说不准，你会？","topic":"人情","options":[{"text":"看对方是否真的有难，能帮多少算多少","main":"情","sub":"义"},{"text":"先谈清数额和期限，避免日后为难","main":"利","sub":"隐"},{"text":"即使不借，也会想办法帮他找到出路","main":"义","sub":"情"},{"text":"不愿承担不确定的风险，直接拒绝","main":"嗔","sub":"利"}]},{"title":"看到有人被不公平地对待，周围的人却都选择沉默，你会？","topic":"公道","options":[{"text":"站出来说话，至少不让沉默变成默认","main":"嗔","sub":"义"},{"text":"先弄清事情经过，找到能真正解决问题的办法","main":"痴","sub":"利"},{"text":"私下帮助受委屈的人，不一定要当众出头","main":"情","sub":"怨"},{"text":"即使有风险，也会明确表示自己不认同这种做法","main":"嗔","sub":"恨"}]},{"title":"多年未联系的人突然向你示好，你首先在意什么？","topic":"故人","options":[{"text":"彼此是否还在意这段关系","main":"怨","sub":"情"},{"text":"当年疏远的原因有没有一个交代","main":"恨","sub":"痴"},{"text":"对方现在的言行是否值得重新来往","main":"利","sub":"贪"},{"text":"当年的失望还在，不会轻易重新亲近","main":"怨","sub":"恨"}]},{"title":"你做一件事多年，始终没有得到想要的成果，你会？","topic":"执念","options":[{"text":"换个方法继续钻研，不甘心半途而废","main":"痴","sub":"贪"},{"text":"重新评估投入，必要时及时止损","main":"贪","sub":"隐"},{"text":"希望有一天能证明自己的坚持没有错","main":"名","sub":"怨"},{"text":"接受它未必有结果，把这份遗憾留在心里","main":"怨","sub":"痴"}]},{"title":"你无意中知道一个秘密，公开它能让自己得利，却可能伤害无辜的人，你会？","topic":"取舍","options":[{"text":"不拿无辜者做代价，宁可放弃利益","main":"义","sub":"嗔"},{"text":"先查清事实和后果，再决定如何处理","main":"痴","sub":"义"},{"text":"守住承诺，不轻易出卖交付秘密的人","main":"情","sub":"义"},{"text":"尽量远离这件事，不让自己卷入其中","main":"隐","sub":"利"}]},{"title":"一件旧事过去很久，相关的人似乎都已经忘了，只有你仍然介意，你更接近哪种感受？","topic":"旧事","options":[{"text":"想要一个明确说法，不能就这样算了","main":"恨","sub":"情"},{"text":"更多是遗憾，觉得当初本可以不同","main":"怨","sub":"恨"},{"text":"不愿再被过去牵着走，慢慢放下","main":"隐","sub":"利"},{"text":"会反复琢磨其中缘由，想弄明白当时发生了什么","main":"恨","sub":"痴"}]},{"title":"如果有机会去更大的地方发展，但会离开熟悉的人和生活，你会？","topic":"远行","options":[{"text":"愿意试一试，不想错过更大的可能","main":"贪","sub":"名"},{"text":"先看长远收益和现实成本，再作决定","main":"利","sub":"隐"},{"text":"若重要的人需要我，我会重新考虑","main":"情","sub":"义"},{"text":"不必追逐更远的地方，安稳自在也很好","main":"隐","sub":"怨"}]},{"title":"当别人认真称赞你时，你通常会？","topic":"声名","options":[{"text":"很受鼓舞，希望自己的能力被更多人看见","main":"名","sub":"情"},{"text":"礼貌接受，随后继续专注手头的事","main":"痴","sub":"贪"},{"text":"想知道这份认可是否能带来新的机会","main":"贪","sub":"名"},{"text":"有些不自在，不太喜欢成为焦点","main":"隐","sub":"嗔"}]},{"title":"大家都在遵守一条你认为不合理的规矩，你会？","topic":"规矩","options":[{"text":"指出它的问题，推动大家重新商量","main":"嗔","sub":"恨"},{"text":"先弄清规矩为何存在，再寻找可行的改变办法","main":"痴","sub":"隐"},{"text":"只要不违背底线，就先按现状办事","main":"义","sub":"情"},{"text":"不认同便不参与，尽量走自己的路","main":"嗔","sub":"义"}]},{"title":"曾经轻视你的人后来过得很好，你心里最可能出现什么？","topic":"不甘","options":[{"text":"想让对方知道自己并非当年那样不堪","main":"嗔","sub":"恨"},{"text":"仍然觉得不平，难以释怀","main":"怨","sub":"恨"},{"text":"想弄清对方是否真的改变了","main":"恨","sub":"嗔"},{"text":"他的生活与我无关，我有自己的路","main":"隐","sub":"利"}]},{"title":"一项你擅长的本领一直不被重视，你会？","topic":"本领","options":[{"text":"只要自己仍喜欢，就继续精进","main":"痴","sub":"贪"},{"text":"主动展示成果，让别人看见它的价值","main":"名","sub":"怨"},{"text":"考虑怎样把本领变成实际收入","main":"利","sub":"名"},{"text":"重新思考是否值得继续投入这么多","main":"怨","sub":"情"}]},{"title":"当身边几个人同时需要你的帮助，而你精力有限，你会？","topic":"担当","options":[{"text":"先帮助处境最困难、最需要帮助的人","main":"义","sub":"嗔"},{"text":"优先照顾与自己关系最深的人","main":"情","sub":"怨"},{"text":"评估轻重缓急，选择最能解决问题的做法","main":"利","sub":"痴"},{"text":"坦白自己的能力有限，不轻易许下做不到的承诺","main":"义","sub":"隐"}]},{"title":"听到别人议论你，且其中有些内容并不属实，你会？","topic":"流言","options":[{"text":"公开澄清，不愿让误解继续传播","main":"嗔","sub":"义"},{"text":"查清是谁传出的、事情从何而来","main":"恨","sub":"痴"},{"text":"只要不影响重要的事，就不浪费心力","main":"隐","sub":"利"},{"text":"心里会难受，尤其在意熟人如何看待自己","main":"怨","sub":"恨"}]},{"title":"一件事能带来丰厚回报，但需要你做出违背原则的妥协，你会？","topic":"底线","options":[{"text":"不做，能得到什么也不能越过底线","main":"义","sub":"利"},{"text":"尝试谈条件，看看能否找到双方都能接受的办法","main":"利","sub":"贪"},{"text":"若机会难得且代价可控，仍会认真考虑","main":"贪","sub":"名"},{"text":"干脆离开，不让自己陷入这种纠缠","main":"隐","sub":"义"}]},{"title":"关系亲近的人做了让你失望的事，你更可能？","topic":"亲疏","options":[{"text":"把感受说出来，希望彼此真正理解","main":"情","sub":"怨"},{"text":"原则问题不能含糊，该拒绝就拒绝","main":"嗔","sub":"恨"},{"text":"不当场争执，但会记住这次伤害，之后不再轻易亲近","main":"恨","sub":"嗔"},{"text":"先了解对方的难处，不急着下结论","main":"情","sub":"痴"}]},{"title":"生活计划突然被打乱，你通常会？","topic":"变故","options":[{"text":"尽快重新安排，把损失控制在可承受范围","main":"利","sub":"隐"},{"text":"把变化看成机会，试着争取新的可能","main":"贪","sub":"名"},{"text":"研究变化背后的原因，找到新的方法","main":"痴","sub":"情"},{"text":"先把答应过别人的事安顿好","main":"义","sub":"情"}]},{"title":"有人请你帮忙，但这件事会明显占用你的时间和资源，你会？","topic":"分寸","options":[{"text":"力所能及就帮，不想看着别人为难","main":"义","sub":"嗔"},{"text":"先看双方关系与实际情况，再决定帮到什么程度","main":"利","sub":"义"},{"text":"只要是重要的人，即使麻烦也愿意承担","main":"情","sub":"怨"},{"text":"明确自己的边界，不因不好意思而答应","main":"嗔","sub":"隐"}]},{"title":"回望这些年，你最希望自己真正拥有的是什么？","topic":"所求","options":[{"text":"做成几件值得被记住的事","main":"名","sub":"痴"},{"text":"有能力选择自己想过的生活","main":"贪","sub":"利"},{"text":"拥有更多机会与选择，不被现状限制","main":"贪","sub":"利"},{"text":"身边有值得信任、彼此照应的人","main":"情","sub":"义"}]},{"title":"看到同辈在某件事上走得比你更远，你会？","topic":"比较","options":[{"text":"把差距当作提醒，继续提升自己","main":"名","sub":"贪"},{"text":"希望追上甚至超过对方，证明自己的实力","main":"名","sub":"嗔"},{"text":"研究对方做对了什么，寻找更有效的路径","main":"利","sub":"痴"},{"text":"每个人有自己的节奏，不必处处比较","main":"隐","sub":"怨"}]},{"title":"一段遗憾的经历始终没有答案，你会如何与它相处？","topic":"遗憾","options":[{"text":"继续寻找线索，至少弄清真相","main":"恨","sub":"情"},{"text":"承认有些事无解，不再反复追问","main":"怨","sub":"恨"},{"text":"把注意力放到新的目标上，让生活继续向前","main":"贪","sub":"名"},{"text":"记得其中的人与情分，但不再强求结果","main":"情","sub":"隐"}]},{"title":"假如从此生活不再为生计发愁，你最想怎么安排日子？","topic":"余生","options":[{"text":"过规律安稳的生活，少些纷扰","main":"隐","sub":"利"},{"text":"把长久想做却没做的事认真做完","main":"痴","sub":"贪"},{"text":"用自己的余力照顾在意的人、做些有益的事","main":"义","sub":"情"},{"text":"去更大的天地闯一闯，留下自己的名字","main":"名","sub":"贪"}]},{"title":"多年以后，别人提起你时，你更希望他们记得什么？","topic":"归途","options":[{"text":"我曾认真对待过人，也守住过承诺","main":"义","sub":"情"},{"text":"我确实做成过一些不容易的事","main":"名","sub":"痴"},{"text":"我珍惜过谁，也曾被谁珍惜","main":"情","sub":"怨"},{"text":"我活得自在，没有辜负自己的心意","main":"隐","sub":"义"}]}];
-const profiles = [{"title":"低调务实型商人","desc":"你重视实际成果，也习惯先看清局势再行动。比起站在台前接受喝彩，你更在意生意能否长久、资源能否周转、人情与风险是否都在掌握之中。","roles":["行商大贾","商队东家","钱庄东家","当铺掌柜","盐商","茶马商"],"v":[7,3,14,3,5,8,5,30,11,14]},{"title":"幕后资源整合者","desc":"你不一定需要亲自出面，却擅长看人、看局、看机会。你更愿意连接资源、交换消息、撮合关系，让事情在台面之下顺利运转。","roles":["牙行掮客","黑市中间人","消息贩子","客栈幕后东家","赌坊幕后东家","青楼幕后东家"],"v":[10,6,17,6,5,5,4,24,7,16]},{"title":"实干型经营者","desc":"你相信一门生意要靠日积月累。你看重口碑、回头客与稳定经营，不喜欢虚张声势，更愿意把眼前的事一件件做好。","roles":["客栈掌柜","药铺东家","米行老板","布庄掌柜","货栈东家","酒楼东家"],"v":[8,4,12,4,6,13,6,25,13,9]},{"title":"精细持家的管事","desc":"你擅长统筹人手、账目和日常事务。别人看到的是事情井然有序，你在意的却是每一处细节有没有落地，每个人是否各司其职。","roles":["镖局总管","账房先生","庄园大管事","漕帮粮台","商号总管","府宅管家"],"v":[12,3,8,3,5,9,5,27,15,13]},{"title":"善于筹谋的逐利者","desc":"你对机会敏感，也敢于承担经过计算的风险。你并不满足于眼前所得，总会留意下一次增长的可能，但真正的考验是知道何时收手。","roles":["江湖庄家","赌坊经营者","囤货商","投机客","私盐贩","风险合伙人"],"v":[7,6,25,5,7,5,12,19,5,9]},{"title":"专精一艺的匠人","desc":"你愿意把时间花在一件事上，反复琢磨手艺与细节。你不一定追求名声，却希望做出来的东西经得起时间与行家的眼睛。","roles":["铁匠","木匠","机关匠","玉雕师","修造师","制器师"],"v":[27,4,8,3,5,8,7,13,10,15]},{"title":"求知问道之人","desc":"你对未知有持续的兴趣，遇到问题更想弄明白原理，而不是只求一个眼前答案。你可能不擅长热闹场面，却能在自己的领域里走得很深。","roles":["棋士","学者","历算师","考据者","博物之士","医理研习者"],"v":[27,3,7,4,7,7,13,7,10,15]},{"title":"行走四方的医者","desc":"你愿意用所学解决具体的难处，也能在复杂的人情中守住自己的判断。你不一定追求被人称颂，但希望自己的本领确实能帮到人。","roles":["游方郎中","采药人","乡野医者","医馆坐堂","接骨师","义诊医者"],"v":[20,3,7,4,5,14,5,9,22,11]},{"title":"靠手艺立身的人","desc":"你相信本事是安身立命的根本。你珍惜自己的手艺，也在意它能否养活自己、能否传下去；不求一夜成名，但希望付出有所回响。","roles":["绣娘","织工","裁缝","制香师","制琴师","银匠"],"v":[22,3,8,4,8,14,7,14,8,12]},{"title":"以艺传名的表演者","desc":"你愿意把心里的东西表达出来，也希望自己的才华被看见。你能感受观众与人群的反应，既珍视作品，也在意作品与世人之间的回响。","roles":["名伶","戏班台柱","琴师","乐师","舞伎","书画名家"],"v":[13,5,10,3,7,20,20,7,6,9]},{"title":"讲述百态的说书人","desc":"你善于观察人与世情，能从细微处看见故事。你未必亲自卷入风波，却能把众人的悲欢讲给更多人听，也希望自己的声音留下痕迹。","roles":["说书先生","茶馆说客","民间讲古人","行脚讲古人","戏文编撰者","传闻记录者"],"v":[12,4,8,3,8,16,24,7,8,10]},{"title":"怀才不遇的寒门书生","desc":"你有自己的理想，也常感到现实与期待之间存在落差。你不甘心轻易认输，但有些失意会在心里停留很久，成为继续向前的动力或牵绊。","roles":["落魄书生","寒门士子","失意幕僚","游学文人","代笔先生","不得志的举子"],"v":[20,5,5,8,22,7,13,7,6,7]},{"title":"不求闻达的塾师","desc":"你重视知识、秩序与传承。比起名利场中的起落，你更愿意守住一方清静，把见识与经验传给后来的人。","roles":["私塾先生","乡村塾师","隐居学者","藏书人","山中读书人","蒙学先生"],"v":[18,3,5,4,7,10,11,8,22,12]},{"title":"乡里有望的守望者","desc":"你在意一群人能否安稳生活，也愿意承担一些没人主动接手的责任。你重视信誉与公道，希望自己所在的地方能少些纷争、多些照应。","roles":["乡绅","里正","族老","义庄主人","乡约","行会长老"],"v":[7,7,7,4,5,15,10,10,28,7]},{"title":"重情守诺之人","desc":"你看重人与人之间的情分，答应过的事不愿轻易抛下。你未必总能得到同等回应，但仍相信承诺和陪伴值得认真对待。","roles":["信使","护送人","守诺旧友","义仆","贴身侍从","长途信差"],"v":[8,4,6,5,7,23,7,8,19,13]},{"title":"行侠仗义的行路人","desc":"你对不平之事有反应，也愿意为重要的原则承担代价。你不一定喜欢争斗，但在该站出来的时候，很难假装自己什么也没看见。","roles":["侠客","镖师","护院","行脚义士","民间调停人","仗义旅人"],"v":[8,17,8,4,5,14,8,8,22,6]},{"title":"刚直不阿的执事者","desc":"你重视规则背后的公道，也愿意处理麻烦的事。你希望事情有章可循，但当规则本身失去正当性时，你也有勇气提出质疑。","roles":["捕快","讼师","巡夜人","城门守卫","巡检","地方执事"],"v":[9,19,5,5,5,7,10,8,24,8]},{"title":"直言抗争之人","desc":"你不喜欢明知不合理却装作无事发生。面对压迫或不公，你更倾向于表达立场、推动改变；锋芒是你的力量，也需要方向。","roles":["斗士","揭发者","直言之士","申诉者","不平事中人","改革倡议者"],"v":[8,23,8,7,8,6,8,7,18,7]},{"title":"执意追索旧案之人","desc":"你难以接受重要的事不了了之。真相、责任与交代对你而言很重要，你愿意花很长时间追查，但也要记得让自己拥有案件之外的人生。","roles":["复仇者","寻亲人","追案人","旧案追索者","遗孤","寻访故人者"],"v":[8,10,5,26,15,5,5,6,10,10]},{"title":"心有未竟之事的失意者","desc":"你记得那些没有得到回应的努力，也会反复想起曾经错过的可能。你并非没有向前的能力，只是有些遗憾仍希望被理解。","roles":["失意弟子","被弃者","落魄名士","失势故人","退隐遗老","失约之人"],"v":[8,6,5,10,25,13,7,8,8,10]},{"title":"自在独行的旅人","desc":"你珍惜选择方向的自由，不愿被固定身份或关系完全定义。你愿意见世面、走远路，也懂得在必要时独自承担选择的后果。","roles":["游方客","行脚旅人","独行浪人","远游之人","云游艺人","四方行脚商"],"v":[13,6,9,4,7,8,7,8,8,30]},{"title":"避世自守的隐居者","desc":"你更在意内心是否安宁，而不是外界如何评价。你愿意远离无谓的纷争，守住自己的节奏与边界；清静对你不是逃避，而是一种选择。","roles":["山野隐士","隐居医者","田园耕者","隐姓之人","山中采药者","避世老人"],"v":[17,3,5,4,8,8,5,7,12,31]},{"title":"深谋远虑的幕后谋士","desc":"你习惯先观察全局，再判断每一步的代价与收益。你未必需要亲自站在最前面，却擅长提供方向、安排次序，让复杂的局面逐渐清晰。","roles":["幕僚","师爷","军师","参谋","策士","大户人家的谋划者"],"v":[12,7,15,5,6,5,14,16,8,12]},{"title":"敢押一局的江湖赌客","desc":"你对输赢和机会有强烈感受，也容易被不确定性吸引。你有胆量下注，但真正能让你走远的，是在兴头上仍能判断风险。","roles":["赌徒","牌局庄家","骰子客","投机客","斗局高手","靠运气谋生之人"],"v":[7,8,25,6,8,5,13,16,3,9]},{"title":"善于安排资源的实务派","desc":"你不一定追求掌声，却擅长把人、钱、时间和机会安排到合适的位置。你看重效率，也愿意为长期稳定做准备。","roles":["粮台管事","船队调度","仓储管事","商号管事","工程监理","物资总管"],"v":[12,5,16,5,6,7,9,20,9,11]},{"title":"可靠周全的管家型人物","desc":"你擅长照应人和事，知道什么时候该讲规矩、什么时候需要体谅。你可能不常站到台前，但很多事情因为有你才得以稳妥推进。","roles":["大管家","内院管事","庄园管事","客栈管事","行会主事","家业代理人"],"v":[9,4,8,4,6,17,7,18,18,9]},{"title":"灵活谋生的市井生意人","desc":"你反应快、懂得看人脸色，也知道生活中的机会常藏在细节里。你不一定有宏大的抱负，但总能想办法把日子经营下去。","roles":["货郎","街边小贩","摊主","糖水铺店主","杂货铺老板","集市贩夫"],"v":[10,4,12,4,7,12,5,22,10,14]},{"title":"靠勤勉立身的乡野人","desc":"你重视踏实、耐心和日常的责任。你未必向往远方或名声，更愿意把眼前的生活照料好，在平凡日子里积累自己的底气。","roles":["农人","渔夫","猎户","牧人","佃户","园丁"],"v":[13,3,7,4,8,14,4,18,17,12]},{"title":"不显山露水的幕后主事者","desc":"你对局势和人心有自己的判断，愿意掌握关键环节，却不急着把功劳揽到自己身上。你习惯留有余地，也知道什么时候该出手。","roles":["幕后东家","产业代理人","庄园主事","商会副手","隐名合伙人","暗中调度者"],"v":[11,5,13,6,6,8,8,20,10,14]},{"title":"以成就立身的名望之士","desc":"你希望自己的努力留下看得见的成果，也不排斥承担众人目光。你在意声望，但更希望它建立在真实本领与长期积累之上。","roles":["名士","门主","掌门","武馆师傅","德高望重的先生","成名艺匠"],"v":[9,7,15,3,6,9,25,10,9,7]},{"title":"善于撮合人情的中介者","desc":"你能看见人与人之间的需求差异，也擅长搭桥牵线。对你来说，信息、人脉与信任都是可以经营的资源，但关系也需要分寸。","roles":["媒人","红娘","说合人","牙侩","牵线人","茶楼主事"],"v":[10,5,11,4,6,18,10,12,12,12]},{"title":"守着一方天地的独立经营者","desc":"你更在意自主、稳定和可持续的生活。你愿意靠自己的本事经营一份小事业，不求事事轰动，只希望决定权掌握在自己手里。","roles":["独立店主","小作坊东家","乡镇铺主","手工作坊主","小食肆主人","家庭作坊经营者"],"v":[12,3,9,3,7,11,5,22,12,16]}];
+const questions = [{"title":"行商送来邀约，酬银丰厚，却要远行半月，你会？","topic":"镖帖","options":[{"text":"先问酬银、路程与凶险","main":"利","sub":"痴"},{"text":"既已应下，便尽心办妥","main":"痴","sub":"隐"},{"text":"难得机缘，先争取再说","main":"贪","sub":"名"},{"text":"不合心意，再高酬也不接","main":"隐","sub":"利"}]},{"title":"你出力办妥一桩差事，功劳却被旁人领去，你会？","topic":"功劳","options":[{"text":"当面说清，不让功劳旁落","main":"名","sub":"嗔"},{"text":"事情办妥便好，不计虚名","main":"义","sub":"情"},{"text":"记住此人，不再轻信","main":"恨","sub":"怨"},{"text":"追问前因后果，讨个明白","main":"恨","sub":"义"}]},{"title":"故人来借盘缠，归期未定，你会？","topic":"盘缠","options":[{"text":"看他确有难处，能帮便帮","main":"情","sub":"义"},{"text":"先说清银两数目与归期","main":"利","sub":"隐"},{"text":"借不了银，也替他寻路","main":"义","sub":"情"},{"text":"不愿担险，当面回绝","main":"嗔","sub":"利"}]},{"title":"市集有人被无理扣下货物，旁人都不敢出声，你会？","topic":"市集","options":[{"text":"站出来替受屈之人说话","main":"嗔","sub":"义"},{"text":"先问明原委，再寻解法","main":"痴","sub":"利"},{"text":"私下相助，不必声张","main":"情","sub":"怨"},{"text":"记下此事，不肯轻轻揭过","main":"嗔","sub":"恨"}]},{"title":"久别故人忽然来访，却不提当年为何离去，你会？","topic":"故人","options":[{"text":"先问他这些年过得如何","main":"怨","sub":"情"},{"text":"追问当年为何不告而别","main":"恨","sub":"痴"},{"text":"先看此番来意再作打算","main":"利","sub":"贪"},{"text":"旧日失望仍在，不会亲近","main":"怨","sub":"恨"}]},{"title":"你苦练一门本事多年，始终未见起色，你会？","topic":"本领","options":[{"text":"换个法子继续求突破","main":"痴","sub":"贪"},{"text":"若有更好机缘，便另寻出路","main":"贪","sub":"隐"},{"text":"盼有一日能得世人认可","main":"名","sub":"怨"},{"text":"心中难免遗憾，仍舍不得","main":"怨","sub":"痴"}]},{"title":"你偶得一桩秘事，说出可得好处，却会牵连无辜，你会？","topic":"秘事","options":[{"text":"不拿无辜作代价","main":"义","sub":"嗔"},{"text":"查清始末，再决定如何处置","main":"痴","sub":"义"},{"text":"守住托付，不出卖故人","main":"情","sub":"义"},{"text":"避开此事，不让自己卷入","main":"隐","sub":"利"}]},{"title":"一桩旧事尘封多年，众人早已忘却，唯有你仍记得，你会？","topic":"旧账","options":[{"text":"想讨一句说法，不愿作罢","main":"恨","sub":"情"},{"text":"只觉遗憾，难以释怀","main":"怨","sub":"恨"},{"text":"不再理会，离开旧地","main":"隐","sub":"利"},{"text":"追查当年细节，弄清真相","main":"恨","sub":"痴"}]},{"title":"远赴他乡虽有前程，却要告别故人与旧居，你会？","topic":"远行","options":[{"text":"愿意一试，趁机拓宽前路","main":"贪","sub":"利"},{"text":"先算清得失，再作决定","main":"利","sub":"隐"},{"text":"若重要之人相留，便会迟疑","main":"情","sub":"义"},{"text":"不慕远方，安稳亦好","main":"隐","sub":"怨"}]},{"title":"席间有人举杯称赞你的本事，你心中最在意什么？","topic":"声名","options":[{"text":"这番本事终于有人看见","main":"名","sub":"情"},{"text":"谢过之后，仍专心手头之事","main":"痴","sub":"贪"},{"text":"想借此争取更大的机缘","main":"贪","sub":"名"},{"text":"不惯成为焦点，悄然退开","main":"隐","sub":"嗔"}]},{"title":"行会立下一条规矩，你觉得不公，众人却都照办，你会？","topic":"行会","options":[{"text":"当众指出其中不公","main":"嗔","sub":"恨"},{"text":"查明规矩缘由，再寻变通之法","main":"痴","sub":"隐"},{"text":"只要不违底线，暂且照办","main":"义","sub":"情"},{"text":"不认同便不参与，另走自己的路","main":"嗔","sub":"义"}]},{"title":"当年曾当众轻慢你的人，如今声名显赫，你会？","topic":"旧怨","options":[{"text":"想让他知道我今非昔比","main":"嗔","sub":"恨"},{"text":"心中仍有不平，难以释怀","main":"怨","sub":"恨"},{"text":"想查明他是否真已改变","main":"恨","sub":"嗔"},{"text":"各走各路，不再挂怀","main":"隐","sub":"利"}]},{"title":"你拿手的本事多年无人赏识，你会？","topic":"手艺","options":[{"text":"继续精进，等本事说话","main":"痴","sub":"贪"},{"text":"亮出成果，让众人看见","main":"名","sub":"怨"},{"text":"思量如何靠它安身立业","main":"利","sub":"名"},{"text":"心中失落，重新掂量去留","main":"怨","sub":"情"}]},{"title":"乡里数人同时求你帮忙，你手中却只余一份余力，你会？","topic":"乡里","options":[{"text":"先帮处境最急难之人","main":"义","sub":"嗔"},{"text":"先顾与自己情分最深的人","main":"情","sub":"怨"},{"text":"权衡轻重，择最妥当的一桩","main":"利","sub":"痴"},{"text":"说明力有不逮，不轻许诺","main":"义","sub":"隐"}]},{"title":"茶楼酒肆传出关于你的闲话，其中有些并非实情，你会？","topic":"流言","options":[{"text":"当面澄清，不任流言传开","main":"嗔","sub":"义"},{"text":"查清是谁传出、从何而来","main":"恨","sub":"痴"},{"text":"无关紧要，便不费心理会","main":"隐","sub":"利"},{"text":"熟人误解，最叫人心寒","main":"怨","sub":"恨"}]},{"title":"有人出重金请你做一件违心之事，你会？","topic":"重金","options":[{"text":"银钱再多，也不越底线","main":"义","sub":"利"},{"text":"先谈条件，看能否两全","main":"利","sub":"贪"},{"text":"所失不多，便可一试","main":"贪","sub":"名"},{"text":"转身离去，不愿纠缠","main":"隐","sub":"义"}]},{"title":"亲近之人做了让你失望的事，你会？","topic":"亲疏","options":[{"text":"把话说开，盼他知我心意","main":"情","sub":"怨"},{"text":"若伤及底线，绝不迁就","main":"嗔","sub":"恨"},{"text":"不当面争执，却会记住此事","main":"恨","sub":"嗔"},{"text":"先问缘由，不急着定罪","main":"情","sub":"痴"}]},{"title":"行程途中突生变故，原定之事尽数耽搁，你会？","topic":"风雨","options":[{"text":"改道而行，免误要事","main":"利","sub":"隐"},{"text":"视作新机缘，另作打算","main":"贪","sub":"名"},{"text":"查清变故缘由，再寻新路","main":"痴","sub":"情"},{"text":"先安顿同行之人","main":"义","sub":"情"}]},{"title":"有人求你相助，可此事会耗去不少时日与盘缠，你会？","topic":"求助","options":[{"text":"力所能及，先帮他渡难关","main":"义","sub":"嗔"},{"text":"先看情势，再定出几分力","main":"利","sub":"义"},{"text":"若是亲近之人，便愿多担待","main":"情","sub":"怨"},{"text":"不愿勉强自己，坦然回绝","main":"嗔","sub":"隐"}]},{"title":"行走半生，若只许你求得一样，你最看重什么？","topic":"所求","options":[{"text":"做成几件值得后人记取的事","main":"名","sub":"痴"},{"text":"有足够本钱，过想过的日子","main":"贪","sub":"利"},{"text":"走遍四方，闯出一番名堂","main":"贪","sub":"名"},{"text":"身边有知心人，彼此照应","main":"情","sub":"义"}]},{"title":"同辈中有人后来居上，旁人常拿你二人相较，你会？","topic":"同辈","options":[{"text":"不甘居人后，仍要继续精进","main":"名","sub":"贪"},{"text":"想要胜过他，争一口气","main":"名","sub":"嗔"},{"text":"看他长处，择善而学","main":"利","sub":"痴"},{"text":"各有各的路，不必相较","main":"隐","sub":"怨"}]},{"title":"一桩旧事迟迟未有说法，你会如何与它相处？","topic":"旧信","options":[{"text":"继续寻访，至少求个明白","main":"恨","sub":"情"},{"text":"承认有些事无解，仍觉遗憾","main":"怨","sub":"恨"},{"text":"把心力放到新的机缘上","main":"贪","sub":"名"},{"text":"记着其中情分，不再强求","main":"情","sub":"隐"}]},{"title":"若得一处安身之地，不必再为生计奔波，你会如何度日？","topic":"余生","options":[{"text":"过安稳日子，远离纷扰","main":"隐","sub":"利"},{"text":"把惦念已久的事做成","main":"痴","sub":"贪"},{"text":"照拂亲友，也为乡邻尽份心","main":"义","sub":"情"},{"text":"闯出一番名堂，让人记住","main":"名","sub":"贪"}]},{"title":"多年后江湖中人提起你，你更愿他们记得什么？","topic":"归名","options":[{"text":"我曾守诺，也未负他人","main":"义","sub":"情"},{"text":"我确实做成过不易之事","main":"名","sub":"痴"},{"text":"我珍惜过谁，也被谁珍惜","main":"情","sub":"怨"},{"text":"我活得自在，无愧于心","main":"隐","sub":"义"}]}];
+const profiles = [{"title":"老成持重的商贾","desc":"你行事稳当，心里常有一本账。银钱如何周转，人情该如何往来，路途又有几分凶险，你总要掂量清楚才肯动身。比起一时风光，你更看重家业能否长久。","roles":["行商东家","商队领头","钱庄掌柜","当铺朝奉","盐茶商贾","货栈东家"],"v":[7,3,14,3,5,8,5,30,11,14]},{"title":"暗中盘局的掮客","desc":"你少在明面上争先，却善于穿针引线、递话搭桥。谁与谁能相交，哪条消息值得留心，什么局面该进该退，你往往看得比旁人更早。","roles":["牙行经纪","市井掮客","消息贩子","暗市中介","茶楼耳目","私下说合人"],"v":[10,6,17,6,5,5,4,24,7,16]},{"title":"守业有方的掌柜","desc":"你信的是细水长流，不求一朝暴富。铺面要有人照看，货物要有去处，客人来了要留得住。你肯把寻常日子一桩桩打理妥当，让一门生意慢慢有了根基。","roles":["客栈掌柜","药铺东家","米行经纪","布庄管账","酒肆主事","货栈管事"],"v":[8,4,12,4,6,13,6,25,13,9]},{"title":"统理庶务的管事","desc":"账目、人手、货物与行程，到了你手里总能理出头绪。旁人只见诸事妥当，少有人知道你在背后费了多少心思。你不爱虚名，只求每件事都有着落。","roles":["账房先生","镖局总管","商号大掌柜","庄园司事","府宅管事","仓场管事"],"v":[12,3,8,3,5,9,5,27,15,13]},{"title":"逐利敢行的商贾","desc":"你眼里常有旁人未曾留意的门路，也敢在权衡之后抓住时机。你不甘只守着眼前所得，愿意趁势求进；只是盈亏往往相伴，何时收手也是本事。","roles":["囤货商贾","棋局庄家","古玩贩子","盐引经纪","放贷东家","走货商人"],"v":[7,6,25,5,7,5,12,19,5,9]},{"title":"守艺精工的匠人","desc":"你肯把年月耗在一门手艺上，反复琢磨其中的门道。旁人只看成品好坏，你却知道每一道工序都不能马虎。名声可有可无，手上功夫不能欺人。","roles":["铁匠","木匠","机关匠","铸剑师","石匠","修造匠"],"v":[27,4,8,3,5,8,7,13,10,15]},{"title":"好学求道的士人","desc":"你遇事总想问个所以然，不愿只听一句现成的答案。书卷、棋局、星历与山川地理，都能引你探究许久。你未必热衷人前显名，却愿在一门学问里走深几步。","roles":["游学士子","塾中先生","历算先生","棋师","藏书人","堪舆先生"],"v":[27,3,7,4,7,7,13,7,10,15]},{"title":"悬壶济世的游医","desc":"你愿以所学替人解难，也明白行走世间少不了人情冷暖。病家贫富不同，求医之心却无二致。你未必求旁人称颂，只盼自己的本事真能救急。","roles":["游方郎中","医馆坐堂","采药人","接骨师","针灸医者","乡间稳婆"],"v":[20,3,7,4,5,14,5,9,22,11]},{"title":"以巧艺谋生的匠户","desc":"你靠一双手安身立命，也珍惜其中的巧思与体面。针线、织造、制香或雕琢，各有各的章法。你不求一夜成名，只盼手艺养得活自己，也传得下去。","roles":["绣娘","织工","裁衣匠","制香师","制琴师","银匠"],"v":[22,3,8,4,8,14,7,14,8,12]},{"title":"登台献艺的名伶","desc":"你愿把心中所感化作声色与身段，也不惧在人前展露本领。台下喝彩固然可贵，能否打磨出真正拿得出手的技艺，对你而言同样重要。","roles":["戏班名角","琴师","说唱艺人","舞伎","杂耍艺人","书画师"],"v":[13,5,10,3,7,20,20,7,6,9]},{"title":"茶肆说书先生","desc":"你善听也善看，常能从街谈巷议里听出人情世故。旁人经历的悲欢到了你口中，便成了另一段故事。你未必亲自卷入风波，却能让许多人记住它。","roles":["说书先生","茶楼说客","写话本者","戏文先生","行脚讲古人","传闻抄录人"],"v":[12,4,8,3,8,16,24,7,8,10]},{"title":"怀才不遇的寒士","desc":"你心里有自己的志向，却未必总逢其时。才学无处施展时，你会失落，也不甘就此认命。纵然眼下困顿，仍盼有一日能遇见识得自己的人。","roles":["落第举子","寒门士子","游学书生","失意幕僚","代笔先生","书院门生"],"v":[20,5,5,8,22,7,13,7,6,7]},{"title":"乡塾授业先生","desc":"你看重学问，也看重薪火相传。比起逐名逐利，你更愿守着一方书案，把识字明理的本事教给后来人。日子或许清淡，却自有一份安稳。","roles":["乡塾先生","蒙学师傅","家塾西席","经馆讲师","藏书楼掌事","村塾教书人"],"v":[18,3,5,4,7,10,11,8,22,12]},{"title":"乡里望重之人","desc":"你心里装着的不止自家一门。乡邻有难、族中有事，你往往愿意出面张罗；遇上争端，也盼能讲个公道。你未必身居高位，却盼一方人能安稳度日。","roles":["乡绅","里正","族老","义庄主事","行会首事","保正"],"v":[7,7,7,4,5,15,10,10,28,7]},{"title":"重诺知恩之人","desc":"你把承诺看得重，也记得别人曾给过的情分。受人所托，便不愿轻易失信；故人有难，也很难袖手旁观。你未必事事计较回报，却盼真心不被辜负。","roles":["信使","护送人","门下随从","贴身家仆","驿站传信人","受托照看之人"],"v":[8,4,6,5,7,23,7,8,19,13]},{"title":"仗义行路客","desc":"你见不得恃强凌弱，也不愿明知有人受屈却装作没看见。你未必嗜好争斗，但遇到该出手的时候，常把个人得失放在后头。","roles":["镖师","护院","行脚义士","游侠","乡里调停人","义庄护卫"],"v":[8,17,8,4,5,14,8,8,22,6]},{"title":"执法守正之人","desc":"你重规矩，却不盲从。遇事愿先查明原委，再按章处置；若规矩本身失了公道，你也不愿拿它作挡箭牌。你求的是明白与公正。","roles":["捕快","巡检","讼师","城门吏","更夫头领","衙门书吏"],"v":[9,19,5,5,5,7,10,8,24,8]},{"title":"敢言直谏之士","desc":"你不擅长把不平之事咽回肚里。看见错处，便想说个明白；遇到强势之人，也未必肯低头。直言有时惹祸，但你更怕明知不妥仍一言不发。","roles":["直谏之士","鸣冤之人","揭弊者","敢言清客","游说之士","代书先生"],"v":[8,23,8,7,8,6,8,7,18,7]},{"title":"执意寻访旧事之人","desc":"有些旧事旁人早已放下，你却总觉得尚欠一个交代。为寻一人、一物或一句真话，你肯走远路、访旧地。追索未必容易，但你不愿让重要之事无声无息地过去。","roles":["寻亲人","旧案访查者","追债人","寻访故人者","访碑之人","追索旧账之人"],"v":[8,10,5,26,15,5,5,6,10,10]},{"title":"抱憾难释的故人","desc":"你记得那些未能圆满的事，也记得曾经没能留住的人。旁人劝你向前，你并非不懂，只是心中仍有一处空缺。你会带着遗憾走路，却未必愿意让它成为一生。","roles":["失意弟子","落第文士","失势幕僚","被逐门人","退隐故交","寄居之人"],"v":[8,6,5,10,25,13,7,8,8,10]},{"title":"四方行脚之人","desc":"你不愿一生困在一处，见过的山河越多，心里越有去远方的念头。你珍惜自在，也愿为自己的选择担起风霜。比起安稳不动，你更怕此生从未出发。","roles":["游方客","行脚商","云游艺人","采风客","远行脚夫","浪迹之人"],"v":[13,6,9,4,7,8,7,8,8,30]},{"title":"避世清修的隐者","desc":"你不爱卷入无谓纷争，更愿把日子过得清静些。山野、田亩或一间小屋，都能成为安放心神的去处。你不是不懂世情，只是不愿事事都与人争。","roles":["山野隐士","隐居医者","田园耕者","采药隐者","守陵人","避世之士"],"v":[17,3,5,4,8,8,5,7,12,31]},{"title":"运筹帷幄的谋士","desc":"你习惯先看全局，再想眼前一步。人心、时势与利害在你心里彼此牵连，轻易不会只凭一时意气行事。你未必站在最前头，却常能看出局中关键。","roles":["幕僚","师爷","军师","门客","帐前参议","军中文案"],"v":[12,7,15,5,6,5,14,16,8,12]},{"title":"逐局求胜的弈客","desc":"棋局胜负最能牵动你的心，也最能让你看见机会。你敢于落子，乐于一试，不甘总做旁观之人。只是局势瞬息万变，兴头之上仍须留三分清醒。","roles":["棋局主事","棋摊常客","斗棋行家","牌局常客","弈局中人","弈局行家"],"v":[7,8,25,6,8,5,13,16,3,9]},{"title":"统筹粮货的管事","desc":"粮草、船只、仓货与路程，哪一处出了差错都可能误事。你擅长安排先后、调度人手，让散乱的事务各归其位。你未必显眼，却常是事情能否成行的关键。","roles":["粮台主事","船队领事","仓储总管","商号管事","工坊监造","驿路总办"],"v":[12,5,16,5,6,7,9,20,9,11]},{"title":"持家周全的管家","desc":"你善于照应人和事，知道家中大小事务该如何安排，也懂得何时讲规矩、何时留情面。许多琐碎之事经你打理，便少了慌乱，多了周全。","roles":["大管家","内院总管","家业代理人","行会主事","府中总领","庄园管事"],"v":[9,4,8,4,6,17,7,18,18,9]},{"title":"走街串巷的行商","desc":"你脚下勤快，眼里有活，知道哪处人多、什么货好卖、谁家又添了新需求。日子未必宽裕，但你总能凭着一张嘴、一双腿，寻到谋生的门路。","roles":["货郎","街市摊贩","杂货商","药材贩子","香料商","集市牙人"],"v":[10,4,12,4,7,12,5,22,10,14]},{"title":"勤谨度日的乡民","desc":"你不求轰轰烈烈，只盼手头有活、家中有粮。四时耕作、捕鱼打猎，都是安身立命的本分。你相信日子要靠一双手慢慢挣来，也愿照看身边的人。","roles":["农人","渔夫","猎户","牧人","佃户","园丁"],"v":[13,3,7,4,8,14,4,18,17,12]},{"title":"不露声色的东家","desc":"你未必时时露面，却习惯把关键之处握在手中。账目、人情与人选，你都愿暗中留意；该放手时放手，该出面时也不会迟疑。你更喜欢局面尽在掌握，而非处处争名。","roles":["幕后东家","产业代管人","商会副手","隐名合伙人","庄园主事","钱庄出资人"],"v":[11,5,13,6,6,8,8,20,10,14]},{"title":"声名远播的名士","desc":"你盼所学所为不被埋没，也愿意站到众人面前承担声望与目光。你看重名声，却不愿只靠虚名立足；真正能让你安心的，仍是拿得出手的本领与作为。","roles":["名士","门主","掌门","武馆师傅","书院山长","成名艺匠"],"v":[9,7,15,3,6,9,25,10,9,7]},{"title":"穿针引线的牙人","desc":"你善于看出双方所需，也懂得如何把话说到恰当处。买卖、婚姻、货路或人情往来，都可能因你牵线而成。你靠眼力与口舌谋生，也明白信义才是长久的本钱。","roles":["牙人","媒人","说合人","行会中人","茶楼主事","婚姻掮客"],"v":[10,5,11,4,6,18,10,12,12,12]},{"title":"自守一业的铺主","desc":"你更愿守着自己的一方营生，把日子过得有根有底。铺子不必开得多大，名声也不必传得多远；只要凭本事吃饭，凡事还能自己做主，便觉踏实。","roles":["小铺东家","作坊主人","乡镇铺主","食肆掌柜","手艺行首","独立货商"],"v":[12,3,9,3,7,11,5,22,12,16]}];
 const letters = ["甲", "乙", "丙", "丁"];
 const 属性顺序 = ["痴", "嗔", "贪", "恨", "怨", "情", "名", "利", "义", "隐"];
 const 念相资料 = {
@@ -258,20 +307,68 @@ const 念相资料 = {
 const chineseNumbers = ["一","二","三","四","五","六","七","八","九","十","十一","十二","十三","十四","十五","十六","十七","十八","十九","二十","二十一","二十二","二十三","二十四"];
 let currentQuestion = 0;
 let answers = new Array(questions.length).fill(null);
+let latestShareText = "";
+let latestShareTitle = "众生相 · 我的江湖身份";
+const SHARE_URL = "https://mobius-13.github.io/jianghu-test/";
+const PROGRESS_KEY = "zhongshengxiang_progress_v1";
+
+function updateStartButton() {
+  const button = document.getElementById("startBtn");
+  if (button) button.textContent = answers.some(value => value !== null) ? "续上前缘" : "且入此局";
+}
+function saveProgress() {
+  try {
+    localStorage.setItem(PROGRESS_KEY, JSON.stringify({ currentQuestion, answers, savedAt: Date.now() }));
+    updateStartButton();
+  } catch (error) {
+    console.warn("答题进度暂时无法保存：", error);
+  }
+}
+function clearProgress() {
+  try { localStorage.removeItem(PROGRESS_KEY); } catch (error) {}
+  updateStartButton();
+}
+function restoreProgress() {
+  try {
+    const raw = localStorage.getItem(PROGRESS_KEY);
+    if (!raw) return false;
+    const saved = JSON.parse(raw);
+    if (!saved || !Array.isArray(saved.answers) || saved.answers.length !== questions.length) return false;
+    if (!Number.isInteger(saved.currentQuestion) || saved.currentQuestion < 0 || saved.currentQuestion >= questions.length) return false;
+    if (!saved.answers.every(value => value === null || (Number.isInteger(value) && value >= 0 && value < 4))) return false;
+    answers = saved.answers;
+    currentQuestion = saved.currentQuestion;
+    return answers.some(value => value !== null);
+  } catch (error) {
+    clearProgress();
+    return false;
+  }
+}
+const hasSavedProgress = restoreProgress();
 
 const homeScreen = document.getElementById("homeScreen");
 const quizScreen = document.getElementById("quizScreen");
 const resultScreen = document.getElementById("resultScreen");
 
-function showScreen(screen) {
+function showScreen(screen, moveFocus = true) {
   [homeScreen, quizScreen, resultScreen].forEach(item => item.classList.remove("active"));
   screen.classList.add("active");
+  if (moveFocus) {
+    const targetSelector = screen === homeScreen ? ".home-title" :
+      screen === quizScreen ? "#questionTitle" : "#resultTitle";
+    const focusTarget = screen.querySelector(targetSelector);
+    if (focusTarget) focusTarget.focus({ preventScroll: true });
+  }
   window.scrollTo({ top: 0, behavior: "smooth" });
 }
 
 function renderQuestion() {
   const question = questions[currentQuestion];
   document.getElementById("progressText").textContent = String(currentQuestion + 1).padStart(2,"0") + " / " + String(questions.length).padStart(2,"0");
+  const progressTrack = document.getElementById("progressTrack");
+  progressTrack.setAttribute("aria-valuenow", String(currentQuestion + 1));
+  progressTrack.setAttribute("aria-valuemax", String(questions.length));
+  progressTrack.setAttribute("aria-valuetext", "第" + (currentQuestion + 1) + "问，共" + questions.length + "问");
   document.getElementById("progressBar").style.width = ((currentQuestion + 1) / questions.length * 100) + "%";
   document.getElementById("questionNumber").textContent = "第" + chineseNumbers[currentQuestion] + "问 · " + question.topic;
   document.getElementById("questionTitle").textContent = question.title;
@@ -280,8 +377,11 @@ function renderQuestion() {
   question.options.forEach((option, index) => {
     const button = document.createElement("button");
     button.type = "button";
-    button.className = "option" + (answers[currentQuestion] === index ? " selected" : "");
-    button.setAttribute("aria-pressed", answers[currentQuestion] === index ? "true" : "false");
+    const isSelected = answers[currentQuestion] === index;
+    button.className = "option" + (isSelected ? " selected" : "");
+    button.setAttribute("role", "radio");
+    button.setAttribute("aria-checked", isSelected ? "true" : "false");
+    button.tabIndex = isSelected || (answers[currentQuestion] === null && index === 0) ? 0 : -1;
     const mark = document.createElement("span");
     mark.className = "option-mark";
     mark.textContent = letters[index];
@@ -292,9 +392,24 @@ function renderQuestion() {
       answers[currentQuestion] = index;
       Array.from(optionsBox.children).forEach((child, i) => {
         child.classList.toggle("selected", i === index);
-        child.setAttribute("aria-pressed", i === index ? "true" : "false");
+        child.setAttribute("aria-checked", i === index ? "true" : "false");
+        child.tabIndex = i === index ? 0 : -1;
       });
       document.getElementById("nextBtn").disabled = false;
+      saveProgress();
+    });
+    button.addEventListener("keydown", event => {
+      let nextIndex = null;
+      if (event.key === "ArrowRight" || event.key === "ArrowDown") nextIndex = (index + 1) % question.options.length;
+      if (event.key === "ArrowLeft" || event.key === "ArrowUp") nextIndex = (index - 1 + question.options.length) % question.options.length;
+      if (event.key === "Home") nextIndex = 0;
+      if (event.key === "End") nextIndex = question.options.length - 1;
+      if (nextIndex !== null) {
+        event.preventDefault();
+        const target = optionsBox.children[nextIndex];
+        target.click();
+        target.focus();
+      }
     });
     optionsBox.appendChild(button);
   });
@@ -302,6 +417,7 @@ function renderQuestion() {
   const nextBtn = document.getElementById("nextBtn");
   nextBtn.disabled = answers[currentQuestion] === null;
   nextBtn.textContent = currentQuestion === questions.length - 1 ? "查看结果" : "下一问";
+  document.getElementById("questionTitle").focus({ preventScroll: true });
 }
 
 function calculateScores() {
@@ -353,20 +469,22 @@ function createNode(tag, className, text) {
 
 function renderIdentity(matches) {
   const best = matches[0];
+  const shareRoles = best.roles.slice(0, 4).join(" / ") + (best.roles.length > 4 ? "等" : "");
+  latestShareTitle = "众生相 · " + best.title;
+  latestShareText = "我在《众生相》里的江湖身份是：" + best.title + "（" + shareRoles + "）\n" +
+    "来看看你在江湖中是哪一路人。";
   document.getElementById("resultTitle").textContent = best.title;
   document.getElementById("resultIntro").textContent = "若你生在江湖，你更接近这样的身份";
   const card = document.getElementById("identityCard");
   card.innerHTML = "";
-  card.appendChild(createNode("div", "identity-kicker", "人 相 匹 配 · 第一画像"));
-  card.appendChild(createNode("div", "identity-name", best.title));
+  card.appendChild(createNode("div", "identity-kicker", "此 相 所 见"));
   card.appendChild(createNode("p", "identity-desc", best.desc));
-  card.appendChild(createNode("div", "identity-roles-label", "可能的身份"));
   const roles = createNode("div", "identity-roles");
   best.roles.forEach(role => roles.appendChild(createNode("span", "identity-role", role)));
   card.appendChild(roles);
   const alt = createNode("div", "identity-alt");
   const altNames = matches.slice(1).map(item => item.title).join("、");
-  alt.innerHTML = "<strong>相近的人相：</strong>";
+  alt.innerHTML = "<strong>亦近于：</strong>";
   alt.appendChild(document.createTextNode(altNames || "暂无"));
   card.appendChild(alt);
 }
@@ -381,6 +499,9 @@ function renderResults() {
   const secondary = 念相资料[secondaryKey];
   const matches = matchProfiles(percentages);
   renderIdentity(matches);
+  document.getElementById("shareFallback").hidden = true;
+  document.getElementById("shareFallbackText").value = "";
+  setShareStatus("");
 
   const resultText = document.getElementById("resultText");
   resultText.innerHTML = "";
@@ -418,18 +539,13 @@ function renderResults() {
     barList.appendChild(row);
   });
 
-  const tied = ranking.filter(key => scores[key] === scores[mainKey]);
-  const note = document.getElementById("resultNote");
-  if (tied.length > 1) {
-    note.textContent = "本次有多种念相得分并列，页面按主属性出现次数辅助排序。职业身份依据十相完整分布匹配，仅作人物画像参考。";
-  } else {
-    note.textContent = "十念无善恶，众生各有其相。职业身份依据十相完整分布匹配，仅作人物画像参考，不是对现实职业或性格的定论。";
-  }
+  document.getElementById("resultNote").innerHTML =
+    '<span>十念无善恶，众生各有其相。</span>' +
+    '<span>职业身份依据十相完整分布匹配，仅作江湖人物画像参考，不是对现实职业或性格的定论。</span>';
   showScreen(resultScreen);
 }
 
 function startQuiz() {
-  currentQuestion = 0;
   renderQuestion();
   showScreen(quizScreen);
 }
@@ -437,27 +553,92 @@ function goNext() {
   if (answers[currentQuestion] === null) return;
   if (currentQuestion < questions.length - 1) {
     currentQuestion += 1;
+    saveProgress();
     renderQuestion();
   } else {
+    clearProgress();
     renderResults();
   }
 }
 function goPrevious() {
   if (currentQuestion <= 0) return;
   currentQuestion -= 1;
+  saveProgress();
   renderQuestion();
 }
 function restartQuiz() {
   currentQuestion = 0;
   answers = new Array(questions.length).fill(null);
+  clearProgress();
   startQuiz();
 }
 
-document.getElementById("startBtn").addEventListener("click", startQuiz);
+const startBtn = document.getElementById("startBtn");
+if (hasSavedProgress) startBtn.textContent = "再续前缘";
+startBtn.addEventListener("click", startQuiz);
+document.getElementById("homeBtn").addEventListener("click", () => showScreen(homeScreen));
 document.getElementById("nextBtn").addEventListener("click", goNext);
 document.getElementById("prevBtn").addEventListener("click", goPrevious);
 document.getElementById("restartBtn").addEventListener("click", restartQuiz);
-showScreen(homeScreen);
+
+function getShareText(includeUrl = false) {
+  return latestShareText + (includeUrl ? "\n" + SHARE_URL : "");
+}
+function setShareStatus(message) {
+  const status = document.getElementById("shareStatus");
+  if (status) status.textContent = message;
+}
+function showManualCopyFallback() {
+  const panel = document.getElementById("shareFallback");
+  const field = document.getElementById("shareFallbackText");
+  field.value = getShareText(true);
+  panel.hidden = false;
+  field.focus();
+  field.select();
+  setShareStatus("自动复制未成功，请选中下方文字手动复制。");
+}
+function legacyCopyText(value) {
+  const field = document.createElement("textarea");
+  field.value = value;
+  field.setAttribute("readonly", "");
+  field.style.position = "fixed";
+  field.style.opacity = "0";
+  field.style.pointerEvents = "none";
+  field.style.left = "-9999px";
+  document.body.appendChild(field);
+  field.select();
+  let copied = false;
+  try { copied = document.execCommand("copy"); } catch (error) { copied = false; }
+  field.remove();
+  return copied;
+}
+async function copyIdentity() {
+  const value = getShareText(true);
+  try {
+    if (navigator.clipboard && window.isSecureContext) {
+      await navigator.clipboard.writeText(value);
+      document.getElementById("shareFallback").hidden = true;
+      setShareStatus("已复制江湖身份，可以转发给同道了。");
+      return;
+    }
+    if (legacyCopyText(value)) {
+      document.getElementById("shareFallback").hidden = true;
+      setShareStatus("已复制江湖身份，可以转发给同道了。");
+      return;
+    }
+    showManualCopyFallback();
+  } catch (error) {
+    if (legacyCopyText(value)) {
+      document.getElementById("shareFallback").hidden = true;
+      setShareStatus("已复制江湖身份，可以转发给同道了。");
+    } else {
+      showManualCopyFallback();
+    }
+  }
+}
+
+document.getElementById("copyIdentityBtn").addEventListener("click", copyIdentity);
+showScreen(homeScreen, false);
 </script>
 
 </body>
