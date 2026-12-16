@@ -472,8 +472,11 @@ function createNode(tag, className, text) {
 function renderIdentity(matches) {
   const best = matches[0];
   latestShareTitle = "众生相 · " + best.title;
-  // 分享内容只保留本次匹配出的身份，不附带相近画像或其他行当。
-  latestShareText = "我在《众生相》中的江湖身份是：" + best.title;
+
+  // 分享内容：按指定文案输出，链接由 getShareText(true) 自动追加。
+  latestShareText =
+    `我的江湖身份是：「${best.title}」。众生皆有相，你又是哪一相？\n` +
+    `来测测你的江湖身份吧~`;
   document.getElementById("resultTitle").textContent = best.title;
   document.getElementById("resultIntro").textContent = "若你生在江湖，你更接近这样的身份";
   const card = document.getElementById("identityCard");
