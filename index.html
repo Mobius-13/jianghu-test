@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>测测你在江湖里是哪路人</title>
+<title>众生相｜江湖百态，问心见相</title>
 <style>
 @font-face {
   font-family: "HuiwenMincho";
@@ -165,9 +165,10 @@ body { min-height: 100dvh; display: flex; justify-content: center; background: #
   .home { padding: 58px 0 54px; }
   .home-title { margin-top: 29px; font-size: 68px; }
   .home-question { margin-top: 40px; font-size: 15px; line-height: 2; letter-spacing: .08em; }
-  .home-poem { margin-top: 23px; font-size: 17px; letter-spacing: .07em; line-height: 1.8; }
+  .home-poem { margin-top: 24px; font-size: 17px; letter-spacing: .07em; line-height: 1.8; }
   .home-meta { margin-top: 10px; font-size: 12px; letter-spacing: .10em; }
-  .actions { margin-top: 20px; }
+  .actions { margin-top: 17px; }
+  .home-count { margin-top: 13px; }
   .cta-btn { min-width: 205px; height: 52px; font-size: 16px; }
   .home-foot { margin-top: 29px; }
   .quiz { padding-top: 48px; }
@@ -231,17 +232,16 @@ body { min-height: 100dvh; display: flex; justify-content: center; background: #
     <h1 class="home-title" tabindex="-1">众生相</h1>
     <div class="title-mark"><span>✦</span></div>
     <div class="home-question">
-      <p>有人逐名，有人逐利。</p>
+      <p>有人追名，有人逐利。</p>
       <p>有人守诺，有人求道。</p>
-      <p>有人奔波于市井，有人独行于天地。</p>
-      <p>江湖不止刀光剑影，众生皆在其中。</p>
     </div>
-    <p class="home-poem">若你生在此间，你又会是哪一相？</p>
+    <p class="home-poem">若你生在此间，又会是哪一相？</p>
     <p class="home-meta">二十四问 · 约三分钟</p>
     <div class="actions">
-      <button type="button" class="cta-btn" id="startBtn">踏入江湖</button>
+      <button type="button" class="cta-btn" id="startBtn">开始测试</button>
     </div>
-    <p class="home-foot">本测试纯属娱乐消遣，与任何同名作品及官方设定无关。</p>
+    <p class="home-count" id="entryCount" aria-live="polite">已有 <strong>—</strong> 人踏入江湖</p>
+    <p class="home-foot">本测试仅供娱乐，与任何同名作品及官方设定无关</p>
   </section>
 
   <!-- 答题页 -->
@@ -262,7 +262,6 @@ body { min-height: 100dvh; display: flex; justify-content: center; background: #
 
   <!-- 结果页 -->
   <section class="screen result" id="resultScreen">
-    <p class="result-label">众 生 相 · 真 相</p>
     <p class="result-intro" id="resultIntro">若你生在江湖，更近似——</p>
     <h2 class="result-title" id="resultTitle" tabindex="-1">江湖过客</h2>
     <div class="result-line"></div>
@@ -317,7 +316,7 @@ const PROGRESS_KEY = "zhongshengxiang_progress_v1";
 
 function updateStartButton() {
   const button = document.getElementById("startBtn");
-  if (button) button.textContent = answers.some(value => value !== null) ? "续上前缘" : "且入此局";
+  if (button) button.textContent = answers.some(value => value !== null) ? "继续测试" : "开始测试";
 }
 function saveProgress() {
   try {
@@ -473,12 +472,8 @@ function createNode(tag, className, text) {
 function renderIdentity(matches) {
   const best = matches[0];
   latestShareTitle = "众生相 · " + best.title;
-  // 分享文案：展示本次测出的身份，并附上测试引导与链接。
-  latestShareText =
-    "我的江湖身份是：「" + best.title + "」。\n" +
-    "众生皆有相，你又是哪一相？\n" +
-    "来测测你的江湖身份吧。\n" +
-    "链接：" + SHARE_URL;
+  // 分享内容只保留本次匹配出的身份，不附带相近画像或其他行当。
+  latestShareText = "我在《众生相》中的江湖身份是：" + best.title;
   document.getElementById("resultTitle").textContent = best.title;
   document.getElementById("resultIntro").textContent = "若你生在江湖，你更接近这样的身份";
   const card = document.getElementById("identityCard");
@@ -548,7 +543,7 @@ function renderResults() {
 
   document.getElementById("resultNote").innerHTML =
     '<span>十念无善恶，众生各有其相。</span>' +
-    '<span>职业身份依据十相完整分布匹配，仅作江湖人物画像参考，不是对现实职业或性格的定论。</span>';
+    '<span>职业身份按十相分布匹配，仅供画像参考，非现实定论。</span>';
   showScreen(resultScreen);
 }
 
@@ -580,17 +575,93 @@ function restartQuiz() {
   startQuiz();
 }
 
+// Supabase 访问人数统计：每个浏览器首次点击开始测试时登记一次。
+// Publishable key 可用于浏览器端；切勿将 Secret/service_role key 放在这里。
+const COUNTER_CONFIG = {
+  url: "https://dylmjsrfcskciprwucru.supabase.co",
+  anonKey: "sb_publishable_9vn6qh7B64O-olMCPgPohA_cBtwfhf5"
+};
+const ENTRY_VISITOR_KEY = "zhongshengxiang_entry_visitor_v1";
+
+function getEntryVisitorId() {
+  try {
+    let id = localStorage.getItem(ENTRY_VISITOR_KEY);
+    if (!id) {
+      id = (window.crypto && crypto.randomUUID)
+        ? crypto.randomUUID()
+        : "v-" + Date.now() + "-" + Math.random().toString(36).slice(2);
+      localStorage.setItem(ENTRY_VISITOR_KEY, id);
+    }
+    return id;
+  } catch (error) {
+    return "session-" + Math.random().toString(36).slice(2);
+  }
+}
+
+function showEntryCount(value) {
+  const node = document.getElementById("entryCount");
+  const count = Number(value);
+  if (node && Number.isFinite(count) && count >= 0) {
+    node.innerHTML = '已有 <strong>' + count.toLocaleString("zh-CN") + '</strong> 人踏入江湖';
+  }
+}
+
+async function callCounterRpc(functionName, payload) {
+  const response = await fetch(
+    COUNTER_CONFIG.url + "/rest/v1/rpc/" + functionName,
+    {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "apikey": COUNTER_CONFIG.anonKey,
+        "Authorization": "Bearer " + COUNTER_CONFIG.anonKey
+      },
+      body: JSON.stringify(payload || {})
+    }
+  );
+  if (!response.ok) {
+    const detail = await response.text();
+    throw new Error("Supabase RPC " + response.status + ": " + detail);
+  }
+  return response.json();
+}
+
+async function refreshEntryCount() {
+  try {
+    const count = await callCounterRpc("get_jianghu_entry_count", {});
+    showEntryCount(count);
+  } catch (error) {
+    console.warn("暂时无法读取踏入江湖人数：", error);
+  }
+}
+
+async function recordEntryOnce() {
+  try {
+    const count = await callCounterRpc("record_jianghu_entry", {
+      visitor_id: getEntryVisitorId()
+    });
+    showEntryCount(count);
+  } catch (error) {
+    console.warn("暂时无法登记踏入江湖人数：", error);
+  }
+}
+
 const startBtn = document.getElementById("startBtn");
-if (hasSavedProgress) startBtn.textContent = "续上前缘";
-startBtn.addEventListener("click", startQuiz);
+if (hasSavedProgress) startBtn.textContent = "继续测试";
+startBtn.addEventListener("click", () => {
+  recordEntryOnce();
+  startQuiz();
+});
+refreshEntryCount();
+// 已打开页面每 30 秒刷新一次，尽量让不同访客看到接近实时的总人数。
+window.setInterval(refreshEntryCount, 30000);
 document.getElementById("homeBtn").addEventListener("click", () => showScreen(homeScreen));
 document.getElementById("nextBtn").addEventListener("click", goNext);
 document.getElementById("prevBtn").addEventListener("click", goPrevious);
 document.getElementById("restartBtn").addEventListener("click", restartQuiz);
 
 function getShareText(includeUrl = false) {
-  // 完整分享文案已在 latestShareText 中包含链接；保留参数兼容现有调用。
-  return latestShareText;
+  return latestShareText + (includeUrl ? "\n" + SHARE_URL : "");
 }
 function setShareStatus(message) {
   const status = document.getElementById("shareStatus");
