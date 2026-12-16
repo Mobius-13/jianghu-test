@@ -4,40 +4,24 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>测测你在江湖里是哪路人</title>
-
 <style>
 @font-face {
   font-family: "HuiwenMincho";
   src: url("./fonts/HuiwenMincho-subset.woff2") format("woff2");
-  font-style: normal;
-  font-weight: 100 900;
-  font-display: swap;
+  font-style: normal; font-weight: 100 900; font-display: swap;
 }
-
 :root {
-  --paper: #f1eddf;
-  --paper-light: #f8f5eb;
-  --ink: #263b31;
-  --ink-soft: #46564a;
-  --text: #49483f;
-  --muted: #928873;
-  --gold: #9b835c;
-  --line: rgba(57, 67, 53, .22);
+  --paper: #f1eddf; --paper-light: #f8f5eb; --ink: #263b31; --ink-soft: #46564a;
+  --text: #49483f; --muted: #928873; --gold: #9b835c; --line: rgba(57,67,53,.22);
   --font: "HuiwenMincho", "Songti SC", "STSong", "Noto Serif CJK SC", "Source Han Serif SC", "SimSun", serif;
 }
-
 * { box-sizing: border-box; margin: 0; padding: 0; }
 html, body { min-height: 100%; }
-body {
-  min-height: 100dvh; display: flex; justify-content: center;
-  background: #dcd9cf; color: var(--text); font-family: var(--font);
-  -webkit-font-smoothing: antialiased;
-}
+body { min-height: 100dvh; display: flex; justify-content: center; background: #dcd9cf; color: var(--text); font-family: var(--font); -webkit-font-smoothing: antialiased; }
 .page {
-  position: relative; isolation: isolate; overflow: hidden;
-  width: min(100%, 640px); min-height: 100dvh;
-  padding: 0 34px env(safe-area-inset-bottom, 24px);
-  display: flex; flex-direction: column; background-color: var(--paper);
+  position: relative; isolation: isolate; overflow: hidden; width: min(100%, 640px); min-height: 100dvh;
+  padding: 0 34px env(safe-area-inset-bottom, 24px); display: flex; flex-direction: column;
+  background-color: var(--paper);
   background-image:
     url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='.045'/%3E%3C/svg%3E"),
     radial-gradient(ellipse at 50% 38%, rgba(255,255,255,.58), transparent 68%),
@@ -46,8 +30,7 @@ body {
 }
 .page::before, .page::after {
   content: ""; position: absolute; z-index: -1; left: 17px; right: 17px; height: 12px;
-  border-top: 1px solid rgba(112, 98, 72, .22); border-bottom: 1px solid rgba(112, 98, 72, .10);
-  pointer-events: none;
+  border-top: 1px solid rgba(112,98,72,.22); border-bottom: 1px solid rgba(112,98,72,.10); pointer-events: none;
 }
 .page::before { top: 17px; }
 .page::after { bottom: 17px; }
@@ -60,8 +43,8 @@ body {
 .home-kicker { color: var(--gold); font-size: 12px; letter-spacing: .42em; text-indent: .42em; }
 .home-title {
   margin-top: 34px; color: var(--ink); font-family: "HuiwenMincho", var(--font);
-  font-size: clamp(68px, 15vw, 92px); font-weight: 800; letter-spacing: .22em;
-  text-indent: .22em; line-height: 1.16; text-shadow: .7px 0 currentColor, -.35px 0 currentColor;
+  font-size: clamp(68px, 15vw, 92px); font-weight: 800; letter-spacing: .22em; text-indent: .22em;
+  line-height: 1.16; text-shadow: .7px 0 currentColor, -.35px 0 currentColor;
 }
 .title-mark { display: flex; align-items: center; justify-content: center; gap: 12px; width: 72%; margin: 25px auto 0; color: var(--gold); }
 .title-mark::before, .title-mark::after { content: ""; height: 1px; flex: 1; background: linear-gradient(90deg, transparent, rgba(155,131,92,.65)); }
@@ -73,10 +56,10 @@ body {
 .actions { margin-top: 30px; }
 .cta-btn {
   position: relative; display: inline-flex; align-items: center; justify-content: center;
-  min-width: 224px; height: 56px; padding: 0 38px; border: 1px solid #263b31;
-  border-radius: 1px; background: var(--ink); color: #f4f0e4; font-family: var(--font);
-  font-size: 18px; letter-spacing: .28em; text-indent: .28em; cursor: pointer;
-  box-shadow: 0 7px 20px rgba(38,59,49,.13); transition: .25s ease;
+  min-width: 224px; height: 56px; padding: 0 38px; border: 1px solid #263b31; border-radius: 1px;
+  background: var(--ink); color: #f4f0e4; font-family: var(--font); font-size: 18px;
+  letter-spacing: .28em; text-indent: .28em; cursor: pointer; box-shadow: 0 7px 20px rgba(38,59,49,.13);
+  transition: .25s ease;
 }
 .cta-btn::before { content: ""; position: absolute; inset: 4px; border: 1px solid rgba(244,240,228,.24); pointer-events: none; }
 .cta-btn:hover { background: #344d40; transform: translateY(-2px); }
@@ -94,13 +77,13 @@ body {
 .options { display: flex; flex-direction: column; gap: 12px; }
 .option {
   display: flex; align-items: center; width: 100%; min-height: 70px; padding: 14px 17px;
-  border: 1px solid rgba(100,91,72,.24); background: rgba(255,255,255,.20);
-  color: var(--text); text-align: left; font-family: var(--font); font-size: 17px;
-  letter-spacing: .045em; cursor: pointer; transition: .2s ease;
+  border: 1px solid rgba(100,91,72,.24); background: rgba(255,255,255,.20); color: var(--text);
+  text-align: left; font-family: var(--font); font-size: 17px; letter-spacing: .045em;
+  cursor: pointer; transition: .2s ease;
 }
 .option:hover { border-color: rgba(38,59,49,.55); background: rgba(38,59,49,.035); }
 .option.selected { border-color: var(--ink); background: rgba(38,59,49,.075); color: var(--ink); box-shadow: inset 3px 0 0 var(--ink); }
-.option-mark { flex-shrink: 0; display: grid; place-items: center; width: 31px; height: 31px; margin-right: 17px; border: 1px solid rgba(139,121,86,.48); border-radius: 0; color: #8b7956; font-size: 14px; }
+.option-mark { flex-shrink: 0; display: grid; place-items: center; width: 31px; height: 31px; margin-right: 17px; border: 1px solid rgba(139,121,86,.48); color: #8b7956; font-size: 14px; }
 .option.selected .option-mark { border-color: var(--ink); background: var(--ink); color: var(--paper-light); }
 .quiz-bottom { display: flex; justify-content: space-between; align-items: center; gap: 16px; margin-top: auto; padding-top: 42px; }
 .nav-btn { min-width: 112px; height: 46px; padding: 0 20px; border: 1px solid var(--line); background: transparent; color: var(--ink); font-family: var(--font); font-size: 15px; letter-spacing: .12em; cursor: pointer; transition: .2s ease; }
@@ -115,46 +98,22 @@ body {
 .result-title { color: var(--ink); font-size: clamp(42px, 9vw, 56px); font-weight: 800; letter-spacing: .18em; text-indent: .18em; margin-bottom: 27px; }
 .result-line { width: 68%; height: 1px; background: linear-gradient(to right, transparent, rgba(155,131,92,.65), transparent); margin-bottom: 30px; }
 
-/* 结果页左对齐介绍块 */
-.result-text {
-  width: 100%; max-width: 460px; text-align: left;
-  color: var(--text); font-size: 16px; line-height: 2;
-  letter-spacing: .04em;
-}
+/* 结果页左对齐介绍 */
+.result-text { width: 100%; max-width: 460px; text-align: left; color: var(--text); font-size: 16px; line-height: 2; letter-spacing: .04em; }
 .phase-block { margin-bottom: 26px; }
 .phase-block:last-child { margin-bottom: 0; }
-.phase-head {
-  display: block; margin-bottom: 8px;
-  color: var(--ink); font-size: 18px; font-weight: 700;
-  letter-spacing: .06em; line-height: 1.6;
-}
-.phase-head .phase-tag {
-  display: inline-block; margin-right: 10px; padding: 1px 9px;
-  border: 1px solid rgba(155,131,92,.55); color: var(--gold);
-  font-size: 12px; font-weight: 400; letter-spacing: .14em;
-  vertical-align: middle;
-}
-.phase-block p {
-  color: var(--text); font-size: 15.5px; line-height: 2;
-  text-align: left;
-}
+.phase-head { display: block; margin-bottom: 8px; color: var(--ink); font-size: 18px; font-weight: 700; letter-spacing: .06em; line-height: 1.6; }
+.phase-head .phase-tag { display: inline-block; margin-right: 10px; padding: 1px 9px; border: 1px solid rgba(155,131,92,.55); color: var(--gold); font-size: 12px; font-weight: 400; letter-spacing: .14em; vertical-align: middle; }
+.phase-block p { color: var(--text); font-size: 15.5px; line-height: 2; text-align: left; }
 .phase-sub { margin-top: 18px; }
 .phase-sub .phase-head { font-size: 16px; }
 .phase-sub p { font-size: 14.5px; color: #5a574c; }
-
-.trait-line {
-  margin-top: 8px; padding-top: 14px;
-  border-top: 1px dashed rgba(155,131,92,.35);
-  font-size: 14.5px; line-height: 2; color: #5a574c; text-align: left;
-}
+.trait-line { margin-top: 8px; padding-top: 14px; border-top: 1px dashed rgba(155,131,92,.35); font-size: 14.5px; line-height: 2; color: #5a574c; text-align: left; }
 .trait-line strong { color: var(--ink); font-weight: 700; }
 
 /* 十相占比条 */
 .phase-bars { width: 100%; max-width: 460px; margin: 28px 0 0; text-align: left; }
-.phase-bars h3 {
-  color: var(--gold); font-size: 12px; font-weight: 400;
-  letter-spacing: .3em; margin-bottom: 14px; text-align: left;
-}
+.phase-bars h3 { color: var(--gold); font-size: 12px; font-weight: 400; letter-spacing: .3em; margin-bottom: 14px; text-align: left; }
 .phase-bar-row { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
 .phase-bar-name { flex: 0 0 44px; color: var(--ink-soft); font-size: 13px; letter-spacing: .1em; }
 .phase-bar-track { flex: 1; height: 6px; background: rgba(38,59,49,.10); overflow: hidden; }
@@ -217,12 +176,8 @@ body {
 
   <!-- 答题页 -->
   <section class="screen quiz" id="quizScreen">
-    <div class="quiz-top">
-      <span id="progressText">01 / 24</span>
-    </div>
-    <div class="progress-track">
-      <div class="progress-bar" id="progressBar"></div>
-    </div>
+    <div class="quiz-top"><span id="progressText">01 / 24</span></div>
+    <div class="progress-track"><div class="progress-bar" id="progressBar"></div></div>
     <div class="question-area">
       <p class="question-number" id="questionNumber">第一问 · 人心</p>
       <h2 class="question-title" id="questionTitle"></h2>
@@ -237,19 +192,15 @@ body {
   <!-- 结果页 -->
   <section class="screen result" id="resultScreen">
     <p class="result-label">众 生 相 · 真 相</p>
-    <p class="result-intro">你在江湖中的身份是</p>
-    <h2 class="result-title">江湖过客</h2>
+    <p class="result-intro" id="resultIntro">你在江湖中的身份是</p>
+    <h2 class="result-title" id="resultTitle">江湖过客</h2>
     <div class="result-line"></div>
-
     <div class="result-text" id="resultText"></div>
-
     <div class="phase-bars" id="phaseBars">
       <h3>十 相 占 比</h3>
       <div id="phaseBarList"></div>
     </div>
-
     <p class="result-note" id="resultNote">十念无善恶，众生各有其相。</p>
-
     <button type="button" class="cta-btn restart-btn" id="restartBtn">重新问心</button>
   </section>
 
@@ -456,22 +407,7 @@ function showScreen(screen) {
 }
 
 function clearAutoNext() {
-  if (autoNextTimer) {
-    clearTimeout(autoNextTimer);
-    autoNextTimer = null;
-  }
-}
-
-function goNext() {
-  clearAutoNext();
-  if (answers[currentQuestion] === null) return;
-  if (currentQuestion < questions.length - 1) {
-    currentQuestion++;
-    renderQuestion();
-  } else {
-    showResult();
-    showScreen(resultScreen);
-  }
+  if (autoNextTimer) { clearTimeout(autoNextTimer); autoNextTimer = null; }
 }
 
 function renderQuestion() {
@@ -480,13 +416,10 @@ function renderQuestion() {
 
   document.getElementById("progressText").textContent =
     String(currentQuestion + 1).padStart(2, "0") + " / " + String(questions.length).padStart(2, "0");
-
   document.getElementById("progressBar").style.width =
     ((currentQuestion + 1) / questions.length * 100) + "%";
-
   document.getElementById("questionNumber").textContent =
     "第" + chineseNumbers[currentQuestion] + "问 · " + questionTopics[currentQuestion];
-
   document.getElementById("questionTitle").textContent = question.title;
 
   const optionsBox = document.getElementById("options");
@@ -495,8 +428,7 @@ function renderQuestion() {
   question.options.forEach((option, index) => {
     const button = document.createElement("button");
     button.type = "button";
-    button.className = "option";
-    if (answers[currentQuestion] === index) button.classList.add("selected");
+    button.className = "option" + (answers[currentQuestion] === index ? " selected" : "");
 
     const mark = document.createElement("span");
     mark.className = "option-mark";
@@ -510,6 +442,16 @@ function renderQuestion() {
 
     button.addEventListener("click", () => {
       answers[currentQuestion] = index;
-      renderQuestion();
 
-      // 选完
+      // 只切换当前选项高亮，不整页重绘
+      Array.from(optionsBox.children).forEach((child, i) => {
+        child.classList.toggle("selected", i === index);
+      });
+
+      document.getElementById("nextBtn").disabled = false;
+
+      // 选完短暂停顿后自动进入下一题
+      clearAutoNext();
+      autoNextTimer = setTimeout(() => {
+        if (currentQuestion < questions.length - 1) {
+          currentQuestion
