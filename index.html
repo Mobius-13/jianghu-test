@@ -54,7 +54,8 @@ body { min-height: 100dvh; display: flex; justify-content: center; background: #
 .home-question { margin-top: 48px; color: #706754; font-size: clamp(15px, 2.5vw, 16px); line-height: 2.05; letter-spacing: .11em; }
 .home-question p + p { margin-top: 3px; }
 .home-poem { margin-top: 25px; color: var(--ink-soft); font-size: clamp(18px, 2.9vw, 19px); font-weight: 600; letter-spacing: .10em; line-height: 1.8; }
-.actions { margin-top: 30px; }
+.home-meta { display: inline-block; margin-top: 16px; padding: 4px 13px; border: 1px solid rgba(117,96,63,.28); border-radius: 2px; color: #6b6658; font-size: 12px; letter-spacing: .16em; line-height: 1.7; }
+.actions { margin-top: 23px; }
 .cta-btn {
   position: relative; display: inline-flex; align-items: center; justify-content: center;
   min-width: 224px; height: 56px; padding: 0 38px; border: 1px solid #263b31; border-radius: 1px;
@@ -165,7 +166,8 @@ body { min-height: 100dvh; display: flex; justify-content: center; background: #
   .home-title { margin-top: 29px; font-size: 68px; }
   .home-question { margin-top: 40px; font-size: 15px; line-height: 2; letter-spacing: .08em; }
   .home-poem { margin-top: 23px; font-size: 17px; letter-spacing: .07em; line-height: 1.8; }
-  .actions { margin-top: 26px; }
+  .home-meta { margin-top: 10px; font-size: 12px; letter-spacing: .10em; }
+  .actions { margin-top: 20px; }
   .cta-btn { min-width: 205px; height: 52px; font-size: 16px; }
   .home-foot { margin-top: 29px; }
   .quiz { padding-top: 48px; }
@@ -234,11 +236,12 @@ body { min-height: 100dvh; display: flex; justify-content: center; background: #
       <p>有人奔波于市井，有人独行于天地。</p>
       <p>江湖不止刀光剑影，众生皆在其中。</p>
     </div>
-    <p class="home-poem">若你生在此间，又是哪一相？</p>
+    <p class="home-poem">若你生在此间，你又会是哪一相？</p>
+    <p class="home-meta">二十四问 · 约三分钟</p>
     <div class="actions">
-      <button type="button" class="cta-btn" id="startBtn">且入此局</button>
+      <button type="button" class="cta-btn" id="startBtn">踏入江湖</button>
     </div>
-    <p class="home-foot">本测试纯属娱乐消遣，与任何同名作品及官方设定无关。</p>
+    <p class="home-foot">本测试纯属娱乐，与任何同名作品及官方设定无关。</p>
   </section>
 
   <!-- 答题页 -->
@@ -469,16 +472,16 @@ function createNode(tag, className, text) {
 
 function renderIdentity(matches) {
   const best = matches[0];
-  const shareRoles = best.roles.slice(0, 4).join(" / ") + (best.roles.length > 4 ? "等" : "");
   latestShareTitle = "众生相 · " + best.title;
-  latestShareText = "我在《众生相》里的江湖身份是：" + best.title + "（" + shareRoles + "）\n" +
-    "来看看你在江湖中是哪一路人。";
+  // 分享内容只保留本次匹配出的身份，不附带相近画像或其他行当。
+  latestShareText = "我在《众生相》中的江湖身份是：" + best.title;
   document.getElementById("resultTitle").textContent = best.title;
   document.getElementById("resultIntro").textContent = "若你生在江湖，你更接近这样的身份";
   const card = document.getElementById("identityCard");
   card.innerHTML = "";
   card.appendChild(createNode("div", "identity-kicker", "此 相 所 见"));
   card.appendChild(createNode("p", "identity-desc", best.desc));
+  card.appendChild(createNode("div", "identity-roles-label", "可能的身份与行当"));
   const roles = createNode("div", "identity-roles");
   best.roles.forEach(role => roles.appendChild(createNode("span", "identity-role", role)));
   card.appendChild(roles);
@@ -541,7 +544,7 @@ function renderResults() {
 
   document.getElementById("resultNote").innerHTML =
     '<span>十念无善恶，众生各有其相。</span>' +
-    '<span>职业身份依据十相完整分布匹配，仅作江湖人物画像参考，不是对现实职业或性格的定论。</span>';
+    '<span>职业身份按十相完整分布匹配，仅供娱乐参考，非现实职业或性格定论。</span>';
   showScreen(resultScreen);
 }
 
@@ -574,7 +577,7 @@ function restartQuiz() {
 }
 
 const startBtn = document.getElementById("startBtn");
-if (hasSavedProgress) startBtn.textContent = "再续前缘";
+if (hasSavedProgress) startBtn.textContent = "续上前缘";
 startBtn.addEventListener("click", startQuiz);
 document.getElementById("homeBtn").addEventListener("click", () => showScreen(homeScreen));
 document.getElementById("nextBtn").addEventListener("click", goNext);
