@@ -35,6 +35,7 @@ body { min-height: 100dvh; display: flex; justify-content: center; background: #
 .page::before { top: 17px; }
 .page::after { bottom: 17px; }
 .screen { display: none; flex: 1; flex-direction: column; min-height: 100dvh; animation: fadeUp .45s ease both; }
+.option:focus-visible, .nav-btn:focus-visible, .cta-btn:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
 .screen.active { display: flex; }
 @keyframes fadeUp { from { opacity: 0; transform: translateY(9px); } to { opacity: 1; transform: translateY(0); } }
 
@@ -150,6 +151,35 @@ body { min-height: 100dvh; display: flex; justify-content: center; background: #
   .home-poem { margin-top: 28px; }
 }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; } }
+
+/* 人相画像：十念相组合后的职业人格呈现 */
+.result-title { font-size: clamp(30px, 7vw, 43px); letter-spacing: .10em; text-indent: .10em; line-height: 1.35; }
+.identity-card {
+  width: 100%; max-width: 460px; margin: 0 0 30px; padding: 23px 21px 21px;
+  border: 1px solid rgba(155,131,92,.42); background: rgba(255,255,255,.27);
+  text-align: left; box-shadow: inset 0 0 0 4px rgba(255,255,255,.14);
+}
+.identity-kicker { color: var(--gold); font-size: 11px; letter-spacing: .26em; margin-bottom: 10px; }
+.identity-name { color: var(--ink); font-size: 23px; font-weight: 700; letter-spacing: .08em; line-height: 1.5; margin-bottom: 10px; }
+.identity-desc { color: #555247; font-size: 14.5px; line-height: 2; letter-spacing: .035em; }
+.identity-roles-label { margin-top: 17px; margin-bottom: 9px; color: var(--gold); font-size: 11px; letter-spacing: .22em; }
+.identity-roles { display: flex; flex-wrap: wrap; gap: 7px; }
+.identity-role { display: inline-block; padding: 4px 9px; border: 1px solid rgba(112,98,72,.25); color: var(--ink-soft); background: rgba(255,255,255,.22); font-size: 12px; letter-spacing: .04em; line-height: 1.5; }
+.identity-alt { margin-top: 18px; padding-top: 13px; border-top: 1px dashed rgba(155,131,92,.35); color: #746b58; font-size: 12px; line-height: 1.9; }
+.identity-alt strong { color: var(--ink); font-weight: 600; }
+.phase-method { margin: -4px 0 14px; color: #928873; font-size: 11px; line-height: 1.7; letter-spacing: .04em; }
+.phase-bar-row { gap: 9px; }
+.phase-bar-name { flex-basis: 40px; }
+.phase-bar-val { flex-basis: 36px; }
+.result-text { margin-top: 2px; }
+.result-intro { line-height: 1.8; }
+@media (max-width: 520px) {
+  .identity-card { padding: 19px 16px 18px; }
+  .identity-name { font-size: 21px; }
+  .identity-desc { font-size: 14px; }
+  .result-title { font-size: 31px; }
+}
+
 </style>
 </head>
 
@@ -162,12 +192,12 @@ body { min-height: 100dvh; display: flex; justify-content: center; background: #
     <h1 class="home-title">众生相</h1>
     <div class="title-mark"><span>✦</span></div>
     <div class="home-question">
-      <p>天下熙熙，皆为利来。</p>
-      <p>江湖茫茫，各有归处。</p>
-      <p>有人仗剑而行，有人悬壶济世。</p>
-      <p>亦有人不入门墙，自成一方天地。</p>
+      <p>有人逐名，有人逐利。</p>
+      <p>有人守诺，有人求道。</p>
+      <p>有人奔波于市井，有人独行于天地。</p>
+      <p>江湖不止刀光剑影，众生皆在其中。</p>
     </div>
-    <p class="home-poem">若你身在此间，又会是哪一相？</p>
+    <p class="home-poem">若你生在此间，又会是哪一相？</p>
     <div class="actions">
       <button type="button" class="cta-btn" id="startBtn">且入此局</button>
     </div>
@@ -195,9 +225,11 @@ body { min-height: 100dvh; display: flex; justify-content: center; background: #
     <p class="result-intro" id="resultIntro">你在江湖中的身份是</p>
     <h2 class="result-title" id="resultTitle">江湖过客</h2>
     <div class="result-line"></div>
+    <div class="identity-card" id="identityCard" aria-live="polite"></div>
     <div class="result-text" id="resultText"></div>
     <div class="phase-bars" id="phaseBars">
-      <h3>十 相 占 比</h3>
+      <h3>十 相 分 布</h3>
+      <p class="phase-method">主属性计 2 分，副属性计 1 分；按本次总得分换算为百分比。</p>
       <div id="phaseBarList"></div>
     </div>
     <p class="result-note" id="resultNote">十念无善恶，众生各有其相。</p>
@@ -207,198 +239,29 @@ body { min-height: 100dvh; display: flex; justify-content: center; background: #
 </main>
 
 <script>
-const questions = [
-  { title: "行走江湖，途中遇见一名重伤之人。他身上带着一封密信，似乎牵涉一桩大案。你会？",
-    options: [
-      { text: "先救人，信的事稍后再说", main: "义", sub: "情" },
-      { text: "看看密信，查明真相", main: "痴", sub: "名" },
-      { text: "先顾自身，免惹祸端", main: "利", sub: "隐" },
-      { text: "暗中观察，暂不插手", main: "隐", sub: "恨" }
-    ] },
-  { title: "有人当众污蔑你的师门，言语刻薄，众人都在看你的反应。你会？",
-    options: [
-      { text: "当场辩明，不让污名留下", main: "名", sub: "嗔" },
-      { text: "问清缘由，再作回应", main: "义", sub: "痴" },
-      { text: "记下此事，日后清算", main: "恨", sub: "隐" },
-      { text: "不理闲言，转身离开", main: "隐", sub: "怨" }
-    ] },
-  { title: "你偶然得到一本失传已久的武学秘笈，但练成它需要耗费数年光阴。你会？",
-    options: [
-      { text: "潜心修习，不惜数年", main: "痴", sub: "名" },
-      { text: "衡量所得，再作决定", main: "贪", sub: "利" },
-      { text: "留给门人，共同参详", main: "义", sub: "情" },
-      { text: "暂且收好，不急一时", main: "隐", sub: "痴" }
-    ] },
-  { title: "一场争斗中，你发现对手竟是多年前背叛过你的人。此刻他已落败，你会？",
-    options: [
-      { text: "追问旧事，弄清缘由", main: "恨", sub: "痴" },
-      { text: "按眼前是非处置", main: "义", sub: "隐" },
-      { text: "怒火难平，要他偿还", main: "嗔", sub: "恨" },
-      { text: "放他离去，不再纠缠", main: "隐", sub: "情" }
-    ] },
-  { title: "若有一场比武能让你名扬天下，但胜负并不完全取决于武艺，你会？",
-    options: [
-      { text: "凭真本事，争个公道", main: "名", sub: "痴" },
-      { text: "不慕虚名，不去赴约", main: "隐", sub: "义" },
-      { text: "摸清局势，争取胜算", main: "贪", sub: "利" },
-      { text: "借此机会，为同伴正名", main: "情", sub: "名" }
-    ] },
-  { title: "你受人所托护送一批药材，途中却遇上山洪，前方村落急需救治。你会？",
-    options: [
-      { text: "先送药救人", main: "义", sub: "情" },
-      { text: "分配药材，两边兼顾", main: "利", sub: "义" },
-      { text: "留下研医，寻找良方", main: "痴", sub: "情" },
-      { text: "量力而行，不作无谓牺牲", main: "隐", sub: "利" }
-    ] },
-  { title: "一位故人多年后突然来信，希望与你重修旧好，却始终没有解释当年的不告而别。你会？",
-    options: [
-      { text: "愿意重逢，再给一次机会", main: "情", sub: "怨" },
-      { text: "问清当年，为何不辞而别", main: "恨", sub: "痴" },
-      { text: "旧情已尽，不必再见", main: "隐", sub: "恨" },
-      { text: "可以见面，往后看行动", main: "利", sub: "情" }
-    ] },
-  { title: "你发现一处矿脉，若独占消息，足以让自己此后衣食无忧。你会？",
-    options: [
-      { text: "留住消息，为自己谋利", main: "贪", sub: "利" },
-      { text: "公之于众，免生争夺", main: "义", sub: "隐" },
-      { text: "查明矿脉背后的秘密", main: "痴", sub: "贪" },
-      { text: "不掺纷争，转身离开", main: "隐", sub: "利" }
-    ] },
-  { title: "有人请你替他保守一个秘密，而这个秘密可能会伤害另一个无辜之人。你会？",
-    options: [
-      { text: "先救无辜，打破承诺", main: "义", sub: "情" },
-      { text: "查清全貌，再作决定", main: "痴", sub: "隐" },
-      { text: "答应之事，不轻易反悔", main: "情", sub: "义" },
-      { text: "权衡后果，减少伤害", main: "利", sub: "怨" }
-    ] },
-  { title: "你苦练多年的绝技终于大成，却发现江湖上已经无人记得你的名字。你会？",
-    options: [
-      { text: "继续精进，不为名声", main: "痴", sub: "隐" },
-      { text: "重入江湖，证明自己", main: "名", sub: "嗔" },
-      { text: "心有遗憾，初心不改", main: "怨", sub: "痴" },
-      { text: "归隐山林，不问江湖", main: "隐", sub: "情" }
-    ] },
-  { title: "若你有机会成为一方势力的掌舵人，眼前却有两条路：一条稳妥，一条能让你实现更大的抱负。你会？",
-    options: [
-      { text: "选择远大目标，放手一搏", main: "贪", sub: "名" },
-      { text: "稳住局面，不让众人受累", main: "义", sub: "利" },
-      { text: "改变规则，不再受制于人", main: "怨", sub: "贪" },
-      { text: "抽身离去，不恋权位", main: "隐", sub: "痴" }
-    ] },
-  { title: "你在客栈听见一段曲子，旋律与你年少时的一段往事极为相似。你会？",
-    options: [
-      { text: "找到弹曲之人，问个来历", main: "情", sub: "痴" },
-      { text: "记下曲调，细细琢磨", main: "痴", sub: "隐" },
-      { text: "旧事涌上，心绪难平", main: "怨", sub: "情" },
-      { text: "听完便走，不扰此刻", main: "隐", sub: "情" }
-    ] },
-  { title: "你受邀参加一场江湖大会，会上有人提出一套你并不认同的规矩。你会？",
-    options: [
-      { text: "当面指出，不认此规", main: "嗔", sub: "义" },
-      { text: "看清利害，寻找变法", main: "利", sub: "痴" },
-      { text: "遵守约定，不坏规矩", main: "义", sub: "隐" },
-      { text: "不争此事，自走己路", main: "隐", sub: "名" }
-    ] },
-  { title: "若有人以重金请你做一件并不违法、却违背你原则的事，你会？",
-    options: [
-      { text: "坚守原则，拒绝重金", main: "义", sub: "名" },
-      { text: "先看后果，再谈取舍", main: "利", sub: "痴" },
-      { text: "报酬足够，也可考虑", main: "贪", sub: "利" },
-      { text: "不接生意，不问缘由", main: "隐", sub: "义" }
-    ] },
-  { title: "你最敬重的前辈做了一件有损名声的事，旁人纷纷议论。你会？",
-    options: [
-      { text: "当面问清，不信传言", main: "情", sub: "痴" },
-      { text: "事实若真，便不包庇", main: "义", sub: "名" },
-      { text: "想起旧诺，难免失望", main: "怨", sub: "情" },
-      { text: "不参与议论，静待结果", main: "隐", sub: "义" }
-    ] },
-  { title: "有人在你最落魄的时候帮过你，如今他落难求助，而你也身陷困境。你会？",
-    options: [
-      { text: "无论如何，都要报恩", main: "义", sub: "情" },
-      { text: "尽力相助，也留余地", main: "利", sub: "义" },
-      { text: "念及旧情，愿意冒险", main: "情", sub: "嗔" },
-      { text: "先问清处境，再作打算", main: "痴", sub: "隐" }
-    ] },
-  { title: "你发现自己一直追寻的答案，可能永远不会有结果。你会？",
-    options: [
-      { text: "没有结果，也要追查", main: "痴", sub: "恨" },
-      { text: "接受无果，放过自己", main: "隐", sub: "怨" },
-      { text: "不甘作罢，定要交代", main: "怨", sub: "嗔" },
-      { text: "换条路走，不困于此", main: "利", sub: "情" }
-    ] },
-  { title: "江湖传言，有人正在暗中搜集你的过往，似乎想借此要挟你。你会？",
-    options: [
-      { text: "查出幕后之人，先发制人", main: "嗔", sub: "名" },
-      { text: "逐一查证，找出隐患", main: "痴", sub: "恨" },
-      { text: "留好筹码，不落下风", main: "贪", sub: "利" },
-      { text: "收敛行踪，暂避风头", main: "隐", sub: "利" }
-    ] },
-  { title: "若你能替一个人实现愿望，却要因此放弃自己筹备多年的计划，你会？",
-    options: [
-      { text: "为重要之人，改动计划", main: "情", sub: "痴" },
-      { text: "寻找两全之法", main: "利", sub: "义" },
-      { text: "不轻放多年心血", main: "痴", sub: "名" },
-      { text: "各自决定，互不勉强", main: "隐", sub: "名" }
-    ] },
-  { title: "一场灾祸过后，众人推举你出来主持重建。你最先考虑的会是什么？",
-    options: [
-      { text: "先安顿伤者与灾民", main: "义", sub: "情" },
-      { text: "立好规矩，防止重演", main: "名", sub: "痴" },
-      { text: "盘点资源，确保能成", main: "利", sub: "贪" },
-      { text: "不求声名，只愿安宁", main: "隐", sub: "义" }
-    ] },
-  { title: "你与一位对手相识多年，彼此惺惺相惜。如今终于有机会彻底胜过他，你会？",
-    options: [
-      { text: "堂堂正正，争个高下", main: "名", sub: "痴" },
-      { text: "珍惜知己，不执着胜负", main: "情", sub: "隐" },
-      { text: "机会难得，全力争取", main: "贪", sub: "名" },
-      { text: "不争输赢，各走各路", main: "隐", sub: "义" }
-    ] },
-  { title: "你听闻当年害你家破人亡的人如今已成一方善士，受百姓敬仰。你会？",
-    options: [
-      { text: "查清旧案，不让真相埋没", main: "恨", sub: "义" },
-      { text: "若真改过，可给新局", main: "情", sub: "隐" },
-      { text: "旧伤难消，不能一笔勾销", main: "怨", sub: "恨" },
-      { text: "放下仇怨，过好当下", main: "隐", sub: "情" }
-    ] },
-  { title: "若有一天，你所坚持的信念与天下多数人的选择相悖，你会？",
-    options: [
-      { text: "坚持到底，哪怕独行", main: "痴", sub: "名" },
-      { text: "重新审视，不把固执当真理", main: "痴", sub: "义" },
-      { text: "为护无辜，挺身反对", main: "嗔", sub: "义" },
-      { text: "不求认同，守好边界", main: "隐", sub: "名" }
-    ] },
-  { title: "多年后回望此生，你最希望别人如何记得你？",
-    options: [
-      { text: "记得我守过的人与承诺", main: "义", sub: "情" },
-      { text: "记得我曾做到极致", main: "痴", sub: "名" },
-      { text: "记得我闯出一番天地", main: "名", sub: "贪" },
-      { text: "不必记得，只求无愧于心", main: "隐", sub: "怨" }
-    ] }
-];
-
+const questions = [{"title":"若眼前出现一个难得的机会，但需要投入大量时间与精力，你通常会？","topic":"机缘","options":[{"text":"先衡量回报与代价，确认值得再投入","main":"利","sub":"痴"},{"text":"既然认定了，就愿意沉下心做到最好","main":"痴","sub":"隐"},{"text":"争取把握机会，不想多年后留下遗憾","main":"贪","sub":"名"},{"text":"先看看是否符合自己想要的生活，不勉强","main":"隐","sub":"利"}]},{"title":"一件你付出很多的事，最后功劳却落在别人身上，你更可能？","topic":"得失","options":[{"text":"把事实说清楚，不愿自己的付出被抹去","main":"名","sub":"嗔"},{"text":"只要事情做好了，名字归谁并不重要","main":"义","sub":"情"},{"text":"会记住这次经历，以后不再轻易相信对方","main":"恨","sub":"怨"},{"text":"无论结果如何，都想把责任和事实弄清楚","main":"恨","sub":"义"}]},{"title":"朋友向你借一笔不小的钱，归还日期也说不准，你会？","topic":"人情","options":[{"text":"看对方是否真的有难，能帮多少算多少","main":"情","sub":"义"},{"text":"先谈清数额和期限，避免日后为难","main":"利","sub":"隐"},{"text":"即使不借，也会想办法帮他找到出路","main":"义","sub":"情"},{"text":"不愿承担不确定的风险，直接拒绝","main":"嗔","sub":"利"}]},{"title":"看到有人被不公平地对待，周围的人却都选择沉默，你会？","topic":"公道","options":[{"text":"站出来说话，至少不让沉默变成默认","main":"嗔","sub":"义"},{"text":"先弄清事情经过，找到能真正解决问题的办法","main":"痴","sub":"利"},{"text":"私下帮助受委屈的人，不一定要当众出头","main":"情","sub":"怨"},{"text":"即使有风险，也会明确表示自己不认同这种做法","main":"嗔","sub":"恨"}]},{"title":"多年未联系的人突然向你示好，你首先在意什么？","topic":"故人","options":[{"text":"彼此是否还在意这段关系","main":"怨","sub":"情"},{"text":"当年疏远的原因有没有一个交代","main":"恨","sub":"痴"},{"text":"对方现在的言行是否值得重新来往","main":"利","sub":"贪"},{"text":"当年的失望还在，不会轻易重新亲近","main":"怨","sub":"恨"}]},{"title":"你做一件事多年，始终没有得到想要的成果，你会？","topic":"执念","options":[{"text":"换个方法继续钻研，不甘心半途而废","main":"痴","sub":"贪"},{"text":"重新评估投入，必要时及时止损","main":"贪","sub":"隐"},{"text":"希望有一天能证明自己的坚持没有错","main":"名","sub":"怨"},{"text":"接受它未必有结果，把这份遗憾留在心里","main":"怨","sub":"痴"}]},{"title":"你无意中知道一个秘密，公开它能让自己得利，却可能伤害无辜的人，你会？","topic":"取舍","options":[{"text":"不拿无辜者做代价，宁可放弃利益","main":"义","sub":"嗔"},{"text":"先查清事实和后果，再决定如何处理","main":"痴","sub":"义"},{"text":"守住承诺，不轻易出卖交付秘密的人","main":"情","sub":"义"},{"text":"尽量远离这件事，不让自己卷入其中","main":"隐","sub":"利"}]},{"title":"一件旧事过去很久，相关的人似乎都已经忘了，只有你仍然介意，你更接近哪种感受？","topic":"旧事","options":[{"text":"想要一个明确说法，不能就这样算了","main":"恨","sub":"情"},{"text":"更多是遗憾，觉得当初本可以不同","main":"怨","sub":"恨"},{"text":"不愿再被过去牵着走，慢慢放下","main":"隐","sub":"利"},{"text":"会反复琢磨其中缘由，想弄明白当时发生了什么","main":"恨","sub":"痴"}]},{"title":"如果有机会去更大的地方发展，但会离开熟悉的人和生活，你会？","topic":"远行","options":[{"text":"愿意试一试，不想错过更大的可能","main":"贪","sub":"名"},{"text":"先看长远收益和现实成本，再作决定","main":"利","sub":"隐"},{"text":"若重要的人需要我，我会重新考虑","main":"情","sub":"义"},{"text":"不必追逐更远的地方，安稳自在也很好","main":"隐","sub":"怨"}]},{"title":"当别人认真称赞你时，你通常会？","topic":"声名","options":[{"text":"很受鼓舞，希望自己的能力被更多人看见","main":"名","sub":"情"},{"text":"礼貌接受，随后继续专注手头的事","main":"痴","sub":"贪"},{"text":"想知道这份认可是否能带来新的机会","main":"贪","sub":"名"},{"text":"有些不自在，不太喜欢成为焦点","main":"隐","sub":"嗔"}]},{"title":"大家都在遵守一条你认为不合理的规矩，你会？","topic":"规矩","options":[{"text":"指出它的问题，推动大家重新商量","main":"嗔","sub":"恨"},{"text":"先弄清规矩为何存在，再寻找可行的改变办法","main":"痴","sub":"隐"},{"text":"只要不违背底线，就先按现状办事","main":"义","sub":"情"},{"text":"不认同便不参与，尽量走自己的路","main":"嗔","sub":"义"}]},{"title":"曾经轻视你的人后来过得很好，你心里最可能出现什么？","topic":"不甘","options":[{"text":"想让对方知道自己并非当年那样不堪","main":"嗔","sub":"恨"},{"text":"仍然觉得不平，难以释怀","main":"怨","sub":"恨"},{"text":"想弄清对方是否真的改变了","main":"恨","sub":"嗔"},{"text":"他的生活与我无关，我有自己的路","main":"隐","sub":"利"}]},{"title":"一项你擅长的本领一直不被重视，你会？","topic":"本领","options":[{"text":"只要自己仍喜欢，就继续精进","main":"痴","sub":"贪"},{"text":"主动展示成果，让别人看见它的价值","main":"名","sub":"怨"},{"text":"考虑怎样把本领变成实际收入","main":"利","sub":"名"},{"text":"重新思考是否值得继续投入这么多","main":"怨","sub":"情"}]},{"title":"当身边几个人同时需要你的帮助，而你精力有限，你会？","topic":"担当","options":[{"text":"先帮助处境最困难、最需要帮助的人","main":"义","sub":"嗔"},{"text":"优先照顾与自己关系最深的人","main":"情","sub":"怨"},{"text":"评估轻重缓急，选择最能解决问题的做法","main":"利","sub":"痴"},{"text":"坦白自己的能力有限，不轻易许下做不到的承诺","main":"义","sub":"隐"}]},{"title":"听到别人议论你，且其中有些内容并不属实，你会？","topic":"流言","options":[{"text":"公开澄清，不愿让误解继续传播","main":"嗔","sub":"义"},{"text":"查清是谁传出的、事情从何而来","main":"恨","sub":"痴"},{"text":"只要不影响重要的事，就不浪费心力","main":"隐","sub":"利"},{"text":"心里会难受，尤其在意熟人如何看待自己","main":"怨","sub":"恨"}]},{"title":"一件事能带来丰厚回报，但需要你做出违背原则的妥协，你会？","topic":"底线","options":[{"text":"不做，能得到什么也不能越过底线","main":"义","sub":"利"},{"text":"尝试谈条件，看看能否找到双方都能接受的办法","main":"利","sub":"贪"},{"text":"若机会难得且代价可控，仍会认真考虑","main":"贪","sub":"名"},{"text":"干脆离开，不让自己陷入这种纠缠","main":"隐","sub":"义"}]},{"title":"关系亲近的人做了让你失望的事，你更可能？","topic":"亲疏","options":[{"text":"把感受说出来，希望彼此真正理解","main":"情","sub":"怨"},{"text":"原则问题不能含糊，该拒绝就拒绝","main":"嗔","sub":"恨"},{"text":"不当场争执，但会记住这次伤害，之后不再轻易亲近","main":"恨","sub":"嗔"},{"text":"先了解对方的难处，不急着下结论","main":"情","sub":"痴"}]},{"title":"生活计划突然被打乱，你通常会？","topic":"变故","options":[{"text":"尽快重新安排，把损失控制在可承受范围","main":"利","sub":"隐"},{"text":"把变化看成机会，试着争取新的可能","main":"贪","sub":"名"},{"text":"研究变化背后的原因，找到新的方法","main":"痴","sub":"情"},{"text":"先把答应过别人的事安顿好","main":"义","sub":"情"}]},{"title":"有人请你帮忙，但这件事会明显占用你的时间和资源，你会？","topic":"分寸","options":[{"text":"力所能及就帮，不想看着别人为难","main":"义","sub":"嗔"},{"text":"先看双方关系与实际情况，再决定帮到什么程度","main":"利","sub":"义"},{"text":"只要是重要的人，即使麻烦也愿意承担","main":"情","sub":"怨"},{"text":"明确自己的边界，不因不好意思而答应","main":"嗔","sub":"隐"}]},{"title":"回望这些年，你最希望自己真正拥有的是什么？","topic":"所求","options":[{"text":"做成几件值得被记住的事","main":"名","sub":"痴"},{"text":"有能力选择自己想过的生活","main":"贪","sub":"利"},{"text":"拥有更多机会与选择，不被现状限制","main":"贪","sub":"利"},{"text":"身边有值得信任、彼此照应的人","main":"情","sub":"义"}]},{"title":"看到同辈在某件事上走得比你更远，你会？","topic":"比较","options":[{"text":"把差距当作提醒，继续提升自己","main":"名","sub":"贪"},{"text":"希望追上甚至超过对方，证明自己的实力","main":"名","sub":"嗔"},{"text":"研究对方做对了什么，寻找更有效的路径","main":"利","sub":"痴"},{"text":"每个人有自己的节奏，不必处处比较","main":"隐","sub":"怨"}]},{"title":"一段遗憾的经历始终没有答案，你会如何与它相处？","topic":"遗憾","options":[{"text":"继续寻找线索，至少弄清真相","main":"恨","sub":"情"},{"text":"承认有些事无解，不再反复追问","main":"怨","sub":"恨"},{"text":"把注意力放到新的目标上，让生活继续向前","main":"贪","sub":"名"},{"text":"记得其中的人与情分，但不再强求结果","main":"情","sub":"隐"}]},{"title":"假如从此生活不再为生计发愁，你最想怎么安排日子？","topic":"余生","options":[{"text":"过规律安稳的生活，少些纷扰","main":"隐","sub":"利"},{"text":"把长久想做却没做的事认真做完","main":"痴","sub":"贪"},{"text":"用自己的余力照顾在意的人、做些有益的事","main":"义","sub":"情"},{"text":"去更大的天地闯一闯，留下自己的名字","main":"名","sub":"贪"}]},{"title":"多年以后，别人提起你时，你更希望他们记得什么？","topic":"归途","options":[{"text":"我曾认真对待过人，也守住过承诺","main":"义","sub":"情"},{"text":"我确实做成过一些不容易的事","main":"名","sub":"痴"},{"text":"我珍惜过谁，也曾被谁珍惜","main":"情","sub":"怨"},{"text":"我活得自在，没有辜负自己的心意","main":"隐","sub":"义"}]}];
+const profiles = [{"title":"低调务实型商人","desc":"你重视实际成果，也习惯先看清局势再行动。比起站在台前接受喝彩，你更在意生意能否长久、资源能否周转、人情与风险是否都在掌握之中。","roles":["行商大贾","商队东家","钱庄东家","当铺掌柜","盐商","茶马商"],"v":[7,3,14,3,5,8,5,30,11,14]},{"title":"幕后资源整合者","desc":"你不一定需要亲自出面，却擅长看人、看局、看机会。你更愿意连接资源、交换消息、撮合关系，让事情在台面之下顺利运转。","roles":["牙行掮客","黑市中间人","消息贩子","客栈幕后东家","赌坊幕后东家","青楼幕后东家"],"v":[10,6,17,6,5,5,4,24,7,16]},{"title":"实干型经营者","desc":"你相信一门生意要靠日积月累。你看重口碑、回头客与稳定经营，不喜欢虚张声势，更愿意把眼前的事一件件做好。","roles":["客栈掌柜","药铺东家","米行老板","布庄掌柜","货栈东家","酒楼东家"],"v":[8,4,12,4,6,13,6,25,13,9]},{"title":"精细持家的管事","desc":"你擅长统筹人手、账目和日常事务。别人看到的是事情井然有序，你在意的却是每一处细节有没有落地，每个人是否各司其职。","roles":["镖局总管","账房先生","庄园大管事","漕帮粮台","商号总管","府宅管家"],"v":[12,3,8,3,5,9,5,27,15,13]},{"title":"善于筹谋的逐利者","desc":"你对机会敏感，也敢于承担经过计算的风险。你并不满足于眼前所得，总会留意下一次增长的可能，但真正的考验是知道何时收手。","roles":["江湖庄家","赌坊经营者","囤货商","投机客","私盐贩","风险合伙人"],"v":[7,6,25,5,7,5,12,19,5,9]},{"title":"专精一艺的匠人","desc":"你愿意把时间花在一件事上，反复琢磨手艺与细节。你不一定追求名声，却希望做出来的东西经得起时间与行家的眼睛。","roles":["铁匠","木匠","机关匠","玉雕师","修造师","制器师"],"v":[27,4,8,3,5,8,7,13,10,15]},{"title":"求知问道之人","desc":"你对未知有持续的兴趣，遇到问题更想弄明白原理，而不是只求一个眼前答案。你可能不擅长热闹场面，却能在自己的领域里走得很深。","roles":["棋士","学者","历算师","考据者","博物之士","医理研习者"],"v":[27,3,7,4,7,7,13,7,10,15]},{"title":"行走四方的医者","desc":"你愿意用所学解决具体的难处，也能在复杂的人情中守住自己的判断。你不一定追求被人称颂，但希望自己的本领确实能帮到人。","roles":["游方郎中","采药人","乡野医者","医馆坐堂","接骨师","义诊医者"],"v":[20,3,7,4,5,14,5,9,22,11]},{"title":"靠手艺立身的人","desc":"你相信本事是安身立命的根本。你珍惜自己的手艺，也在意它能否养活自己、能否传下去；不求一夜成名，但希望付出有所回响。","roles":["绣娘","织工","裁缝","制香师","制琴师","银匠"],"v":[22,3,8,4,8,14,7,14,8,12]},{"title":"以艺传名的表演者","desc":"你愿意把心里的东西表达出来，也希望自己的才华被看见。你能感受观众与人群的反应，既珍视作品，也在意作品与世人之间的回响。","roles":["名伶","戏班台柱","琴师","乐师","舞伎","书画名家"],"v":[13,5,10,3,7,20,20,7,6,9]},{"title":"讲述百态的说书人","desc":"你善于观察人与世情，能从细微处看见故事。你未必亲自卷入风波，却能把众人的悲欢讲给更多人听，也希望自己的声音留下痕迹。","roles":["说书先生","茶馆说客","民间讲古人","行脚讲古人","戏文编撰者","传闻记录者"],"v":[12,4,8,3,8,16,24,7,8,10]},{"title":"怀才不遇的寒门书生","desc":"你有自己的理想，也常感到现实与期待之间存在落差。你不甘心轻易认输，但有些失意会在心里停留很久，成为继续向前的动力或牵绊。","roles":["落魄书生","寒门士子","失意幕僚","游学文人","代笔先生","不得志的举子"],"v":[20,5,5,8,22,7,13,7,6,7]},{"title":"不求闻达的塾师","desc":"你重视知识、秩序与传承。比起名利场中的起落，你更愿意守住一方清静，把见识与经验传给后来的人。","roles":["私塾先生","乡村塾师","隐居学者","藏书人","山中读书人","蒙学先生"],"v":[18,3,5,4,7,10,11,8,22,12]},{"title":"乡里有望的守望者","desc":"你在意一群人能否安稳生活，也愿意承担一些没人主动接手的责任。你重视信誉与公道，希望自己所在的地方能少些纷争、多些照应。","roles":["乡绅","里正","族老","义庄主人","乡约","行会长老"],"v":[7,7,7,4,5,15,10,10,28,7]},{"title":"重情守诺之人","desc":"你看重人与人之间的情分，答应过的事不愿轻易抛下。你未必总能得到同等回应，但仍相信承诺和陪伴值得认真对待。","roles":["信使","护送人","守诺旧友","义仆","贴身侍从","长途信差"],"v":[8,4,6,5,7,23,7,8,19,13]},{"title":"行侠仗义的行路人","desc":"你对不平之事有反应，也愿意为重要的原则承担代价。你不一定喜欢争斗，但在该站出来的时候，很难假装自己什么也没看见。","roles":["侠客","镖师","护院","行脚义士","民间调停人","仗义旅人"],"v":[8,17,8,4,5,14,8,8,22,6]},{"title":"刚直不阿的执事者","desc":"你重视规则背后的公道，也愿意处理麻烦的事。你希望事情有章可循，但当规则本身失去正当性时，你也有勇气提出质疑。","roles":["捕快","讼师","巡夜人","城门守卫","巡检","地方执事"],"v":[9,19,5,5,5,7,10,8,24,8]},{"title":"直言抗争之人","desc":"你不喜欢明知不合理却装作无事发生。面对压迫或不公，你更倾向于表达立场、推动改变；锋芒是你的力量，也需要方向。","roles":["斗士","揭发者","直言之士","申诉者","不平事中人","改革倡议者"],"v":[8,23,8,7,8,6,8,7,18,7]},{"title":"执意追索旧案之人","desc":"你难以接受重要的事不了了之。真相、责任与交代对你而言很重要，你愿意花很长时间追查，但也要记得让自己拥有案件之外的人生。","roles":["复仇者","寻亲人","追案人","旧案追索者","遗孤","寻访故人者"],"v":[8,10,5,26,15,5,5,6,10,10]},{"title":"心有未竟之事的失意者","desc":"你记得那些没有得到回应的努力，也会反复想起曾经错过的可能。你并非没有向前的能力，只是有些遗憾仍希望被理解。","roles":["失意弟子","被弃者","落魄名士","失势故人","退隐遗老","失约之人"],"v":[8,6,5,10,25,13,7,8,8,10]},{"title":"自在独行的旅人","desc":"你珍惜选择方向的自由，不愿被固定身份或关系完全定义。你愿意见世面、走远路，也懂得在必要时独自承担选择的后果。","roles":["游方客","行脚旅人","独行浪人","远游之人","云游艺人","四方行脚商"],"v":[13,6,9,4,7,8,7,8,8,30]},{"title":"避世自守的隐居者","desc":"你更在意内心是否安宁，而不是外界如何评价。你愿意远离无谓的纷争，守住自己的节奏与边界；清静对你不是逃避，而是一种选择。","roles":["山野隐士","隐居医者","田园耕者","隐姓之人","山中采药者","避世老人"],"v":[17,3,5,4,8,8,5,7,12,31]},{"title":"深谋远虑的幕后谋士","desc":"你习惯先观察全局，再判断每一步的代价与收益。你未必需要亲自站在最前面，却擅长提供方向、安排次序，让复杂的局面逐渐清晰。","roles":["幕僚","师爷","军师","参谋","策士","大户人家的谋划者"],"v":[12,7,15,5,6,5,14,16,8,12]},{"title":"敢押一局的江湖赌客","desc":"你对输赢和机会有强烈感受，也容易被不确定性吸引。你有胆量下注，但真正能让你走远的，是在兴头上仍能判断风险。","roles":["赌徒","牌局庄家","骰子客","投机客","斗局高手","靠运气谋生之人"],"v":[7,8,25,6,8,5,13,16,3,9]},{"title":"善于安排资源的实务派","desc":"你不一定追求掌声，却擅长把人、钱、时间和机会安排到合适的位置。你看重效率，也愿意为长期稳定做准备。","roles":["粮台管事","船队调度","仓储管事","商号管事","工程监理","物资总管"],"v":[12,5,16,5,6,7,9,20,9,11]},{"title":"可靠周全的管家型人物","desc":"你擅长照应人和事，知道什么时候该讲规矩、什么时候需要体谅。你可能不常站到台前，但很多事情因为有你才得以稳妥推进。","roles":["大管家","内院管事","庄园管事","客栈管事","行会主事","家业代理人"],"v":[9,4,8,4,6,17,7,18,18,9]},{"title":"灵活谋生的市井生意人","desc":"你反应快、懂得看人脸色，也知道生活中的机会常藏在细节里。你不一定有宏大的抱负，但总能想办法把日子经营下去。","roles":["货郎","街边小贩","摊主","糖水铺店主","杂货铺老板","集市贩夫"],"v":[10,4,12,4,7,12,5,22,10,14]},{"title":"靠勤勉立身的乡野人","desc":"你重视踏实、耐心和日常的责任。你未必向往远方或名声，更愿意把眼前的生活照料好，在平凡日子里积累自己的底气。","roles":["农人","渔夫","猎户","牧人","佃户","园丁"],"v":[13,3,7,4,8,14,4,18,17,12]},{"title":"不显山露水的幕后主事者","desc":"你对局势和人心有自己的判断，愿意掌握关键环节，却不急着把功劳揽到自己身上。你习惯留有余地，也知道什么时候该出手。","roles":["幕后东家","产业代理人","庄园主事","商会副手","隐名合伙人","暗中调度者"],"v":[11,5,13,6,6,8,8,20,10,14]},{"title":"以成就立身的名望之士","desc":"你希望自己的努力留下看得见的成果，也不排斥承担众人目光。你在意声望，但更希望它建立在真实本领与长期积累之上。","roles":["名士","门主","掌门","武馆师傅","德高望重的先生","成名艺匠"],"v":[9,7,15,3,6,9,25,10,9,7]},{"title":"善于撮合人情的中介者","desc":"你能看见人与人之间的需求差异，也擅长搭桥牵线。对你来说，信息、人脉与信任都是可以经营的资源，但关系也需要分寸。","roles":["媒人","红娘","说合人","牙侩","牵线人","茶楼主事"],"v":[10,5,11,4,6,18,10,12,12,12]},{"title":"守着一方天地的独立经营者","desc":"你更在意自主、稳定和可持续的生活。你愿意靠自己的本事经营一份小事业，不求事事轰动，只希望决定权掌握在自己手里。","roles":["独立店主","小作坊东家","乡镇铺主","手工作坊主","小食肆主人","家庭作坊经营者"],"v":[12,3,9,3,7,11,5,22,12,16]}];
 const letters = ["甲", "乙", "丙", "丁"];
+const 属性顺序 = ["痴", "嗔", "贪", "恨", "怨", "情", "名", "利", "义", "隐"];
+const 念相资料 = {
+  "痴": { name:"痴相", title:"求索之人", meaning:"你容易被真正感兴趣的事吸引，也愿意花时间追问原理、磨炼本领。你不满足于浅尝辄止，常常希望把一件事弄懂、做好。", strength:"专注、深究、能够长期投入", caution:"别让执着遮住其他值得体验的风景。" },
+  "嗔": { name:"嗔相", title:"执锋之人", meaning:"你对冒犯与不公有较强反应，不喜欢明知不合理却假装无事。必要时你愿意表达立场、拒绝妥协，也希望事情能得到改变。", strength:"果决、有行动力、不轻易向不公低头", caution:"锋芒能守住底线，也要给判断留出余地。" },
+  "贪": { name:"贪相", title:"逐愿之人", meaning:"你对想要的东西有清晰感受，遇到机会往往愿意争取，不甘心只因害怕失去而停步。你有扩展生活边界的动力，也需要分清长久所求与一时心动。", strength:"目标感强、敢于争取、主动寻找机会", caution:"想要更多并不可耻，但不必让得到多少决定自己的价值。" },
+  "恨": { name:"恨相", title:"追索之人", meaning:"你不容易把伤害轻轻揭过。对你而言，有些事需要弄清，有些责任不能因为时间久了就当作从未发生。你有追问到底的韧劲，也需要让人生不只剩下旧账。", strength:"记忆深刻、追问事实、不轻易放弃交代", caution:"讨回公道之后，也要允许自己走向新的生活。" },
+  "怨": { name:"怨相", title:"抱憾之人", meaning:"你对失落、亏欠与没有得到回应的经历较为敏感。很多时候，你并非不能向前，只是心里仍有一句没能说出口的话，或一段始终未能释怀的过往。", strength:"感受细腻、珍惜承诺、能看见关系中的落差", caution:"遗憾可以被记住，却不必反复成为衡量自己的尺子。" },
+  "情": { name:"情相", title:"念旧之人", meaning:"你看重人与人之间的牵连。一个眼神、一句旧话、一段共同走过的路，都可能在你心里留下很久。你愿意为在意的人调整脚步，也珍惜难以替代的相遇。", strength:"重感情、善体察、珍惜关系", caution:"珍惜故人，也别为了留住谁而委屈自己。" },
+  "名": { name:"名相", title:"立名之人", meaning:"你希望自己的努力能够留下痕迹。被认可、被记得，对你而言是证明付出没有白费的一种方式。你愿意承担挑战，也在意自己最终站在怎样的位置。", strength:"有进取心、重视成果、愿意证明自己", caution:"名声可以是目标，却不该成为唯一的价值来源。" },
+  "利": { name:"利相", title:"权衡之人", meaning:"你习惯先看清局势，再决定如何落子。你会考虑能否长久、是否值得、代价几何，不认为凡事都该凭一腔热血。你的清醒能帮你避开陷阱，也别因此错过无法用得失衡量的东西。", strength:"务实、审慎、善于权衡与规划", caution:"算清得失之后，也给真心和直觉留一点位置。" },
+  "义": { name:"义相", title:"守诺之人", meaning:"你心中有一杆秤，衡量的不只是利弊，还有是非与承诺。别人遇到难处，你常常很难袖手旁观；即使无人知晓，也希望自己做的事经得起回望。", strength:"重原则、讲担当、值得信赖", caution:"守住道义，也要记得给自己留一条退路。" },
+  "隐": { name:"隐相", title:"自在之人", meaning:"你不总想站在人群中央，也不急着向谁证明自己。比起争名逐利，你更在意能否按照自己的节奏生活。你会避开无谓纷争，守住真正重要的边界。", strength:"独立、克制、懂得守护个人边界", caution:"可以不争一时输赢，但别因习惯退让而错过想要的生活。" }
+};
+const chineseNumbers = ["一","二","三","四","五","六","七","八","九","十","十一","十二","十三","十四","十五","十六","十七","十八","十九","二十","二十一","二十二","二十三","二十四"];
 let currentQuestion = 0;
 let answers = new Array(questions.length).fill(null);
-let autoNextTimer = null;
 
 const homeScreen = document.getElementById("homeScreen");
 const quizScreen = document.getElementById("quizScreen");
 const resultScreen = document.getElementById("resultScreen");
-
-const questionTopics = [
-  "人心", "恩怨", "机缘", "旧事", "名声", "抉择",
-  "故人", "欲念", "承诺", "执念", "权衡", "旧曲",
-  "立场", "取舍", "师恩", "报恩", "求索", "风声",
-  "情义", "灾后", "知己", "仇怨", "信念", "归途"
-];
-const chineseNumbers = [
-  "一", "二", "三", "四", "五", "六", "七", "八",
-  "九", "十", "十一", "十二", "十三", "十四", "十五",
-  "十六", "十七", "十八", "十九", "二十", "二十一",
-  "二十二", "二十三", "二十四"
-];
 
 function showScreen(screen) {
   [homeScreen, quizScreen, resultScreen].forEach(item => item.classList.remove("active"));
@@ -406,52 +269,197 @@ function showScreen(screen) {
   window.scrollTo({ top: 0, behavior: "smooth" });
 }
 
-function clearAutoNext() {
-  if (autoNextTimer) { clearTimeout(autoNextTimer); autoNextTimer = null; }
-}
-
 function renderQuestion() {
-  clearAutoNext();
   const question = questions[currentQuestion];
-
-  document.getElementById("progressText").textContent =
-    String(currentQuestion + 1).padStart(2, "0") + " / " + String(questions.length).padStart(2, "0");
-  document.getElementById("progressBar").style.width =
-    ((currentQuestion + 1) / questions.length * 100) + "%";
-  document.getElementById("questionNumber").textContent =
-    "第" + chineseNumbers[currentQuestion] + "问 · " + questionTopics[currentQuestion];
+  document.getElementById("progressText").textContent = String(currentQuestion + 1).padStart(2,"0") + " / " + String(questions.length).padStart(2,"0");
+  document.getElementById("progressBar").style.width = ((currentQuestion + 1) / questions.length * 100) + "%";
+  document.getElementById("questionNumber").textContent = "第" + chineseNumbers[currentQuestion] + "问 · " + question.topic;
   document.getElementById("questionTitle").textContent = question.title;
-
   const optionsBox = document.getElementById("options");
   optionsBox.innerHTML = "";
-
   question.options.forEach((option, index) => {
     const button = document.createElement("button");
     button.type = "button";
     button.className = "option" + (answers[currentQuestion] === index ? " selected" : "");
-
+    button.setAttribute("aria-pressed", answers[currentQuestion] === index ? "true" : "false");
     const mark = document.createElement("span");
     mark.className = "option-mark";
     mark.textContent = letters[index];
-
     const label = document.createElement("span");
     label.textContent = option.text;
-
-    button.appendChild(mark);
-    button.appendChild(label);
-
+    button.append(mark, label);
     button.addEventListener("click", () => {
       answers[currentQuestion] = index;
-
-      // 只切换当前选项高亮，不整页重绘
       Array.from(optionsBox.children).forEach((child, i) => {
         child.classList.toggle("selected", i === index);
+        child.setAttribute("aria-pressed", i === index ? "true" : "false");
       });
-
       document.getElementById("nextBtn").disabled = false;
+    });
+    optionsBox.appendChild(button);
+  });
+  document.getElementById("prevBtn").disabled = currentQuestion === 0;
+  const nextBtn = document.getElementById("nextBtn");
+  nextBtn.disabled = answers[currentQuestion] === null;
+  nextBtn.textContent = currentQuestion === questions.length - 1 ? "查看结果" : "下一问";
+}
 
-      // 选完短暂停顿后自动进入下一题
-      clearAutoNext();
-      autoNextTimer = setTimeout(() => {
-        if (currentQuestion < questions.length - 1) {
-          currentQuestion
+function calculateScores() {
+  const scores = Object.fromEntries(属性顺序.map(key => [key, 0]));
+  const mainCounts = Object.fromEntries(属性顺序.map(key => [key, 0]));
+  const subCounts = Object.fromEntries(属性顺序.map(key => [key, 0]));
+  answers.forEach((answerIndex, questionIndex) => {
+    if (answerIndex === null) return;
+    const option = questions[questionIndex].options[answerIndex];
+    if (!option || !(option.main in scores) || !(option.sub in scores)) return;
+    scores[option.main] += 2;
+    scores[option.sub] += 1;
+    mainCounts[option.main] += 1;
+    subCounts[option.sub] += 1;
+  });
+  return { scores, mainCounts, subCounts };
+}
+
+function getPercentages(scores) {
+  const total = Object.values(scores).reduce((sum, value) => sum + value, 0) || 1;
+  const raw = 属性顺序.map(key => ({ key, raw: scores[key] / total * 100 }));
+  const result = Object.fromEntries(raw.map(item => [item.key, Math.floor(item.raw)]));
+  let left = 100 - Object.values(result).reduce((sum, value) => sum + value, 0);
+  raw.sort((a,b) => (b.raw - Math.floor(b.raw)) - (a.raw - Math.floor(a.raw)));
+  for (let i = 0; i < left; i++) result[raw[i].key] += 1;
+  return result;
+}
+
+function normalizeVector(vector) {
+  const sum = vector.reduce((a,b) => a + b, 0) || 1;
+  return vector.map(value => value / sum * 100);
+}
+
+function matchProfiles(percentages) {
+  const userVector = 属性顺序.map(key => percentages[key]);
+  return profiles.map(profile => {
+    const target = normalizeVector(profile.v);
+    const distance = Math.sqrt(target.reduce((sum, value, index) => sum + Math.pow(value - userVector[index], 2), 0));
+    return { ...profile, distance };
+  }).sort((a,b) => a.distance - b.distance).slice(0, 3);
+}
+
+function createNode(tag, className, text) {
+  const node = document.createElement(tag);
+  if (className) node.className = className;
+  if (text !== undefined) node.textContent = text;
+  return node;
+}
+
+function renderIdentity(matches) {
+  const best = matches[0];
+  document.getElementById("resultTitle").textContent = best.title;
+  document.getElementById("resultIntro").textContent = "若你生在江湖，你更接近这样的身份";
+  const card = document.getElementById("identityCard");
+  card.innerHTML = "";
+  card.appendChild(createNode("div", "identity-kicker", "人 相 匹 配 · 第一画像"));
+  card.appendChild(createNode("div", "identity-name", best.title));
+  card.appendChild(createNode("p", "identity-desc", best.desc));
+  card.appendChild(createNode("div", "identity-roles-label", "可能的身份"));
+  const roles = createNode("div", "identity-roles");
+  best.roles.forEach(role => roles.appendChild(createNode("span", "identity-role", role)));
+  card.appendChild(roles);
+  const alt = createNode("div", "identity-alt");
+  const altNames = matches.slice(1).map(item => item.title).join("、");
+  alt.innerHTML = "<strong>相近的人相：</strong>";
+  alt.appendChild(document.createTextNode(altNames || "暂无"));
+  card.appendChild(alt);
+}
+
+function renderResults() {
+  const { scores, mainCounts } = calculateScores();
+  const percentages = getPercentages(scores);
+  const ranking = [...属性顺序].sort((a,b) => scores[b] - scores[a] || mainCounts[b] - mainCounts[a] || 属性顺序.indexOf(a) - 属性顺序.indexOf(b));
+  const mainKey = ranking[0];
+  const secondaryKey = ranking[1];
+  const primary = 念相资料[mainKey];
+  const secondary = 念相资料[secondaryKey];
+  const matches = matchProfiles(percentages);
+  renderIdentity(matches);
+
+  const resultText = document.getElementById("resultText");
+  resultText.innerHTML = "";
+  const primaryBlock = createNode("div", "phase-block");
+  const primaryHead = createNode("span", "phase-head");
+  primaryHead.appendChild(createNode("span", "phase-tag", "主念相"));
+  primaryHead.appendChild(document.createTextNode(primary.name + " · " + primary.title));
+  primaryBlock.appendChild(primaryHead);
+  primaryBlock.appendChild(createNode("p", "", primary.meaning));
+  const primaryTrait = createNode("p", "trait-line");
+  primaryTrait.innerHTML = "<strong>所长：</strong>" + primary.strength + "<br><strong>提醒：</strong>" + primary.caution;
+  primaryBlock.appendChild(primaryTrait);
+  resultText.appendChild(primaryBlock);
+
+  const secondaryBlock = createNode("div", "phase-block phase-sub");
+  const secondaryHead = createNode("span", "phase-head");
+  secondaryHead.appendChild(createNode("span", "phase-tag", "次倾向"));
+  secondaryHead.appendChild(document.createTextNode(secondary.name + " · " + secondary.title));
+  secondaryBlock.appendChild(secondaryHead);
+  secondaryBlock.appendChild(createNode("p", "", secondary.meaning));
+  resultText.appendChild(secondaryBlock);
+
+  const barList = document.getElementById("phaseBarList");
+  barList.innerHTML = "";
+  ranking.forEach((key, index) => {
+    const row = createNode("div", "phase-bar-row" + (index === 0 ? " top" : ""));
+    const name = createNode("span", "phase-bar-name", 念相资料[key].name);
+    const track = createNode("div", "phase-bar-track");
+    const fill = createNode("div", "phase-bar-fill");
+    fill.style.width = percentages[key] + "%";
+    fill.setAttribute("aria-hidden", "true");
+    track.appendChild(fill);
+    const value = createNode("span", "phase-bar-val", percentages[key] + "%");
+    row.append(name, track, value);
+    barList.appendChild(row);
+  });
+
+  const tied = ranking.filter(key => scores[key] === scores[mainKey]);
+  const note = document.getElementById("resultNote");
+  if (tied.length > 1) {
+    note.textContent = "本次有多种念相得分并列，页面按主属性出现次数辅助排序。职业身份依据十相完整分布匹配，仅作人物画像参考。";
+  } else {
+    note.textContent = "十念无善恶，众生各有其相。职业身份依据十相完整分布匹配，仅作人物画像参考，不是对现实职业或性格的定论。";
+  }
+  showScreen(resultScreen);
+}
+
+function startQuiz() {
+  currentQuestion = 0;
+  renderQuestion();
+  showScreen(quizScreen);
+}
+function goNext() {
+  if (answers[currentQuestion] === null) return;
+  if (currentQuestion < questions.length - 1) {
+    currentQuestion += 1;
+    renderQuestion();
+  } else {
+    renderResults();
+  }
+}
+function goPrevious() {
+  if (currentQuestion <= 0) return;
+  currentQuestion -= 1;
+  renderQuestion();
+}
+function restartQuiz() {
+  currentQuestion = 0;
+  answers = new Array(questions.length).fill(null);
+  startQuiz();
+}
+
+document.getElementById("startBtn").addEventListener("click", startQuiz);
+document.getElementById("nextBtn").addEventListener("click", goNext);
+document.getElementById("prevBtn").addEventListener("click", goPrevious);
+document.getElementById("restartBtn").addEventListener("click", restartQuiz);
+showScreen(homeScreen);
+</script>
+
+</body>
+</html>
+
