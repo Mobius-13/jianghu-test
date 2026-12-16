@@ -155,7 +155,6 @@ body {
     <p class="home-kicker">江湖百态，问心见相。</p>
     <h1 class="home-title">众生相</h1>
     <div class="title-mark"><span>✦</span></div>
-
     <div class="home-question">
       <p>天下熙熙，皆为利来。</p>
       <p>江湖茫茫，各有归处。</p>
@@ -603,22 +602,20 @@ function showResult() {
   const main = 念相资料[primary];
   const sub = 念相资料[secondary];
 
-  document.querySelector(".result-label").textContent =
-    "众 生 相 · 主 念 与 副 念";
   document.querySelector(".result-intro").textContent =
     "你的主相是「" + main.name + "」，副相是「" + sub.name + "」";
   document.querySelector(".result-title").textContent = main.title;
 
   document.querySelector(".result-text").innerHTML =
-    "<strong>主相 · " + main.name + "</strong><br>" +
+   「 "<strong>主相 · " + main.name + "</strong><br>"」 +
     main.meaning +
-    "<br><br><strong>副相 · " + sub.name + "</strong><br>" +
+  「  "<br><br><strong>副相 · " + sub.name + "</strong><br>" 」+
     sub.meaning +
     "<br><br><strong>你所长：</strong>" + main.strength +
     "<br><strong>你所困：</strong>" + main.caution;
 
   document.querySelector(".result-note").textContent =
-    "主念是你常走的路，副念是你心底另一种声音。十念无善恶，众生各有其相。";
+    "十念无善恶，众生各有其相。";
 }
 
 document.getElementById("startBtn").addEventListener("click", () => {
